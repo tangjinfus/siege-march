@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""《要塞围城》arm64 补丁脚本。
+
+输入：
+  - 原始 .so：apk/lib/arm64-v8a/libfortress-under-siege.so
+  - 汇编产物：.tools/hook.o（由 src/hook.s 经 Qt clang 交叉汇编生成）
+              .tools/auto_hook.o（由 src/auto_hook.s 交叉汇编生成）
+输出：
+  - 补丁后 .so：build/lib/arm64-v8a/libfortress-under-siege.so
+
+补丁内容：
+  1. 0x65408：人口基础上限 5 -> 9999（CObjectManager::Update）
+  2. 0x6b644：bl PlaceUnit -> bl batch_hook（批量阵法落兵）
+  3. 0x42b60：bl GUIManager::Render -> bl draw_hook（绘制阵法选择框）
+  4. 0x4a214：CGameState::TouchBegin 入口 -> b touch_hook（点击选择阵法）
+  5. 0x132870 起写入代码洞（≤0x790 字节，必须在 0x133000 页边界之前）
+  6. 0x72cfc：bl UnitMainCore -> bl auto_hook（自动索敌、攻城指令拦截与占地攻城）
+  7. 0x75254：b.lo（占用格拦截）-> nop，允许玩家单位向敌方占据格下达攻击指令
+  8. 0x800a0 起写入第二代码洞（≤0xff4 字节，GUIMainMenuD 对齐间隙，原始全零）
+
+重定位：
+  Android 以随机基址加载 .so，注入代码不得把绝对虚拟地址写进字面池
+  （旧写法 ldr xN, =0x3c5c0 会在运行时跳到未映射的裸 VA 导致 SIGSEGV）。
+  源文件中的外部地址一律写成 ext_<十六进制VA> 符号，由 clang 产生 .rela.text
+  的重定位项（CALL26/JUMP26/ADRP_PREL_PG_HI21/ADD_ABS_LO12_NC/LDST*_ABS_LO12_NC）；
+  本脚本在把 .text 复制到代码洞前后，按最终放置地址 P = 代码洞VA + 偏移 将
+  操作数回填为 PC 相对编码。本地标签/本地数据由汇编器直接解析为 PC 相对，不变。
+
+脚本只读原始输入，不修改原 APK 与原始 .so；重复运行结果一致。
+"""
+
+import hashlib
+import os
+import re
+import struct
+import sys
+
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+from elftools.elf.elffile import ELFFile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_SO = os.path.join(ROOT, "apk", "lib", "arm64-v8a", "libfortress-under-siege.so")
+HOOK_OBJ = os.path.join(ROOT, ".tools", "hook.o")
+AUTO_OBJ = os.path.join(ROOT, ".tools", "auto_hook.o")
+OUT_SO = os.path.join(ROOT, "build", "lib", "arm64-v8a", "libfortress-under-siege.so")
+
+CAVE = 0x132870
+CAVE_FILE_END = 0x133070  # 下一 PT_LOAD 数据起始文件偏移（代码洞可写区间为 0x132864..0x133000）
+CAVE_PAGE_END = 0x133000
+
+CAVE2 = 0x800A0
+CAVE2_END = 0x81094  # GUIMainMenuD0 代码起始地址；0x800a0..0x81094 原始全零
+
+PATCH_POP_CAP = 0x65408
+PATCH_BATCH_CALL = 0x6B644
+PATCH_DRAW_CALL = 0x42B60
+PATCH_TOUCH_BEGIN = 0x4A214
+PATCH_AI_CALL = 0x72CFC
+PATCH_OCC_CHECK = 0x75254
+
+ORIG_POP_CAP_WORD = 0x528000A1        # mov w1, #5
+NEW_POP_CAP_WORD = 0x5284E1E1         # movz w1, #0x270f (9999)
+ORIG_BATCH_CALL_WORD = 0x97FF4067     # bl 0x3b7e0 (CScene::PlaceUnit)
+ORIG_DRAW_CALL_WORD = 0x97FFE698      # bl 0x3c5c0 (GUIManager::Render)
+ORIG_TOUCH_WORDS = [0xA9B87BFD, 0x910003FD, 0xA90153F3, 0xF00007F4]
+ORIG_AI_CALL_WORD = 0x97FF2CD9        # bl 0x3e060 (CActionAI::UnitMainCore)
+ORIG_OCC_CHECK_WORD = 0x54000883      # b.lo 0x75364
+NEW_OCC_CHECK_WORD = 0xD503201F       # nop
+
+SYMBOLS = ["batch_hook", "draw_hook", "touch_hook", "tramp_touch_begin",
+           "circle_blocks", "form_strings"]
+AUTO_SYMBOLS = ["auto_hook"]
+# 代码区结束符号：其后为静态数据（.byte / .asciz），不参与反汇编指令校验
+HOOK_CODE_END_SYMBOL = "circle_blocks"
+AUTO_CODE_END_SYMBOL = None  # auto_hook 全部为指令，代码区即整个 .text
+
+# AArch64 .rela.text 重定位类型编号（ELF for the ARM 64-bit Architecture）
+RELOC_ADR_PREL_PG_HI21 = 275
+RELOC_ADD_ABS_LO12_NC = 277
+RELOC_LDST8_ABS_LO12_NC = 278
+RELOC_JUMP26 = 282
+RELOC_CALL26 = 283
+RELOC_LDST16_ABS_LO12_NC = 284
+RELOC_LDST32_ABS_LO12_NC = 285
+RELOC_LDST64_ABS_LO12_NC = 286
+LDST_SHIFT = {
+    RELOC_LDST8_ABS_LO12_NC: 0,
+    RELOC_LDST16_ABS_LO12_NC: 1,
+    RELOC_LDST32_ABS_LO12_NC: 2,
+    RELOC_LDST64_ABS_LO12_NC: 3,
+}
+SUPPORTED_RELOCS = {RELOC_CALL26, RELOC_JUMP26, RELOC_ADR_PREL_PG_HI21,
+                    RELOC_ADD_ABS_LO12_NC} | set(LDST_SHIFT)
+
+# 由源码 ext_<VA> 符号声明的预期外部目标，用于静态校验（防止误引用/漏引用）
+HOOK_EXPECTED_BRANCH = {
+    0x499B4, 0x4A224, 0x3B7E0, 0x3D610, 0x3DEE0, 0x3EA00, 0x3E2B0, 0x3B750,
+    0x3D1C0, 0x3C5C0, 0x3D480, 0x3CCA0, 0x3E830, 0x3B5F0, 0x3C900, 0x3C080,
+    0x40370, 0x3E280,
+}
+HOOK_EXPECTED_DATA = {
+    0x499B4, 0x149EA8, 0x17ADC0, 0x17ADC4, 0x149990, 0x17AB80, 0x149000,
+}
+AUTO_EXPECTED_BRANCH = {
+    0x3C9C0, 0x3B920, 0x3EA00, 0x3F770, 0x3E060, 0x3BD20,
+}
+AUTO_EXPECTED_DATA = {0x1497A8, 0x149770, 0x17ADC8}
+
+
+def enc_bl(src, dst):
+    delta = dst - src
+    assert delta % 4 == 0, "bl 目标未对齐"
+    assert -(1 << 27) <= delta < (1 << 27), "bl 超出 ±128MB 范围"
+    return 0x94000000 | ((delta >> 2) & 0x03FFFFFF)
+
+
+def enc_b(src, dst):
+    delta = dst - src
+    assert delta % 4 == 0, "b 目标未对齐"
+    assert -(1 << 27) <= delta < (1 << 27), "b 超出 ±128MB 范围"
+    return 0x14000000 | ((delta >> 2) & 0x03FFFFFF)
+
+
+def load_object(path, symbols):
+    elf = ELFFile(open(path, "rb"))
+    text = elf.get_section_by_name(".text")
+    data = text.data()
+    syms = {}
+    for s in elf.get_section_by_name(".symtab").iter_symbols():
+        if s.name and s.name not in syms:
+            syms[s.name] = s["st_value"]
+    missing = [n for n in symbols if n not in syms]
+    assert not missing, f"{os.path.basename(path)} 缺少符号: {missing}"
+    relocs = []
+    rela = elf.get_section_by_name(".rela.text")
+    if rela is not None and rela["sh_size"]:
+        symtab = elf.get_section_by_name(".symtab")
+        for r in rela.iter_relocations():
+            sym = symtab.get_symbol(r["r_info_sym"])
+            relocs.append((r["r_offset"], r["r_info_type"], sym.name, r["r_addend"]))
+    return data, syms, relocs
+
+
+def extract_ext_va(sym_name):
+    """ext_<十六进制VA> -> 目标虚拟地址（原 .so 的静态地址）。"""
+    m = re.fullmatch(r"ext_([0-9a-f]+)", sym_name)
+    assert m, "重定位符号不是 ext_<VA> 形式: " + repr(sym_name)
+    return int(m.group(1), 16)
+
+
+def encode_reloc(word, rtype, p, s):
+    """把一条 AArch64 重定位按最终位置 p、目标地址 s 编码后返回新指令字。"""
+    if rtype in (RELOC_CALL26, RELOC_JUMP26):
+        delta = s - p
+        assert delta % 4 == 0, ("分支目标未对齐", hex(p), hex(s))
+        assert -(1 << 27) <= delta < (1 << 27), ("分支超出 ±128MB", hex(p), hex(s))
+        opcode = 0x94000000 if rtype == RELOC_CALL26 else 0x14000000
+        assert (word & 0xFC000000) == opcode, ("分支指令字异常", hex(word))
+        return opcode | ((delta >> 2) & 0x03FFFFFF)
+    if rtype == RELOC_ADR_PREL_PG_HI21:
+        page_delta = ((s & ~0xFFF) - (p & ~0xFFF)) >> 12
+        assert -(1 << 20) <= page_delta < (1 << 20), ("adrp 页差超范围", hex(p), hex(s))
+        assert (word & 0x9F000000) == 0x90000000, ("adrp 指令字异常", hex(word))
+        imm21 = page_delta & 0x1FFFFF
+        return (word & 0x9F00001F) | ((imm21 & 3) << 29) | (((imm21 >> 2) & 0x7FFFF) << 5)
+    if rtype == RELOC_ADD_ABS_LO12_NC:
+        assert (word & 0x7F800000) == 0x11000000, ("add 指令字异常", hex(word))
+        return (word & 0xFFC003FF) | ((s & 0xFFF) << 10)
+    if rtype in LDST_SHIFT:
+        shift = LDST_SHIFT[rtype]
+        assert s & ((1 << shift) - 1) == 0, ("ldst 目标未按访问宽度对齐", hex(s), shift)
+        return (word & 0xFFC003FF) | (((s & 0xFFF) >> shift) << 10)
+    raise AssertionError("不支持的重定位类型: %d" % rtype)
+
+
+def apply_relocations(buf, base_va, obj_len, relocs, expected_branch, expected_data, label):
+    """按最终放置地址回填重定位，并校验每个 ext_ 符号都在预期目标集合内。"""
+    counts = {}
+    for off, rtype, sym_name, addend in relocs:
+        assert rtype in SUPPORTED_RELOCS, (label, hex(off), rtype)
+        assert addend == 0, (label, hex(off), sym_name, addend)
+        s = extract_ext_va(sym_name)
+        if rtype in (RELOC_CALL26, RELOC_JUMP26):
+            assert s in expected_branch, (label, hex(off), hex(s))
+        else:
+            assert s in expected_data, (label, hex(off), hex(s))
+        assert 0 <= off <= obj_len - 4 and off % 4 == 0, (label, hex(off), obj_len)
+        p = base_va + off
+        word = struct.unpack_from("<I", buf, p)[0]
+        struct.pack_into("<I", buf, p, encode_reloc(word, rtype, p, s))
+        counts[rtype] = counts.get(rtype, 0) + 1
+    print("%s 重定位回填 %d 项: %s" % (
+        label, len(relocs), {hex(k): v for k, v in sorted(counts.items())}))
+
+
+def verify_relocated(buf, base_va, code_len, relocs, expected_branch, expected_data, label):
+    """静态校验：重定位后的每条引用反汇编目标正确，且代码区不存在字面量绝对地址。"""
+    md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
+    data_pages = {s & ~0xFFF for s in expected_data}
+
+    def dis1(va):
+        out = list(md.disasm(bytes(buf[va:va + 4]), va))
+        assert len(out) == 1, (label, hex(va))
+        return out[0]
+
+    for off, rtype, sym_name, _addend in relocs:
+        va = base_va + off
+        s = extract_ext_va(sym_name)
+        ins = dis1(va)
+        if rtype == RELOC_CALL26:
+            assert ins.mnemonic == "bl" and ins.op_str == "#" + hex(s), (
+                label, hex(va), ins.mnemonic, ins.op_str, hex(s))
+        elif rtype == RELOC_JUMP26:
+            assert ins.mnemonic == "b" and ins.op_str == "#" + hex(s), (
+                label, hex(va), ins.mnemonic, ins.op_str, hex(s))
+        elif rtype == RELOC_ADR_PREL_PG_HI21:
+            assert ins.mnemonic == "adrp" and ins.op_str.endswith(", #" + hex(s & ~0xFFF)), (
+                label, hex(va), ins.mnemonic, ins.op_str, hex(s & ~0xFFF))
+        elif rtype == RELOC_ADD_ABS_LO12_NC:
+            assert ins.mnemonic == "add" and ins.op_str.endswith(", #" + hex(s & 0xFFF)), (
+                label, hex(va), ins.mnemonic, ins.op_str, hex(s & 0xFFF))
+        else:
+            assert ins.mnemonic in ("ldr", "str") and ("#" + hex(s & 0xFFF)) in ins.op_str, (
+                label, hex(va), ins.mnemonic, ins.op_str, hex(s & 0xFFF))
+
+    code = bytes(buf[base_va:base_va + code_len])
+    insns = list(md.disasm(code, base_va))
+    assert len(insns) * 4 == code_len, ("代码区无法完整反汇编", label, len(insns) * 4, code_len)
+    ext_targets = set()
+    adrp_pages = set()
+    for ins in insns:
+        ops = ins.op_str
+        if ins.mnemonic.startswith("ldr") and "#" in ops and "[" not in ops:
+            raise AssertionError("%s 存在字面量加载（绝对地址池）: %#x %s %s" % (
+                label, ins.address, ins.mnemonic, ops))
+        if ins.mnemonic in ("bl", "b") and ops.startswith("#"):
+            tgt = int(ops[1:], 16)
+            if base_va < tgt < base_va + code_len:
+                assert (tgt - base_va) % 4 == 0, (label, hex(ins.address), hex(tgt))
+            else:
+                assert tgt in expected_branch, (label, hex(ins.address), ins.mnemonic, hex(tgt))
+                ext_targets.add(tgt)
+        if ins.mnemonic == "adrp":
+            page = int(ops.split(", ")[1][1:], 16)
+            assert page in data_pages, (label, hex(ins.address), ops)
+            adrp_pages.add(page)
+    print("%s 校验通过: %d 条指令，外部分支目标 %d 个，adrp 页 %d 个，无字面量绝对地址" % (
+        label, len(insns), len(ext_targets), len(adrp_pages)))
+
+
+def main():
+    raw = open(SRC_SO, "rb").read()
+    hook, syms, hook_relocs = load_object(HOOK_OBJ, SYMBOLS)
+    auto, auto_syms, auto_relocs = load_object(AUTO_OBJ, AUTO_SYMBOLS)
+    assert CAVE + len(hook) <= CAVE_PAGE_END, (
+        f"代码洞超页: {hex(CAVE + len(hook))} > {hex(CAVE_PAGE_END)}"
+    )
+    assert all(b == 0 for b in raw[0x132864:CAVE_FILE_END]), "代码洞区域非零，拒绝覆盖"
+    assert len(hook) % 4 == 0, "代码洞长度未按 4 字节对齐"
+    assert CAVE2 + len(auto) <= CAVE2_END, (
+        f"第二代码洞超界: {hex(CAVE2 + len(auto))} > {hex(CAVE2_END)}"
+    )
+    assert all(b == 0 for b in raw[CAVE2:CAVE2_END]), "第二代码洞区域非零，拒绝覆盖"
+    assert len(auto) % 4 == 0, "第二代码洞长度未按 4 字节对齐"
+
+    buf = bytearray(raw)
+
+    # 先把两份注入代码写入各自代码洞的最终位置，再按最终位置回填重定位
+    buf[CAVE:CAVE + len(hook)] = hook
+    buf[CAVE2:CAVE2 + len(auto)] = auto
+    apply_relocations(buf, CAVE, len(hook), hook_relocs,
+                      HOOK_EXPECTED_BRANCH, HOOK_EXPECTED_DATA, "hook")
+    apply_relocations(buf, CAVE2, len(auto), auto_relocs,
+                      AUTO_EXPECTED_BRANCH, AUTO_EXPECTED_DATA, "auto_hook")
+
+    def rd32(off):
+        return struct.unpack_from("<I", buf, off)[0]
+
+    # 校验原始指令，避免误判版本
+    assert rd32(PATCH_POP_CAP) == ORIG_POP_CAP_WORD, "0x65408 原始指令不匹配"
+    assert rd32(PATCH_BATCH_CALL) == ORIG_BATCH_CALL_WORD, "0x6b644 原始指令不匹配"
+    assert rd32(PATCH_DRAW_CALL) == ORIG_DRAW_CALL_WORD, "0x42b60 原始指令不匹配"
+    for i, w in enumerate(ORIG_TOUCH_WORDS):
+        assert rd32(PATCH_TOUCH_BEGIN + i * 4) == w, f"0x4a214+{i*4:#x} 原始指令不匹配"
+    assert rd32(PATCH_AI_CALL) == ORIG_AI_CALL_WORD, "0x72cfc 原始指令不匹配"
+    assert rd32(PATCH_OCC_CHECK) == ORIG_OCC_CHECK_WORD, "0x75254 原始指令不匹配"
+
+    # 1. 人口上限 5 -> 9999
+    struct.pack_into("<I", buf, PATCH_POP_CAP, NEW_POP_CAP_WORD)
+
+    # 2. 批量落兵调用点
+    batch_va = CAVE + syms["batch_hook"]
+    struct.pack_into("<I", buf, PATCH_BATCH_CALL, enc_bl(PATCH_BATCH_CALL, batch_va))
+
+    # 3. 渲染钩子调用点
+    draw_va = CAVE + syms["draw_hook"]
+    struct.pack_into("<I", buf, PATCH_DRAW_CALL, enc_bl(PATCH_DRAW_CALL, draw_va))
+
+    # 4. 触摸入口跳转（仅覆盖首条；其余 3 条由 tramp_touch_begin 重放）
+    touch_va = CAVE + syms["touch_hook"]
+    struct.pack_into("<I", buf, PATCH_TOUCH_BEGIN, enc_b(PATCH_TOUCH_BEGIN, touch_va))
+
+    # 重放写入：上面已提前写入代码洞并回填重定位
+    # 5. 代码洞一（已写入并重定位）
+    # 6. 自动索敌钩子：DoAI 内 UnitMainCore 调用点改为 bl auto_hook
+    auto_va = CAVE2 + auto_syms["auto_hook"]
+    struct.pack_into("<I", buf, PATCH_AI_CALL, enc_bl(PATCH_AI_CALL, auto_va))
+
+    # 7. 放开占用格拦截，允许玩家单位向敌方占据格下达攻击指令
+    struct.pack_into("<I", buf, PATCH_OCC_CHECK, NEW_OCC_CHECK_WORD)
+
+    # 8. 代码洞二（已写入并重定位）
+    os.makedirs(os.path.dirname(OUT_SO), exist_ok=True)
+    with open(OUT_SO, "wb") as f:
+        f.write(buf)
+
+    # ---- 静态校验 ----
+    md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
+
+    def dis(va, nbytes=4):
+        return next(iter(md.disasm(bytes(buf[va:va + nbytes]), va)))
+
+    print("代码洞一: %#x..%#x (%d 字节)" % (CAVE, CAVE + len(hook), len(hook)))
+    print("  batch_hook=%#x draw_hook=%#x touch_hook=%#x tramp=%#x" % (
+        batch_va, draw_va, touch_va, CAVE + syms["tramp_touch_begin"]))
+    print("代码洞二: %#x..%#x (%d 字节) auto_hook=%#x" % (
+        CAVE2, CAVE2 + len(auto), len(auto), auto_va))
+    i = dis(PATCH_POP_CAP)
+    assert i.mnemonic == "mov" and i.op_str == "w1, #0x270f", (i.mnemonic, i.op_str)
+    print("开上限:", hex(PATCH_POP_CAP), i.mnemonic, i.op_str)
+    for va, target, name in (
+        (PATCH_BATCH_CALL, batch_va, "批量落兵"),
+        (PATCH_DRAW_CALL, draw_va, "绘制阵法框"),
+    ):
+        i = dis(va)
+        assert i.mnemonic == "bl" and i.op_str == "#" + hex(target), (i.mnemonic, i.op_str)
+        print(name + ":", hex(va), i.mnemonic, i.op_str)
+    i = dis(PATCH_TOUCH_BEGIN)
+    assert i.mnemonic == "b" and i.op_str == "#" + hex(touch_va), (i.mnemonic, i.op_str)
+    print("触摸接管:", hex(PATCH_TOUCH_BEGIN), i.mnemonic, i.op_str)
+    i = dis(PATCH_AI_CALL)
+    assert i.mnemonic == "bl" and i.op_str == "#" + hex(auto_va), (i.mnemonic, i.op_str)
+    print("自动索敌:", hex(PATCH_AI_CALL), i.mnemonic, i.op_str)
+    i = dis(PATCH_OCC_CHECK)
+    assert i.mnemonic == "nop", (i.mnemonic, i.op_str)
+    print("占用格拦截:", hex(PATCH_OCC_CHECK), i.mnemonic)
+
+    # 校验钩子入口各关键指令
+    def insn_at(off):
+        return dis(CAVE + off)
+
+    assert insn_at(syms["batch_hook"]).mnemonic == "stp"
+    assert insn_at(syms["draw_hook"]).mnemonic == "stp"
+    assert insn_at(syms["touch_hook"]).mnemonic == "sub"
+    assert insn_at(syms["tramp_touch_begin"]).mnemonic == "stp"
+    assert dis(CAVE2 + auto_syms["auto_hook"]).mnemonic == "stp"
+
+    # 逐条重定位复核 + 代码区无字面量绝对地址（ASLR 安全）
+    verify_relocated(buf, CAVE, syms[HOOK_CODE_END_SYMBOL], hook_relocs,
+                     HOOK_EXPECTED_BRANCH, HOOK_EXPECTED_DATA, "hook")
+    verify_relocated(buf, CAVE2, len(auto), auto_relocs,
+                     AUTO_EXPECTED_BRANCH, AUTO_EXPECTED_DATA, "auto_hook")
+
+    print("原 .so 大小: %d -> 输出大小: %d" % (len(raw), len(buf)))
+    print("原 .so  sha256:", hashlib.sha256(raw).hexdigest())
+    print("输出 .so sha256:", hashlib.sha256(buf).hexdigest())
+    print("补丁输出:", OUT_SO)
+    print("静态校验通过")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

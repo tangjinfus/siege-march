@@ -1,0 +1,19 @@
+# 构建产物与体积较大的分析资料不入库
+build/
+dist/
+apk/
+.tools/build-tools/
+.tools/build-tools_r34-windows.zip
+disasm/full_x86_64.asm
+
+# 签名密钥、本机缓存与临时文件
+.keys/
+.cache/
+.tools/t_*.s
+.tools/t_*.o
+.tools/*_new.o
+.tools/touchmove_dump.txt
+
+# Python 缓存
+__pycache__/
+*.pyc
