@@ -1,0 +1,19 @@
+# 解包原游戏资源（与原始 APK 逐字节一致）禁止任何换行转换
+apk/** -text
+
+# 二进制产物与图片按二进制存储，不做 CRLF 转换
+*.so binary
+*.apk binary
+*.png binary
+*.pkm binary
+*.bin binary
+*.wav binary
+*.mp3 binary
+*.dex binary
+*.arsc binary
+*.map binary
+*.p12 binary
+
+# 反汇编文本与生成地图 XML 保持原始字节/换行
+disasm/full_x86_64.asm -text
+build/bigmap/map01.xml text eol=lf

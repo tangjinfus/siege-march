@@ -18,6 +18,10 @@
   6. 0x72cfc：bl UnitMainCore -> bl auto_hook（自动索敌、攻城指令拦截与占地攻城）
   7. 0x75254：b.lo（占用格拦截）-> nop，允许玩家单位向敌方占据格下达攻击指令
   8. 0x800a0 起写入第二代码洞（≤0xff4 字节，GUIMainMenuD 对齐间隙，原始全零）
+  9. 0x708e4：cbnz w0, 0x708b4 -> b 0x708b4，CUnit::CheckPlace 不再调用 IsInPitchRect
+     校验部署区域（保留 CheckPlaceUnit 的地形/占用校验）
+ 10. 0x6a0bc：b.eq 0x6a154 -> nop，CScene::CheckPlaceBuilding 跳过 camp==1 的场地矩形
+     检查（保留足迹格循环的占位与地形校验）
 
 重定位：
   Android 以随机基址加载 .so，注入代码不得把绝对虚拟地址写进字面池
@@ -58,6 +62,8 @@ PATCH_DRAW_CALL = 0x42B60
 PATCH_TOUCH_BEGIN = 0x4A214
 PATCH_AI_CALL = 0x72CFC
 PATCH_OCC_CHECK = 0x75254
+PATCH_UNIT_PITCH = 0x708E4        # CUnit::CheckPlace：跳过 IsInPitchRect 部署区域限制
+PATCH_BUILDING_RECT = 0x6A0BC     # CScene::CheckPlaceBuilding：跳过 camp==1 的场地矩形限制
 
 ORIG_POP_CAP_WORD = 0x528000A1        # mov w1, #5
 NEW_POP_CAP_WORD = 0x5284E1E1         # movz w1, #0x270f (9999)
@@ -67,6 +73,10 @@ ORIG_TOUCH_WORDS = [0xA9B87BFD, 0x910003FD, 0xA90153F3, 0xF00007F4]
 ORIG_AI_CALL_WORD = 0x97FF2CD9        # bl 0x3e060 (CActionAI::UnitMainCore)
 ORIG_OCC_CHECK_WORD = 0x54000883      # b.lo 0x75364
 NEW_OCC_CHECK_WORD = 0xD503201F       # nop
+ORIG_UNIT_PITCH_WORD = 0x35FFFE80     # cbnz w0, 0x708b4（IsInPitchRect 通过才继续）
+NEW_UNIT_PITCH_WORD = 0x17FFFFF4      # b 0x708b4（无条件继续，交由 CheckPlaceUnit 校验地形/占用）
+ORIG_BUILDING_RECT_WORD = 0x540004C0  # b.eq 0x6a154（camp==1 进入场地矩形检查）
+NEW_BUILDING_RECT_WORD = 0xD503201F   # nop（跳过矩形检查，保留足迹格循环）
 
 SYMBOLS = ["batch_hook", "draw_hook", "touch_hook", "tramp_touch_begin",
            "circle_blocks", "form_strings"]
@@ -285,6 +295,8 @@ def main():
         assert rd32(PATCH_TOUCH_BEGIN + i * 4) == w, f"0x4a214+{i*4:#x} 原始指令不匹配"
     assert rd32(PATCH_AI_CALL) == ORIG_AI_CALL_WORD, "0x72cfc 原始指令不匹配"
     assert rd32(PATCH_OCC_CHECK) == ORIG_OCC_CHECK_WORD, "0x75254 原始指令不匹配"
+    assert rd32(PATCH_UNIT_PITCH) == ORIG_UNIT_PITCH_WORD, "0x708e4 原始指令不匹配"
+    assert rd32(PATCH_BUILDING_RECT) == ORIG_BUILDING_RECT_WORD, "0x6a0bc 原始指令不匹配"
 
     # 1. 人口上限 5 -> 9999
     struct.pack_into("<I", buf, PATCH_POP_CAP, NEW_POP_CAP_WORD)
@@ -309,6 +321,12 @@ def main():
 
     # 7. 放开占用格拦截，允许玩家单位向敌方占据格下达攻击指令
     struct.pack_into("<I", buf, PATCH_OCC_CHECK, NEW_OCC_CHECK_WORD)
+
+    # 9. 士兵放置范围限制：CUnit::CheckPlace 跳过 IsInPitchRect
+    struct.pack_into("<I", buf, PATCH_UNIT_PITCH, NEW_UNIT_PITCH_WORD)
+
+    # 10. 建筑布设区域限制：CScene::CheckPlaceBuilding 跳过 camp==1 矩形检查
+    struct.pack_into("<I", buf, PATCH_BUILDING_RECT, NEW_BUILDING_RECT_WORD)
 
     # 8. 代码洞二（已写入并重定位）
     os.makedirs(os.path.dirname(OUT_SO), exist_ok=True)
@@ -345,6 +363,14 @@ def main():
     i = dis(PATCH_OCC_CHECK)
     assert i.mnemonic == "nop", (i.mnemonic, i.op_str)
     print("占用格拦截:", hex(PATCH_OCC_CHECK), i.mnemonic)
+    i = dis(PATCH_UNIT_PITCH)
+    assert i.mnemonic == "b" and i.op_str == "#0x708b4", (i.mnemonic, i.op_str)
+    print("士兵放置范围:", hex(PATCH_UNIT_PITCH), i.mnemonic, i.op_str)
+    i = dis(PATCH_BUILDING_RECT)
+    assert i.mnemonic == "nop", (i.mnemonic, i.op_str)
+    print("建筑布设区域:", hex(PATCH_BUILDING_RECT), i.mnemonic)
+    # 分支编码应与 enc_b 计算一致（双重校验）
+    assert NEW_UNIT_PITCH_WORD == enc_b(PATCH_UNIT_PITCH, 0x708B4)
 
     # 校验钩子入口各关键指令
     def insn_at(off):

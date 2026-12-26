@@ -15,8 +15,9 @@
 //        - 不在射程内：移动中(2/4)交回原 UnitMainCore 继续沿路径推进；空闲时调用
 //          CActionAI::SerPlayerOrder 向建筑格下指令，由原 PlayerNodeListOrder 重定位到
 //          建筑旁空闲可达格并生成移动态，到达后再进入攻击态。
-//   3. 自动索敌：无玩家指令、无攻城意图且空闲时，先按原逻辑找 300 像素内最近敌单位；
-//      无近敌（弓手超射程视为无近敌）时在 ±12 格包围盒内找最近 camp==2 存活建筑并设意图。
+//   3. 自动索敌：无玩家指令、无攻城意图且空闲时，全图查找最近敌单位（不限 300px 射程，
+//      弓手等所有兵种统一追击）；全图无存活敌单位时，遍历攻城状态区候选表找全图最近
+//      camp==2 存活建筑并设意图（不再限制 ±12 格包围盒）。
 //   4. 占领：每次 DoAI 入口调用 siege_tick，按场景指针维护 bss 尾页状态机
 //      （0x17adc8 起：scene、state、候选数、占领坐标、候选表）。发现敌方建筑后进入
 //      state=1 并记录建筑原点候选；全图再无存活 camp==2 建筑时调用原 CScene::SetGridElment
@@ -228,45 +229,27 @@ auto_hook:
     bl ext_3b920                // CActionAI::SerPlayerOrder
     b .Lcore
 
-// ---- 自动索敌：先找近敌单位，无近敌则找附近敌方建筑 ----
+// ---- 自动索敌：全图找最近敌单位，无存活敌单位则全图找最近敌方建筑 ----
 .Lauto_target:
     bl ext_3ea00                // CObjectManager::Instance
     cbz x0, .Lauto_building
     ldr s0, [x19, #0x54]        // 自身世界 x
     ldr s1, [x19, #0x58]        // 自身世界 y
-    movz w16, #0x4396, lsl #16  // 300.0f（15 格搜索半径）；不可用 w0，x0 是 this
+    movz w16, #0x4980, lsl #16  // 1048576.0f（2^20，远超 96x60 大地图对角 2264 像素，等价全图搜索）
     fmov s2, w16
     bl ext_3f770                // CObjectManager::FindEnemyUnit(this,x,y,maxDist)
     cbz x0, .Lauto_building
-    mov x8, x0                  // 目标 CUnit*
-    // 弓手(4/5)沿用原逻辑：仅在射程内攻击，不自动追击
-    ldr w0, [x19, #0x2d8]
-    sub w0, w0, #4
-    cmp w0, #1
-    b.hi .Lorder_enemy
-    ldr x2, [x19, #0x420]       // UnitDef*
-    ldr s0, [x2, #0x30]
-    fmul s0, s0, s0
-    fcvtzs w4, s0               // int(射程^2)
-    ldr w2, [x19, #0x10]
-    ldr w3, [x19, #0x14]
-    ldr w5, [x8, #0x10]
-    ldr w6, [x8, #0x14]
-    sub w2, w5, w2
-    sub w3, w6, w3
-    mul w2, w2, w2
-    madd w2, w3, w3, w2
-    cmp w4, w2
-    b.lt .Lauto_building        // 弓手超射程：改看附近敌方建筑
-.Lorder_enemy:
-    ldr w2, [x8, #0x10]         // 目标 gx
-    ldr w3, [x8, #0x14]         // 目标 gy
+    ldr w2, [x0, #0x10]         // 目标 gx
+    ldr w3, [x0, #0x14]         // 目标 gy
     adrp x16, ext_1497a8
-    ldr x0, [x16, :lo12:ext_1497a8]
+    ldr x16, [x16, :lo12:ext_1497a8]
     mov x1, x19
-    bl ext_3b920
+    mov x0, x16
+    bl ext_3b920                // CActionAI::SerPlayerOrder(g_AI, unit, enemy_gx, enemy_gy)
     b .Lcore
 
+// 全图查找最近存活 camp==2 建筑：遍历攻城状态区候选表（siege_tick 已按场景维护）
+// 输入 x19=unit；返回 w0=1 时 w1=gx, w2=gy；未找到 w0=0
 .Lauto_building:
     bl find_near_building       // x19=unit；返回 w0=1, w1=gx, w2=gy
     cbz w0, .Lcore
@@ -366,7 +349,8 @@ siege_target_info:
 
 // =====================================================================
 // find_near_building: x19=unit（调用者保存）
-// 在本单位格 ±12 格包围盒内找最近的存活 camp==2 建筑格
+// 遍历攻城状态区候选表（siege_tick 已按当前场景收集全部 camp==2 建筑原点），
+// 校验存活后返回全图最近的一座建筑格；不再限定 ±12 格范围。
 // 返回 w0=1 时 w1=gx, w2=gy；未找到 w0=0
 // =====================================================================
 find_near_building:
@@ -377,86 +361,45 @@ find_near_building:
     stp x24, x25, [sp, #0x30]
     stp x26, x27, [sp, #0x40]
     str x28, [sp, #0x50]
-    adrp x16, ext_1497a8
-    ldr x0, [x16, :lo12:ext_1497a8]
-    cbz x0, .fnb_none
-    ldr w20, [x0, #0x400]       // gw
-    ldr w21, [x0, #0x404]       // gh
-    ldr x22, [x0, #0x3f8]       // rows
-    cbz x22, .fnb_none
-    ldr w23, [x19, #0x10]       // ux
-    ldr w24, [x19, #0x14]       // uy
-    // 包围盒边界
-    sub w0, w23, #12
-    cmp w0, #0
-    csel w0, w0, wzr, gt        // wx0
-    add w1, w23, #12
-    sub w2, w20, #1
-    cmp w1, w2
-    csel w1, w1, w2, lt         // wx1
-    sub w3, w24, #12
-    cmp w3, #0
-    csel w3, w3, wzr, gt        // wy0
-    add w4, w24, #12
-    sub w5, w21, #1
-    cmp w4, w5
-    csel w4, w4, w5, lt         // wy1
-    mov w25, w0
-    mov w26, w1
-    mov w27, w3
-    mov w28, w4
-    mov w9, #0x7fffffff         // best_d2
-    mov w10, #-1                // best_x
-    mov w11, #-1                // best_y
-    mov w12, w27                // y
-.fnb_y:
-    cmp w12, w28
-    b.gt .fnb_done
-    uxtw x0, w12
-    ldr x14, [x22, x0, lsl #3]  // row
-    cbz x14, .fnb_y_next
-    uxtw x0, w25
-    mov x1, #0x28
-    madd x15, x0, x1, x14       // cell = row + wx0*0x28
-    mov w13, w25                // x
-.fnb_x:
-    cmp w13, w26
-    b.gt .fnb_y_next
-    ldr w0, [x15]               // flags
-    tbz w0, #6, .fnb_x_next     // 0x40 building 标志
-    ldr x1, [x15, #8]
-    cbz x1, .fnb_x_next
-    ldr w0, [x1, #0xc]
-    cmp w0, #3
-    b.ne .fnb_x_next
-    ldr w0, [x1, #0x64]
-    cmp w0, #2
-    b.ne .fnb_x_next
-    ldrb w0, [x1, #0x28]
-    cbnz w0, .fnb_x_next
-    // 与自身格距离平方
-    sub w2, w13, w23
-    sub w3, w12, w24
+    adrp x16, ext_17adc8
+    add x20, x16, :lo12:ext_17adc8  // 攻城状态区基址
+    ldr w21, [x20, #0x0c]       // 候选数
+    cbz w21, .fnb_none
+    ldr w22, [x19, #0x10]       // ux
+    ldr w23, [x19, #0x14]       // uy
+    mov w24, #0x7fffffff        // best_d2
+    mov w25, #-1                // best_x
+    mov w26, #-1                // best_y
+    mov w27, #0                 // i
+    add x28, x20, #0x18         // 候选表
+.fnb_loop:
+    cmp w27, w21
+    b.ge .fnb_done
+    ldrb w0, [x28]
+    ldrb w1, [x28, #1]
+    bl siege_target_info        // 仍在原格且为存活 camp==2 建筑才有效
+    cbz w0, .fnb_next
+    ldrb w0, [x28]
+    ldrb w1, [x28, #1]
+    sub w2, w0, w22
+    sub w3, w1, w23
     mul w2, w2, w2
     madd w2, w3, w3, w2
-    cmp w2, w9
-    b.ge .fnb_x_next
-    mov w9, w2
-    mov w10, w13
-    mov w11, w12
-.fnb_x_next:
-    add x15, x15, #0x28
-    add w13, w13, #1
-    b .fnb_x
-.fnb_y_next:
-    add w12, w12, #1
-    b .fnb_y
+    cmp w2, w24
+    b.ge .fnb_next
+    mov w24, w2
+    mov w25, w0
+    mov w26, w1
+.fnb_next:
+    add x28, x28, #4
+    add w27, w27, #1
+    b .fnb_loop
 .fnb_done:
-    cmp w10, #0
+    cmp w25, #0
     b.lt .fnb_none
     mov w0, #1
-    mov w1, w10
-    mov w2, w11
+    mov w1, w25
+    mov w2, w26
     b .fnb_ret
 .fnb_none:
     mov w0, #0

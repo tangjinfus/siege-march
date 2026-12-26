@@ -204,3 +204,69 @@
    Activity 记录，logcat 无 FATAL/SIGSEGV/tombstone。游戏已置顶等待解锁后直接查看。
 3. 未获知锁屏凭据，未尝试猜测/绕过，实机画面与玩法验证仍待用户解锁或提供解锁方式后继续。
    验证尝试产物：`.cache/acceptance/lock.png`、`game01.png` 均为 0 字节空文件（安全锁屏所致）。
+
+## 编码前检查 - 全图索敌与放置限制（2026-12-26 15:20 ~ 15:47，历史会话补记）
+时间：2026-12-26 15:20:00
+- 依据：用户五项需求中的第 1 项（自动索敌取消 300px 半径、远程兵也追击、去掉 ±12 格范围）、
+  第 2 项（取消准备阶段士兵放置范围限制）、第 3 项（取消建筑布设区域限制）。
+- 可复用组件：`src/auto_hook.s` 既有 `siege_tick`/`city_scan`/`siege_target_info`/`find_near_building`、
+  `tools/patch_arm64.py` 原始字断言与反汇编校验、`tools/verify_reloc_sim.py`、`tools/build_apk.py`。
+- 命名约定：汇编标签英文小写下划线，注释与文档简体中文；沿用 ext_<VA> 重定位约定。
+- 不重复造轮子证明：`FindEnemyUnit` 已有距离过滤与 camp==2 过滤（0x649ec：`fmul s8,s2,s2` 后
+  `fcmpe s3,s8`，距离平方严格小于 maxDist²），只改传入 maxDist 即可全图；放置限制只需改写两处
+  条件分支，保留 `CheckPlaceUnit` 与足迹格循环的地形/占用校验，不新增校验逻辑。
+
+## 本轮操作 - 全图索敌与放置限制（2026-12-26 15:20 ~ 15:47）
+1. `src/auto_hook.s`：
+   - `.Lauto_target`：`FindEnemyUnit` 的 maxDist 由 `movz w16,#0x4396,lsl#16`（300.0f）改为
+     `movz w16,#0x4980,lsl#16`（0x49800000=1048576.0f，2^20，远超 96x60 大地图对角约 2264px）；
+     删除弓手(4/5)射程判定分支与 `.Lorder_enemy` 标签，所有兵种统一
+     `SerPlayerOrder(g_AI, unit, enemy_gx, enemy_gy)`；修正取 g_AI 后 `mov x0,x16; mov x1,x19`
+     的调用寄存器顺序。
+   - `find_near_building` 重写：不再扫 ±12 格包围盒（原 rows/flags 扫描），改为遍历攻城状态区
+     候选表（`ext_17adc8`：`+0x0c` 候选数、`+0x18` 起每项 4 字节 `{byte x, byte y}`），逐项调用
+     `siege_target_info` 校验存活后取全图最近建筑；栈帧改为 0x60 保存 x20..x28。
+   - 汇编 `.tools/auto_hook.o`：`.text` 2204 字节（0x89c），代码洞二 `0x800a0..0x8093c`。
+2. `tools/patch_arm64.py` 新增两个补丁点（含原始字断言、写入、反汇编复核与 `enc_b` 双重校验）：
+   - `PATCH_UNIT_PITCH=0x708E4`：`0x35FFFE80`（cbnz w0, 0x708b4）→ `0x17FFFFF4`（b 0x708b4），
+     `CUnit::CheckPlace` 不再调用 `IsInPitchRect`（0x3c790）部署区域校验；
+   - `PATCH_BUILDING_RECT=0x6A0BC`：`0x540004C0`（b.eq 0x6a154）→ `0xD503201F`（nop），
+     `CScene::CheckPlaceBuilding` 跳过 camp==1 的场地矩形检查。
+3. `tools/verify_reloc_sim.py`：`CAVE2_END` 0x80A18 → 0x8093C；外部目标元组未变。
+4. 运行 `patch_arm64.py` 与 `verify_reloc_sim.py` 均通过：
+   - 代码洞一 1648 字节（384 指令），代码洞二 2204 字节（551 指令，外部分支 8、adrp+lo12 11）；
+   - 输出 .so sha256 `ce8c716150c6d3fcb732d487930fd5ee76ac44a31b1d9649686980656421ba7f`。
+5. 运行 `tools/build_apk.py` 重打包为 `dist/要塞围城-大地图-1.4.6.apk`（48,796,635 字节，
+   sha256 `5e3841ee4b22f94e0eb6b0e38adfa9a7c8d3c9134c9e725e4281733e9b51c35a`），APK 内 .so 哈希一致。
+6. `adb install -r` 安装到平板 HA1F1T81 成功；游戏启动到主菜单并进入故事模式大地图关卡；
+   截图显示蓝方单位已出城主动追击红方（全图索敌生效）。
+
+## 编码后声明 - 全图索敌与放置限制
+- 复用：自动索敌结果仍走原 `SerPlayerOrder`→`PlayerNodeListOrder`→`UnitMainCore` 状态机；
+  建筑候选来自既有 `siege_tick`/`city_scan`；放置限制仅跳过范围判断，仍由原 `CheckPlaceUnit`
+  与 `CheckPlaceBuilding` 足迹循环做地形/占用校验。
+- 遵循约定：无 adrp 字面池裸地址，新增分支编码经 `enc_b` 校验；状态区与候选表沿用既有布局。
+- 写入范围：`src/auto_hook.s`、`tools/patch_arm64.py`、`tools/verify_reloc_sim.py`、
+  `.tools/auto_hook.o`、`build/`、`dist/`、`.claude/`；无项目外写入。
+
+## 补充操作 - 实机后续问题记录（2026-12-26 16:00 ~ 18:00，只读观察）
+1. 实机试玩反馈：全图追击仅个别单位响应（上墙/驻守单位未动）；游戏在 16:17:10（pid 15188）与
+   16:51:54（pid 27914）两次原生崩溃，崩溃点 `CActionAI::FindMapKeyElement()+612`（0x78a00），
+   由 `CGameManager::Update+712`（0x454d8）调用，`[g_AI+0x3f8]` rows 指针为 -1。
+2. 该问题由另一会话继续排查（只读分析，尚未修改代码或提交修复）；本会话未做任何修改。
+3. 用户后续提出：死亡单位尸体不自动消失、被箭矢射中后燃烧消失；战斗经验值与实时升级/去等级上限；
+   批量指挥模式——均未实施。
+
+## 补充操作 - 仓库补全上传（2026-12-26 18:00 ~ ）
+1. 用户指出远端仓库缺少解包资源与未提交改动，要求整理上传。
+2. 新增 `.gitattributes`（`apk/** -text`、二进制类型、`build/bigmap/map01.xml eol=lf`）；
+   调整 `.gitignore`：放开 `apk/`、`orig/`、`build/bigmap/`、`build/lib/arm64-v8a/libfortress-under-siege.so`，
+   新增忽略 `.cc-connect/`、`build/` 其余中间 APK。
+3. 新增 `orig/fortress-1.4.6-original.apk`（从项目上级目录原包复制，sha256 `addbc138…` 一致，
+   供 `build_apk.py` 脱离外部路径复现）；新增 `docs/screenshots/` 5 张干净实机截图；
+   更新 `README.md` 目录结构、功能列表（全图索敌与两个放置限制补丁）与构建说明。
+4. 验证：`apk/` 880 文件与原始 APK 逐条目逐字节一致；`patch_arm64.py` 与 `verify_reloc_sim.py`
+   重跑通过（.so sha256 `ce8c7161…`）。
+5. 提交并推送 `tangjinfus/siege-march` main（含代码改动、`apk/`、`orig/`、`build/bigmap/`、
+   `build/lib/arm64-v8a/`、`disasm/full_x86_64.asm`、`docs/screenshots/`、文档更新）。
+   未入库：`dist/`（APK 大文件）、`.keys/`、`.cache/`（含设备令牌）、`.cc-connect/`、`.tools/build-tools/`。

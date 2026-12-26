@@ -4,29 +4,47 @@
 arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离符号的 `libfortress-under-siege.so`，
 本工程通过反汇编定位 + 代码洞注入汇编实现新功能，并重打包为可安装 APK。
 
+> 复刻方向（2026-12-26 已确定）：用原游戏美术/音乐/地图资源在 **Godot 4** 重写游戏逻辑，
+> 目标平台 **Android**。架构简报见 `.claude/remake-architecture-report.md`，
+> 论坛经验整理见 `.claude/remake-experience-linuxdo-nodeseek.md`。
+
 ## 目录结构
 
 | 路径 | 说明 |
 |---|---|
 | `src/hook.s` | 第一注入模块：批量阵法落兵、阵法选择面板绘制、触摸拦截 |
-| `src/auto_hook.s` | 第二注入模块：自动索敌、攻城指令拦截、敌方城池全灭后占领 |
-| `tools/patch_arm64.py` | 补丁脚本：写入两个代码洞、回填 PC 相对重定位、静态校验 |
+| `src/auto_hook.s` | 第二注入模块：全图自动索敌、攻城指令拦截、敌方城池全灭后占领 |
+| `tools/patch_arm64.py` | 补丁脚本：写入两个代码洞与全部补丁点、回填 PC 相对重定位、静态校验 |
 | `tools/verify_reloc_sim.py` | ASLR 基址模拟校验（重放代码洞，断言所有引用目标） |
 | `tools/build_apk.py` | 重打包 APK（zipalign + apksigner v1/v2/v3）到 `dist/` |
-| `tools/gen_big_map.py` | 生成 96x60 大地图 `map01`（含敌营帐篷与可达性断言） |
-| `tools/armanno.py` | 按符号或地址反汇编辅助工具 |
+| `tools/gen_big_map.py` | 生成 96x60 大地图 `map01`（含敌营帐篷与可达性断言）到 `build/bigmap/` |
+| `tools/armanno.py` / `tools/armdis.py` | 按符号或地址反汇编辅助工具 |
 | `tools/plt_map.txt` | PLT 与导出符号地址表 |
 | `analysis/so_dynsym_demangled.txt` | `.so` 动态符号表（demangle） |
 | `disasm/arm64/` | 关键函数反汇编（CUnit/CActionAI/CGameState 等） |
-| `.claude/` | 上下文摘要、操作日志、验证报告 |
+| `disasm/full_x86_64.asm` | 全量 x86_64 反汇编（14.7MB，分析资料） |
+| `apk/` | 原 APK 逐字节解包目录（880 文件，含 `assets/` 560 个原游戏资源，供复刻取用） |
+| `orig/fortress-1.4.6-original.apk` | 原始 APK 副本（48,801,261 字节，sha256 `addbc138…`） |
+| `build/bigmap/` | 大地图产物 `map01.map` / `map01.xml` |
+| `build/lib/arm64-v8a/` | 补丁后 arm64 `.so`（`patch_arm64.py` 输出） |
+| `docs/screenshots/` | 实机截图（主菜单、大地图战斗、敌营战斗、阵法提示） |
+| `.claude/` | 上下文摘要、操作日志、验证报告、复刻架构简报与论坛经验整理 |
+
+不入库（`.gitignore`）：`dist/`（4 个重打包 APK，48.8MB/个）、`build/` 其余中间 APK、
+`.tools/build-tools/`、`.keys/`（签名密钥）、`.cache/`（本机缓存、验收截图、GitHub 设备令牌）、
+`.cc-connect/`（会话附件）。
 
 ## 已实现功能
 
-1. 人口上限 5 → 9999（0x65408）
+1. 人口上限 5 → 9999（`0x65408`）
 2. 阵法批量落兵（6 种阵法：坚阵/枪阵/长阵/箭形阵/人形阵/圆阵）+ 左侧阵法选择面板
-3. 我方单位自动索敌（300px）与手动攻城指令拦截、敌方城池全灭后占领生成玩家基地
-4. 放开占用格拦截，允许对敌方占据格下达攻击指令
-5. 第一关 96x60 大地图与 19 座敌方帐篷
+3. 我方单位全图自动索敌：`FindEnemyUnit` 搜索半径 300px → 1048576px（等价全图），
+   所有兵种（含弓手）统一追击；无存活敌单位时遍历候选表全图找最近 `camp==2` 建筑（不再限 ±12 格）
+4. 手动攻城指令拦截、敌方城池全灭后在敌建筑原点附近占领生成玩家基地（Wooden Keep，回退 Big Church）
+5. 放开占用格拦截，允许对敌方占据格下达攻击指令（`0x75254` nop）
+6. 取消士兵放置范围限制：`CUnit::CheckPlace` 跳过 `IsInPitchRect` 部署区域校验（`0x708e4` → `b 0x708b4`，保留地形/占用校验）
+7. 取消建筑布设区域限制：`CScene::CheckPlaceBuilding` 跳过 `camp==1` 的场地矩形检查（`0x6a0bc` → `nop`，保留足迹格占位/地形校验）
+8. 第一关 96x60 大地图与 19 座敌方帐篷（5 座 3x3 + 14 座 2x2，总 HP 10800）
 
 ## 构建流程
 
@@ -39,10 +57,15 @@ $CLANG --target=aarch64-linux-android -c src/hook.s -o .tools/hook.o
 $CLANG --target=aarch64-linux-android -c src/auto_hook.s -o .tools/auto_hook.o
 python tools/patch_arm64.py
 python tools/verify_reloc_sim.py
+python tools/gen_big_map.py
 python tools/build_apk.py
 ```
 
-输入原始 APK 位于 `apk/`（不入库），输出 APK 位于 `dist/`。
+`patch_arm64.py` 读取 `apk/lib/arm64-v8a/libfortress-under-siege.so`（原始 .so，sha256
+`91028147…`）与 `.tools/*.o`，输出 `build/lib/arm64-v8a/libfortress-under-siege.so`
+（当前 sha256 `ce8c7161…`）。`build_apk.py` 读取原始 APK（`orig/fortress-1.4.6-original.apk`
+或项目上级目录的同名原包，脚本先断言 sha256 `addbc138…`）并替换 `.so` 与 `build/bigmap/map01.*`，
+输出到 `dist/`（不入库）。
 
 ## 关键约束
 
@@ -50,5 +73,6 @@ python tools/build_apk.py
   外部地址一律写 `ext_<十六进制VA>` 符号，经 `.rela.text` 重定位回填 PC 相对编码。
 - 新增补丁点/外部引用必须同步更新 `patch_arm64.py` 的 `*_EXPECTED_*` 集合与
   `verify_reloc_sim.py` 的允许集合。
-- 代码洞：CAVE1 `0x132870`（≤0x790 字节至 0x133000）、CAVE2 `0x800A0..0x81094`、
-  第三零区 `0xA9344..0xAA338`。
+- 代码洞：CAVE1 `0x132870`（≤0x790 字节至 0x133000）、CAVE2 `0x800A0..0x81094`
+  （当前使用到 `0x8093C`）、第三零区 `0xA9344..0xAA338`。
+- `apk/` 与 `orig/` 为原版文件，禁止提交任何修改；`.gitattributes` 已禁止对 `apk/**` 做换行转换。
