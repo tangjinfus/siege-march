@@ -23,7 +23,7 @@ CAVE = 0x132870
 CAVE_CODE_END = 0x132E70   # circle_blocks 起始：其后为静态数据
 CAVE_TEXT_END = 0x132EE0   # hook .text 总长 0x670
 CAVE2 = 0x800A0
-CAVE2_END = 0x8093C
+CAVE2_END = 0x809CC
 BASE = 0x7A00000000
 
 

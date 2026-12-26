@@ -112,13 +112,34 @@ auto_hook:
     // 有攻城意图则继续执行攻城流程
     ldrb w0, [x19, #0x443]
     cbnz w0, .Lsiege_handle
-    // 仅空闲状态（1）自动索敌；移动(2/4)、攻击(0x10)等由原逻辑维持
+    // 攻击中(0x10)且仍有目标：交回原 UnitMainCore 校验目标并维持攻击
     ldr w0, [x19, #0x64]
-    cmp w0, #1
+    cmp w0, #0x10
+    b.eq .Lnc_atk
+    // 移动中(2/4)且有路径：交回原 UnitMainCore 沿路径推进
+    cmp w0, #2
+    b.eq .Lnc_move
+    cmp w0, #4
+    b.eq .Lnc_move
+    // 死亡(0x2000)/攻城就位(0x4000)状态交回原逻辑
+    cmp w0, #0x2000
+    b.eq .Lcore
+    cmp w0, #0x4000
+    b.eq .Lcore
+    // 其余（空闲含冷却锁定、巡逻 0x20/0x1000 等）：重新索敌
+    b .Lnc_retarget
+.Lnc_atk:
+    ldr x1, [x19, #0x2d0]
+    cbnz x1, .Lcore
+    b .Lnc_retarget
+.Lnc_move:
+    ldr w1, [x19, #0x68]
+    cmn w1, #1
     b.ne .Lcore
-    // 错误倒计时期间不重复下单，避免每帧刷错误提示
-    ldrb w0, [x19, #0x2cd]
-    cbnz w0, .Lcore
+.Lnc_retarget:
+    // 清除攻击冷却锁(+0x35c)与寻路错误倒计时(+0x2cd)，保证每轮 DoAI 都能响应敌人
+    strb wzr, [x19, #0x35c]
+    strb wzr, [x19, #0x2cd]
     b .Lauto_target
 
 // ---- 攻城意图处理：在射程内直接攻击建筑，否则寻路接近 ----
@@ -241,6 +262,9 @@ auto_hook:
     cbz x0, .Lauto_building
     ldr w2, [x0, #0x10]         // 目标 gx
     ldr w3, [x0, #0x14]         // 目标 gy
+    // 地图外（负坐标）敌人不追：原版寻路只对地图内目标格写攻击态，追过去只会卡在边界空砍
+    orr w4, w2, w3
+    tbnz w4, #0x1f, .Lauto_building
     adrp x16, ext_1497a8
     ldr x16, [x16, :lo12:ext_1497a8]
     mov x1, x19
@@ -745,4 +769,49 @@ siege_tick:
     ldp x21, x22, [sp, #0x20]
     ldp x19, x20, [sp, #0x10]
     ldp x29, x30, [sp], #0x40
+    ret
+
+// =====================================================================
+// FindMapKeyElement 表写越界守卫（修复大地图多 base 足迹导致的崩溃）
+//
+// 原版 CActionAI::FindMapKeyElement（0x7879c）第二阶段把 0x200（base）格
+// 包围盒内每格写入 CActionAI+0x2a8 起的固定表（每项 8 字节，行步长 6，
+// idx=(y-y0+1)*6+(x-x0+1)，x0/y0 为盒子左上格）。原版仅假设单个 5x4 城堡，
+// 最大 idx=36；大地图出现多个 base 足迹时盒子跨度 65~84 格，idx 可达 222，
+// 越界覆写 +0x3f8(rows 指针)/+0x400(gw)/+0x404(gh)/+0x408(起点)/+0x418
+// (盒子原点)/+0x420(盒子宽高) 及路径数组，导致 0x78a00 解引用与 OpenNote
+// 写 0xffff 崩溃。全二进制无任何读取该表的代码，故仅需阻止越界写。
+//
+// 两个入口替换两处 str 对（0x78a2c/0x78a30 与 0x78a88/0x78a8c）：
+//   - 目标地址 x0 = x19 + idx*8；delta = x0 - x19；仅 delta <= 0x140
+//     （idx <= 40，表项 0..40 位于 0x2a8..0x3ef，0x3f0 起为状态字节）时写入；
+//   - 原 str 对之后紧跟依赖标志位的分支（0x78a34 b.eq 依赖 0x78a20 的
+//     cmp w1,w5-1；0x78a90 b.ge 依赖 0x78a78 的 cmp w3,w1），bl 返回后
+//     必须恢复对应 cmp 标志；
+//   - x30 在原函数 0x78a2c 之后为死值（0x789e4 每格重载），但 bl 会把 LR 写入
+//     x30，故入口先用 sp 保存 LR，再用 x30 作临时寄存器，返回前恢复。
+// =====================================================================
+guard_pair1:
+    str x30, [sp, #-16]!
+    sub x30, x0, x19
+    cmp x30, #0x140
+    b.hi .gp1_skip
+    str w1, [x0, #0x2a8]
+    str w10, [x0, #0x2ac]
+.gp1_skip:
+    sub w30, w5, #1
+    cmp w1, w30
+    ldr x30, [sp], #16
+    ret
+
+guard_skip:
+    str x30, [sp, #-16]!
+    sub x30, x0, x19
+    cmp x30, #0x140
+    b.hi .gsk_skip
+    str w4, [x0, #0x2a8]
+    str w4, [x0, #0x2ac]
+.gsk_skip:
+    cmp w3, w1
+    ldr x30, [sp], #16
     ret

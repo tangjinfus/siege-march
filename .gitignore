@@ -1,6 +1,7 @@
 # 构建中间产物与体积较大的工具链不入库（apk/、orig/、build/bigmap、build/lib 等已入库）
 build/*
 !build/bigmap/
+!build/xml/
 !build/lib/
 build/lib/*
 !build/lib/arm64-v8a/

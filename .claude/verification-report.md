@@ -239,3 +239,40 @@
 4. 预检：apk/ 文本、代码 diff 无全局 pre-commit 的冲突/调试语句/密钥模式命中。
 5. `.gitattributes` 保护 `apk/**` 等不做换行转换；提交后校验 `git ls-files --eol apk/` 为 `-text` 且工作区文件未变化。
 6. 未入库项：`dist/`、`.keys/`、`.cache/`、`.cc-connect/`、`.tools/build-tools/` 及临时 `.tools/t_*` 等。
+
+---
+
+# 验证报告（去等级限制）
+
+时间：2026-12-27 01:52:00
+结论：通过（静态 + 构建 + 实机升级验证）。
+
+## 一、变更清单
+| 项目 | 说明 | 状态 |
+|---|---|---|
+| `tools/gen_upgradedef.py` | 生成 unit 组 maxlevel=9999 的 upgradedef 副本，内置逐项断言 | 已新增 |
+| `tools/build_apk.py` | REPLACEMENTS 新增 `assets/upgradedef.xml` | 已修改 |
+| `.gitignore` / `.gitattributes` | 放开 `build/xml/`，固定 CRLF | 已修改 |
+| `build/xml/upgradedef.xml` | 6760 字节 sha256 `c77be66f…` | 已生成 |
+| `dist/要塞围城-大地图-1.4.6.apk` | sha256 `9ff26300…`，已安装 | 已验证 |
+
+## 二、验证项与结果
+1. 原始 upgradedef.xml 哈希断言 `47623e8f…` 通过；生成副本仅 16 行 maxlevel 由 10/50 变 9999，
+   其余 48 行（含 building/stronghold 组）逐字节不变，CRLF 48 处、无 BOM。
+2. `build_apk.py` 回读核对：APK 内 4 个替换条目与源文件逐字节一致；APK 内 .so 仍为
+   `b610ba8a…`（全图索敌修复版）。
+3. `verify_reloc_sim.py` 重跑通过：cave1 384 指令、cave2 587 指令。
+4. 实机：LV1→LV20→LV60→LV100 连续升级成功，价格按 `price*(level+1)` 递增（100→650→3050→5050），
+   属性与公式逐项吻合（LV20 217/53，LV100 817/197）。
+5. 第 1 关实机：自动索敌/攻城/胜利结算正常，`logcat -b crash` 无新增崩溃。
+
+## 三、风险与未验证项
+1. 未实测 Arthur（id=15，原上限 50）与其它兵种，但共享同一 maxlevel 解析与公式路径。
+2. 高等级价格线性增长（9999 级约 330 万金币），属原公式行为，非缺陷。
+3. base/building/stronghold 未放开（basedef 仅 4 级且 GUI base 分支无判空），如用户需要另行设计。
+4. 既有 `draw_hook` 空指针崩溃（非本次引入，用户已取消修复）仍存在于非战斗界面切换时。
+
+## 四、评分
+- 技术维度：代码质量 90、测试覆盖 82、规范遵循 92。
+- 战略维度：需求匹配 95、架构一致 90、风险评估 85。
+- 综合：89 分，建议“通过”（核心需求已实机验证，剩余为既有范围外事项）。

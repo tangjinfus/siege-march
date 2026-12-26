@@ -17,3 +17,4 @@ apk/** -text
 # 反汇编文本与生成地图 XML 保持原始字节/换行
 disasm/full_x86_64.asm -text
 build/bigmap/map01.xml text eol=lf
+build/xml/upgradedef.xml text eol=crlf

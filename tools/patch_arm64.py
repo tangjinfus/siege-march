@@ -22,6 +22,8 @@
      校验部署区域（保留 CheckPlaceUnit 的地形/占用校验）
  10. 0x6a0bc：b.eq 0x6a154 -> nop，CScene::CheckPlaceBuilding 跳过 camp==1 的场地矩形
      检查（保留足迹格循环的占位与地形校验）
+ 11. 0x78a2c/0x78a30/0x78a88/0x78a8c：FindMapKeyElement +0x2a8 表写越界守卫（bl 守卫 + nop）
+ 12. 0x72c28：cbz w0, 0x72ce0 -> b 0x72ce0，DoAI 入口冷却锁不再阻断 auto_hook
 
 重定位：
   Android 以随机基址加载 .so，注入代码不得把绝对虚拟地址写进字面池
@@ -64,6 +66,17 @@ PATCH_AI_CALL = 0x72CFC
 PATCH_OCC_CHECK = 0x75254
 PATCH_UNIT_PITCH = 0x708E4        # CUnit::CheckPlace：跳过 IsInPitchRect 部署区域限制
 PATCH_BUILDING_RECT = 0x6A0BC     # CScene::CheckPlaceBuilding：跳过 camp==1 的场地矩形限制
+# FindMapKeyElement +0x2a8 表写越界守卫（大地图多 base 足迹崩溃修复）：
+#   0x78a2c/0x78a30 为 str w1,[x0,#0x2a8] + str w10,[x0,#0x2ac]
+#   0x78a88/0x78a8c 为 str w4,[x0,#0x2a8] + str w4,[x0,#0x2ac]
+PATCH_TABLE1_STR = 0x78A2C        # -> bl guard_pair1
+PATCH_TABLE1_STR2 = 0x78A30       # -> nop
+PATCH_TABLE2_STR = 0x78A88        # -> bl guard_skip
+PATCH_TABLE2_STR2 = 0x78A8C       # -> nop
+# DoAI 入口冷却锁门控：0x72c28 原为 cbz w0, 0x72ce0（锁==0 才进入 auto_hook 路径）。
+# 锁只在 state 0x10 分支清除，带锁且 state==1 时原逻辑 ChangeState(1) 同状态空操作，
+# 导致单位攻击一次后永久不再调用 auto_hook / UnitMainCore。改为无条件 b 0x72ce0。
+PATCH_AI_LOCK = 0x72C28
 
 ORIG_POP_CAP_WORD = 0x528000A1        # mov w1, #5
 NEW_POP_CAP_WORD = 0x5284E1E1         # movz w1, #0x270f (9999)
@@ -77,10 +90,17 @@ ORIG_UNIT_PITCH_WORD = 0x35FFFE80     # cbnz w0, 0x708b4（IsInPitchRect 通过�
 NEW_UNIT_PITCH_WORD = 0x17FFFFF4      # b 0x708b4（无条件继续，交由 CheckPlaceUnit 校验地形/占用）
 ORIG_BUILDING_RECT_WORD = 0x540004C0  # b.eq 0x6a154（camp==1 进入场地矩形检查）
 NEW_BUILDING_RECT_WORD = 0xD503201F   # nop（跳过矩形检查，保留足迹格循环）
+ORIG_TABLE1_STR_WORD = 0xB902A801     # str w1, [x0, #0x2a8]
+ORIG_TABLE1_STR2_WORD = 0xB902AC0A    # str w10, [x0, #0x2ac]
+ORIG_TABLE2_STR_WORD = 0xB902A804     # str w4, [x0, #0x2a8]
+ORIG_TABLE2_STR2_WORD = 0xB902AC04    # str w4, [x0, #0x2ac]
+ORIG_AI_LOCK_WORD = 0x340005C0        # cbz w0, 0x72ce0（+0x35c 冷却锁为 0 才进入 auto_hook）
+NEW_AI_LOCK_WORD = 0x1400002E         # b 0x72ce0（无条件进入，锁不再阻断 auto_hook）
+NEW_NOP_WORD = 0xD503201F             # nop
 
 SYMBOLS = ["batch_hook", "draw_hook", "touch_hook", "tramp_touch_begin",
            "circle_blocks", "form_strings"]
-AUTO_SYMBOLS = ["auto_hook"]
+AUTO_SYMBOLS = ["auto_hook", "guard_pair1", "guard_skip"]
 # 代码区结束符号：其后为静态数据（.byte / .asciz），不参与反汇编指令校验
 HOOK_CODE_END_SYMBOL = "circle_blocks"
 AUTO_CODE_END_SYMBOL = None  # auto_hook 全部为指令，代码区即整个 .text
@@ -297,6 +317,11 @@ def main():
     assert rd32(PATCH_OCC_CHECK) == ORIG_OCC_CHECK_WORD, "0x75254 原始指令不匹配"
     assert rd32(PATCH_UNIT_PITCH) == ORIG_UNIT_PITCH_WORD, "0x708e4 原始指令不匹配"
     assert rd32(PATCH_BUILDING_RECT) == ORIG_BUILDING_RECT_WORD, "0x6a0bc 原始指令不匹配"
+    assert rd32(PATCH_TABLE1_STR) == ORIG_TABLE1_STR_WORD, "0x78a2c 原始指令不匹配"
+    assert rd32(PATCH_TABLE1_STR2) == ORIG_TABLE1_STR2_WORD, "0x78a30 原始指令不匹配"
+    assert rd32(PATCH_TABLE2_STR) == ORIG_TABLE2_STR_WORD, "0x78a88 原始指令不匹配"
+    assert rd32(PATCH_TABLE2_STR2) == ORIG_TABLE2_STR2_WORD, "0x78a8c 原始指令不匹配"
+    assert rd32(PATCH_AI_LOCK) == ORIG_AI_LOCK_WORD, "0x72c28 原始指令不匹配"
 
     # 1. 人口上限 5 -> 9999
     struct.pack_into("<I", buf, PATCH_POP_CAP, NEW_POP_CAP_WORD)
@@ -327,6 +352,17 @@ def main():
 
     # 10. 建筑布设区域限制：CScene::CheckPlaceBuilding 跳过 camp==1 矩形检查
     struct.pack_into("<I", buf, PATCH_BUILDING_RECT, NEW_BUILDING_RECT_WORD)
+
+    # 11. FindMapKeyElement +0x2a8 表写越界守卫：两处 str 对改为 bl 守卫 + nop
+    gp1_va = CAVE2 + auto_syms["guard_pair1"]
+    gsk_va = CAVE2 + auto_syms["guard_skip"]
+    struct.pack_into("<I", buf, PATCH_TABLE1_STR, enc_bl(PATCH_TABLE1_STR, gp1_va))
+    struct.pack_into("<I", buf, PATCH_TABLE1_STR2, NEW_NOP_WORD)
+    struct.pack_into("<I", buf, PATCH_TABLE2_STR, enc_bl(PATCH_TABLE2_STR, gsk_va))
+    struct.pack_into("<I", buf, PATCH_TABLE2_STR2, NEW_NOP_WORD)
+
+    # 12. DoAI 入口冷却锁门控：cbz -> 无条件 b 0x72ce0，带锁单位也进入 auto_hook 路径
+    struct.pack_into("<I", buf, PATCH_AI_LOCK, NEW_AI_LOCK_WORD)
 
     # 8. 代码洞二（已写入并重定位）
     os.makedirs(os.path.dirname(OUT_SO), exist_ok=True)
@@ -369,8 +405,39 @@ def main():
     i = dis(PATCH_BUILDING_RECT)
     assert i.mnemonic == "nop", (i.mnemonic, i.op_str)
     print("建筑布设区域:", hex(PATCH_BUILDING_RECT), i.mnemonic)
+    for va, target, name in (
+        (PATCH_TABLE1_STR, gp1_va, "表守卫1"),
+        (PATCH_TABLE2_STR, gsk_va, "表守卫2"),
+    ):
+        i = dis(va)
+        assert i.mnemonic == "bl" and i.op_str == "#" + hex(target), (i.mnemonic, i.op_str)
+        print(name + ":", hex(va), i.mnemonic, i.op_str)
+    for va in (PATCH_TABLE1_STR2, PATCH_TABLE2_STR2):
+        i = dis(va)
+        assert i.mnemonic == "nop", (i.mnemonic, i.op_str)
+        print("表守卫占位:", hex(va), i.mnemonic)
+    i = dis(PATCH_AI_LOCK)
+    assert i.mnemonic == "b" and i.op_str == "#0x72ce0", (i.mnemonic, i.op_str)
+    print("AI 冷却锁门控:", hex(PATCH_AI_LOCK), i.mnemonic, i.op_str)
+    # 守卫函数体静态复核：只允许保存/恢复 LR、计算 delta、条件写表、还原 cmp 标志
+    for sym, nxt_sym in (("guard_pair1", "guard_skip"), ("guard_skip", None)):
+        start = auto_syms[sym]
+        nxt = auto_syms[nxt_sym] if nxt_sym else len(auto)
+        code = bytes(buf[CAVE2 + start:CAVE2 + nxt])
+        insns = list(md.disasm(code, CAVE2 + start))
+        assert insns[0].mnemonic == "str" and insns[0].op_str == "x30, [sp, #-0x10]!", (
+            sym, insns[0].mnemonic, insns[0].op_str)
+        assert insns[-2].mnemonic == "ldr" and insns[-2].op_str == "x30, [sp], #0x10", (
+            sym, insns[-2].mnemonic, insns[-2].op_str)
+        assert insns[-1].mnemonic == "ret", (sym, insns[-1].mnemonic)
+        for ins in insns[1:-2]:
+            assert ins.mnemonic in ("sub", "cmp", "b.hi", "str"), (sym, ins.mnemonic, ins.op_str)
+            if ins.mnemonic == "str":
+                assert ins.op_str.endswith(("#0x2a8]", "#0x2ac]")), (sym, ins.mnemonic, ins.op_str)
+    print("表守卫函数体校验通过: guard_pair1=%#x guard_skip=%#x" % (gp1_va, gsk_va))
     # 分支编码应与 enc_b 计算一致（双重校验）
     assert NEW_UNIT_PITCH_WORD == enc_b(PATCH_UNIT_PITCH, 0x708B4)
+    assert NEW_AI_LOCK_WORD == enc_b(PATCH_AI_LOCK, 0x72CE0)
 
     # 校验钩子入口各关键指令
     def insn_at(off):

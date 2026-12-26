@@ -18,6 +18,7 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 | `tools/verify_reloc_sim.py` | ASLR 基址模拟校验（重放代码洞，断言所有引用目标） |
 | `tools/build_apk.py` | 重打包 APK（zipalign + apksigner v1/v2/v3）到 `dist/` |
 | `tools/gen_big_map.py` | 生成 96x60 大地图 `map01`（含敌营帐篷与可达性断言）到 `build/bigmap/` |
+| `tools/gen_upgradedef.py` | 生成去等级限制版 `upgradedef.xml`（unit 组 maxlevel=9999）到 `build/xml/` |
 | `tools/armanno.py` / `tools/armdis.py` | 按符号或地址反汇编辅助工具 |
 | `tools/plt_map.txt` | PLT 与导出符号地址表 |
 | `analysis/so_dynsym_demangled.txt` | `.so` 动态符号表（demangle） |
@@ -26,6 +27,7 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 | `apk/` | 原 APK 逐字节解包目录（880 文件，含 `assets/` 560 个原游戏资源，供复刻取用） |
 | `orig/fortress-1.4.6-original.apk` | 原始 APK 副本（48,801,261 字节，sha256 `addbc138…`） |
 | `build/bigmap/` | 大地图产物 `map01.map` / `map01.xml` |
+| `build/xml/` | 去等级限制版 `upgradedef.xml`（unit 组 maxlevel=9999） |
 | `build/lib/arm64-v8a/` | 补丁后 arm64 `.so`（`patch_arm64.py` 输出） |
 | `docs/screenshots/` | 实机截图（主菜单、大地图战斗、敌营战斗、阵法提示） |
 | `.claude/` | 上下文摘要、操作日志、验证报告、复刻架构简报与论坛经验整理 |
@@ -45,6 +47,9 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 6. 取消士兵放置范围限制：`CUnit::CheckPlace` 跳过 `IsInPitchRect` 部署区域校验（`0x708e4` → `b 0x708b4`，保留地形/占用校验）
 7. 取消建筑布设区域限制：`CScene::CheckPlaceBuilding` 跳过 `camp==1` 的场地矩形检查（`0x6a0bc` → `nop`，保留足迹格占位/地形校验）
 8. 第一关 96x60 大地图与 19 座敌方帐篷（5 座 3x3 + 14 座 2x2，总 HP 10800）
+9. 去士兵等级上限：`assets/upgradedef.xml` 中 unit 组 16 项（含 Arthur）`maxlevel` 改为 9999，
+   超出原 10/50 级后仍可升级，属性沿用原公式（hp=base+max(trunc(base×0.1×(level-1)),10)，
+   atk/def=base+ceil(base×0.1×(level-1))）
 
 ## 构建流程
 
@@ -58,14 +63,15 @@ $CLANG --target=aarch64-linux-android -c src/auto_hook.s -o .tools/auto_hook.o
 python tools/patch_arm64.py
 python tools/verify_reloc_sim.py
 python tools/gen_big_map.py
+python tools/gen_upgradedef.py
 python tools/build_apk.py
 ```
 
 `patch_arm64.py` 读取 `apk/lib/arm64-v8a/libfortress-under-siege.so`（原始 .so，sha256
 `91028147…`）与 `.tools/*.o`，输出 `build/lib/arm64-v8a/libfortress-under-siege.so`
-（当前 sha256 `ce8c7161…`）。`build_apk.py` 读取原始 APK（`orig/fortress-1.4.6-original.apk`
-或项目上级目录的同名原包，脚本先断言 sha256 `addbc138…`）并替换 `.so` 与 `build/bigmap/map01.*`，
-输出到 `dist/`（不入库）。
+（当前 sha256 `b610ba8a…`）。`build_apk.py` 读取原始 APK（`orig/fortress-1.4.6-original.apk`
+或项目上级目录的同名原包，脚本先断言 sha256 `addbc138…`）并替换 `.so`、
+`build/bigmap/map01.*` 与 `build/xml/upgradedef.xml`，输出到 `dist/`（不入库）。
 
 ## 关键约束
 

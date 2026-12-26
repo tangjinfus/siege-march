@@ -270,3 +270,50 @@
 5. 提交并推送 `tangjinfus/siege-march` main（含代码改动、`apk/`、`orig/`、`build/bigmap/`、
    `build/lib/arm64-v8a/`、`disasm/full_x86_64.asm`、`docs/screenshots/`、文档更新）。
    未入库：`dist/`（APK 大文件）、`.keys/`、`.cache/`（含设备令牌）、`.cc-connect/`、`.tools/build-tools/`。
+
+## 本轮操作 - 去等级限制（2026-12-27 00:30 ~ 01:50）
+1. 只读调查结论（沿用并修正）：
+   - 等级限制来源仅为 `CUpgradeManager::Upgrade` 0x73b70（0x73bb4 `cmp w1,w0` + 0x73bb8 `b.lt`）
+     与 `IsMaxLevel` 0x73c34（0x73c78 `cmp w1,w0` + 0x73c80 `cset w0,eq`），比较对象为
+     `upgradedef.xml` 的 `maxlevel` 属性（解析器 0x594c0 写入 def+0x24）。
+   - 属性公式（`CUnit::SetLevel` 0x70bfc 与 GUI 两处预览 0x532a0/0x52858）无上限；
+     `csel w4,w4,w5,gt` 语义为 `max(bonus,10)`（下限 10），不是封顶 10。
+   - base/building/stronghold 不放开：basedef 仅 1..4 级，GUI base 分支 0x5364c/0x52900
+     读 def 后无判空。
+2. 实施方案（数据驱动，不改 .so）：
+   - 新增 `tools/gen_upgradedef.py`：只读 `apk/assets/upgradedef.xml`，仅改写 unit 组 16 项
+     （id 0..15，含 Arthur）`maxlevel` 为 9999，保持 CRLF/无 BOM/其余字节不变，输出
+     `build/xml/upgradedef.xml`（6760 字节，sha256 c77be66f…）。
+   - `tools/build_apk.py` 的 `REPLACEMENTS` 新增 `assets/upgradedef.xml` 条目。
+   - `.gitignore` 放开 `!build/xml/`；`.gitattributes` 新增 `build/xml/upgradedef.xml text eol=crlf`。
+3. 构建与安装：
+   - `python tools/gen_upgradedef.py` 通过（16 项 9999，building/stronghold 未动）。
+   - `python tools/build_apk.py` 通过：替换条目 4 个（.so、map01.map、map01.xml、upgradedef.xml），
+     输出 `dist/要塞围城-大地图-1.4.6.apk` 48,796,635 字节，sha256
+     `9ff263002136b50ddc1a0da00ca028d12c10b137bf71506a5ce12394944ce653`；APK 内 .so 仍为
+     `b610ba8a…`、upgradedef 为 `c77be66f…`。
+   - `adb install -r` 成功（lastUpdateTime 2026-12-27 01:33:26）。
+4. 实机验证（平板 HA1F1T81）：
+   - 升级界面长矛兵（Spearman，base hp75/atk18）从 LV1 连续点到 LV20、LV60、LV100，
+     按钮始终可点、等级文本 l20/l60/l100 正常；LV20 显示 hp217/atk53，与公式
+     hp=75+trunc(75*0.1*19)=217、atk=18+ceil(18*0.1*19)=53 一致；LV100 显示 hp817/atk197，
+     与 75+742=817、18+179=197 一致。原上限 10 级已突破。
+   - 第 1 关（96x60 大地图）开始战斗：友军自动出城迎击并取得 Victory（战术等级专家），
+     正常进入第 2 天部署界面；全程无新崩溃（`logcat -b crash` 12-27 01:36:53 后无新增）。
+5. 已知既有崩溃（非本次改动引入）：`draw_hook` 在非战斗/无选中建筑界面调用
+   `GUIBuildPanel::GetSelectedItemType()`（0x4bbd8）时 x0 为空，导致 12-27 00:27:53 与
+   01:36:53 两次崩溃（`#01 pc 0x132c4c`）。该问题用户已明确取消修复（第40条），本次未处理。
+
+## 编码前检查 - 去等级限制
+- 已查阅上下文摘要：`.claude/context-summary-去等级限制.md`
+- 复用组件：`tools/build_apk.py` 的 REPLACEMENTS 机制；`tools/gen_big_map.py` 的生成脚本风格。
+- 命名/风格：沿用脚本小写命名、中文注释、断言失败即退出、输出仅写 build/ 与 dist/。
+- 不重复造轮子：确认无现有脚本改写 upgradedef；build_apk.py 替换表机制可直接复用。
+
+## 编码后声明 - 去等级限制
+- 复用：APK 替换表（build_apk.py）与既有 assets 替换验证路径（map01 已实证）。
+- 遵循约定：未修改 `apk/` 原始资源；生成副本放 `build/xml/`；中文注释与输出；脚本内置断言。
+- 对比相似实现：`gen_big_map.py` 输出 map01.*，本脚本输出 upgradedef.xml，结构一致。
+- 未重复造轮子：未新增任何 .so 代码洞或重定位逻辑，无需改 patch_arm64.py/verify_reloc_sim.py。
+- 写入范围：`tools/gen_upgradedef.py`、`tools/build_apk.py`、`.gitignore`、`.gitattributes`、
+  `build/xml/upgradedef.xml`、`dist/`、`.claude/`、`.cache/`；无项目外写入。

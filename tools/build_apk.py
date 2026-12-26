@@ -6,7 +6,8 @@
   1. 读取项目目录中的原始 APK（先断言原始 APK 哈希未变），逐条复刻全部条目
      （保留压缩方式与时间戳），按替换表替换以下条目：
        - lib/arm64-v8a/libfortress-under-siege.so ← build/ 下的补丁版 .so；
-       - assets/map01.map / assets/map01.xml ← build/bigmap/ 下的大地图（阶段二）。
+       - assets/map01.map / assets/map01.xml ← build/bigmap/ 下的大地图（阶段二）；
+       - assets/upgradedef.xml ← build/xml/ 下的去等级限制版（unit 组 maxlevel=9999）。
      同时剔除旧 v1 签名文件（MANIFEST.MF / *.SF / *.RSA 等）。
   2. 调用项目内 build-tools 的 zipalign 对齐。
   3. 使用项目内密钥以 v1+v2+v3 方案签名，输出到 dist/。
@@ -28,11 +29,13 @@ ORIG_SHA256 = "addbc138c32c499cff366c93d0bf599dbf0f1405844b7e415ff4dcabafecf27c"
 PATCHED_SO = os.path.join(ROOT, "build", "lib", "arm64-v8a", "libfortress-under-siege.so")
 SO_ENTRY = "lib/arm64-v8a/libfortress-under-siege.so"
 BIGMAP_DIR = os.path.join(ROOT, "build", "bigmap")
+XML_DIR = os.path.join(ROOT, "build", "xml")
 # 条目名 -> 源文件；所有源文件必须存在，且每个条目必须命中一次
 REPLACEMENTS = {
     SO_ENTRY: PATCHED_SO,
     "assets/map01.map": os.path.join(BIGMAP_DIR, "map01.map"),
     "assets/map01.xml": os.path.join(BIGMAP_DIR, "map01.xml"),
+    "assets/upgradedef.xml": os.path.join(XML_DIR, "upgradedef.xml"),
 }
 UNSIGNED_APK = os.path.join(ROOT, "build", "fortress-mod-unsigned.apk")
 ALIGNED_APK = os.path.join(ROOT, "build", "fortress-mod-aligned.apk")
