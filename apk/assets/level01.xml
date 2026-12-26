@@ -1,0 +1,408 @@
+﻿<level mode="normal" goldrate="1" map="1" award="100">
+
+	<wave>
+		
+		<group time="1">
+			
+		</group>	
+		<dialog dialog="19" head="0"/>
+		
+		<group time="6">
+			<unit name="bugler" gx="-3" gy="20"/>
+		</group>
+
+  	<group time="12">
+	
+		</group>	
+		<dialog dialog="20" head="0"/>
+		<group time="25">
+
+		</group>	
+		<dialog dialog="21" head="0"/>
+		<group time="30">
+			<unit name="Savage" gx="-4" gy="10"/>
+			<unit name="Savage" gx="-4" gy="12"/>
+			<unit name="Savage" gx="-4" gy="14"/>
+			<unit name="Savage" gx="-4" gy="16"/>
+			<unit name="Savage" gx="-4" gy="18"/>
+			<unit name="Savage" gx="-6" gy="10" lv="2"/>
+			<unit name="Savage" gx="-6" gy="12"/>
+			<unit name="Savage" gx="-6" gy="14"/>
+			<unit name="Savage" gx="-6" gy="16"/>
+			<unit name="Savage" gx="-6" gy="18"/>
+			<unit name="Viking" gx="-2" gy="13" lv="2"/>
+			<unit name="Viking" gx="-2" gy="15"/>
+		</group>
+		
+		<group time="38">
+	  </group>
+   	<dialog dialog="22" head="0"/>
+   	
+   	<group time="52">
+   	
+   	</group>
+   	<dialog dialog="23" head="0"/>
+   			
+		<group time="55">
+			<unit name="Savage" gx="-4" gy="24"/>
+			<unit name="Savage" gx="-4" gy="26"/>
+			<unit name="Savage" gx="-4" gy="28" lv="2"/>
+			<unit name="Savage" gx="-4" gy="30"/>
+			<unit name="Savage" gx="-4" gy="32"/>
+			<unit name="Savage" gx="-6" gy="24" lv="2"/>
+			<unit name="Savage" gx="-6" gy="26"/>
+			<unit name="Savage" gx="-6" gy="28"/>
+			<unit name="Savage" gx="-6" gy="30" lv="2"/>
+			<unit name="Savage" gx="-6" gy="32"/>
+			<unit name="Viking" gx="-2" gy="27"/>
+			<unit name="Viking" gx="-2" gy="29" lv="2"/>
+		</group>
+    <group time="65">
+		</group>
+  	<dialog dialog="24" head="0"/>
+  	
+
+	
+		<group time="80">
+
+			<unit name="Peasant E" gx="-4" gy="21"/>
+			<unit name="Peasant E" gx="-4" gy="22" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="23"/>
+
+
+			<unit name="Peasant E" gx="-4" gy="26"/>
+			<unit name="Peasant E" gx="-4" gy="27" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="28"/>
+
+
+			<unit name="Peasant E" gx="-6" gy="21" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="22"/>
+			<unit name="Peasant E" gx="-6" gy="23"/>
+
+
+			<unit name="Peasant E" gx="-6" gy="26"/>
+			<unit name="Peasant E" gx="-6" gy="27" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="28"/>
+
+
+		</group>
+	 	<dialog dialog="25" head="0"/>
+	</wave>
+
+	<wave>
+	 	<group time="5">
+			<unit name="bugler" gx="-3" gy="20"/>
+		</group>
+		<dialog dialog="1" head="0"/>
+		<group time="10">
+			<unit name="Savage" gx="-4" gy="10"/>
+			<unit name="Savage" gx="-4" gy="12"/>
+			<unit name="Savage" gx="-4" gy="14" lv="2"/>
+			<unit name="Savage" gx="-4" gy="16"/>
+			<unit name="Savage" gx="-4" gy="18" lv="2"/>
+			<unit name="Savage" gx="-6" gy="10" lv="2"/>
+			<unit name="Savage" gx="-6" gy="12"/>
+			<unit name="Savage" gx="-6" gy="14"/>
+			<unit name="Savage" gx="-6" gy="16"/>
+			<unit name="Savage" gx="-6" gy="18" lv="2"/>
+			<unit name="Viking" gx="-2" gy="13"/>
+			<unit name="Viking" gx="-2" gy="15"/>
+
+
+			<unit name="Savage" gx="-4" gy="28"/>
+			<unit name="Savage" gx="-4" gy="30" lv="2"/>
+			<unit name="Savage" gx="-4" gy="32"/>
+			<unit name="Savage" gx="-4" gy="34"/>
+			<unit name="Savage" gx="-4" gy="36" lv="2"/>
+			<unit name="Savage" gx="-6" gy="28"/>
+			<unit name="Savage" gx="-6" gy="30"/>
+			<unit name="Savage" gx="-6" gy="32" lv="2"/>
+			<unit name="Savage" gx="-6" gy="34"/>
+			<unit name="Savage" gx="-6" gy="36"/>
+			<unit name="Viking" gx="-2" gy="31" lv="2"/>
+			<unit name="Viking" gx="-2" gy="33"/>
+		</group>
+
+
+
+		<group time="55">
+
+			<unit name="Spearman E" gx="-1" gy="20"/>
+			<unit name="Spearman E" gx="-1" gy="22" lv="2"/>
+			<unit name="Spearman E" gx="-1" gy="24"/>
+			<unit name="Spearman E" gx="-1" gy="26"/>
+
+			<unit name="Spearman E" gx="-3" gy="20" lv="2"/>
+			<unit name="Spearman E" gx="-3" gy="22"/>
+			<unit name="Spearman E" gx="-3" gy="24" lv="2"/>
+			<unit name="Spearman E" gx="-3" gy="26"/>
+
+			<unit name="Spearman E" gx="-5" gy="20"/>
+			<unit name="Spearman E" gx="-5" gy="22" lv="2"/>
+			<unit name="Spearman E" gx="-5" gy="24"/>
+			<unit name="Spearman E" gx="-5" gy="26"/>
+
+			<unit name="Spearman E" gx="-7" gy="20"/>
+			<unit name="Spearman E" gx="-7" gy="22" lv="2"/>
+			<unit name="Spearman E" gx="-7" gy="24"/>
+			<unit name="Spearman E" gx="-7" gy="26"/>
+
+
+		</group>
+
+	</wave>
+
+
+
+	<wave>
+
+		<group time="5">
+			<unit name="bugler" gx="-3" gy="20"/>
+		</group>
+    <dialog dialog="2" head="0"/>
+		<group time="10">
+			<unit name="Viking" gx="-2" gy="16" lv="2"/>
+			<unit name="Savage" gx="-4" gy="14" lv="2"/>
+			<unit name="Savage" gx="-4" gy="16" lv="2"/>
+			<unit name="Savage" gx="-4" gy="18" lv="2"/>
+
+			<unit name="Viking" gx="-2" gy="24" lv="2"/>
+			<unit name="Savage" gx="-4" gy="22" lv="2"/>
+			<unit name="Savage" gx="-4" gy="24" lv="2"/>
+			<unit name="Savage" gx="-4" gy="26" lv="2"/>
+
+			<unit name="Viking" gx="-6" gy="14" lv="2"/>
+			<unit name="Savage" gx="-8" gy="12" lv="2"/>
+			<unit name="Savage" gx="-8" gy="14" lv="2"/>
+			<unit name="Savage" gx="-8" gy="16" lv="2"/>
+
+			<unit name="Viking" gx="-6" gy="26" lv="2"/>
+			<unit name="Savage" gx="-8" gy="24" lv="2"/>
+			<unit name="Savage" gx="-8" gy="26" lv="2"/>
+			<unit name="Savage" gx="-8" gy="28" lv="2"/>
+
+		</group>
+
+	
+
+		<group time="55">
+
+			<unit name="Viking" gx="-1" gy="16"/>
+			<unit name="Viking" gx="-1" gy="18" lv="2"/>
+			<unit name="Viking" gx="-1" gy="20"/>
+
+			<unit name="Viking" gx="-1" gy="24"/>
+			<unit name="Viking" gx="-1" gy="26" lv="2"/>
+			<unit name="Viking" gx="-1" gy="28"/>
+
+			<unit name="Viking" gx="-3" gy="17" lv="2"/>
+			<unit name="Viking" gx="-3" gy="19"/>
+		
+			<unit name="Viking" gx="-3" gy="25" lv="2"/>
+			<unit name="Viking" gx="-3" gy="27"/>
+		
+		
+		  <unit name="Savage" gx="-6" gy="22"/>
+		  
+			<unit name="Savage" gx="-8" gy="21" lv="2"/>
+			<unit name="Savage" gx="-8" gy="23"/>
+			
+			<unit name="Savage" gx="-10" gy="20"/>
+			<unit name="Savage" gx="-10" gy="22" lv="2"/>
+			<unit name="Savage" gx="-10" gy="24"/>
+			
+			<unit name="Savage" gx="-12" gy="19"/>
+			<unit name="Savage" gx="-12" gy="21" lv="2"/>
+			<unit name="Savage" gx="-12" gy="23"/>
+			<unit name="Savage" gx="-12" gy="25"/>
+			
+			<unit name="Savage" gx="-14" gy="20"/>
+			<unit name="Savage" gx="-14" gy="22" lv="2"/>
+			<unit name="Savage" gx="-14" gy="24"/>
+			
+	    <unit name="Savage" gx="-16" gy="21"/>
+			<unit name="Savage" gx="-16" gy="23" lv="2"/>
+			
+		  <unit name="Savage" gx="-18" gy="22"/>
+		
+				
+		</group>
+		
+		
+		
+
+	</wave>
+
+
+
+	<wave>
+		
+		<group time="5">
+			<unit name="bugler" gx="-2" gy="20"/>
+		</group>
+    <dialog dialog="14" head="1"/>
+		<group time="10">
+
+			<unit name="Savage" gx="-4" gy="7" lv="2"/>
+			<unit name="Savage" gx="-4" gy="8" lv="2"/>
+			<unit name="Savage" gx="-3" gy="9" lv="2"/>
+			<unit name="Savage" gx="-3" gy="10" />
+
+			<unit name="Savage" gx="-6" gy="7" />
+			<unit name="Savage" gx="-6" gy="8" />
+			<unit name="Savage" gx="-5" gy="9" />
+			<unit name="Savage" gx="-5" gy="10" />
+
+			<unit name="Savage" gx="-4" gy="11" lv="2"/>
+			<unit name="Savage" gx="-4" gy="12"/>
+			<unit name="Savage" gx="-3" gy="13" lv="2"/>
+			<unit name="Savage" gx="-3" gy="14"/>
+
+			<unit name="Savage" gx="-6" gy="11"/>
+			<unit name="Savage" gx="-6" gy="12" lv="2"/>
+			<unit name="Savage" gx="-5" gy="13"/>
+			<unit name="Savage" gx="-5" gy="14"/>
+
+			<unit name="Savage" gx="-4" gy="15" lv="2"/>
+			<unit name="Savage" gx="-4" gy="16" lv="2"/>
+			<unit name="Savage" gx="-3" gy="17" lv="2"/>
+			<unit name="Savage" gx="-3" gy="18" lv="2"/>
+
+			<unit name="Savage" gx="-6" gy="15"/>
+			<unit name="Savage" gx="-6" gy="16" lv="2"/>
+			<unit name="Savage" gx="-5" gy="17" lv="2"/>
+			<unit name="Savage" gx="-5" gy="18"/>
+
+
+
+		 	<unit name="Viking" gx="-1" gy="10"/>
+		  <unit name="Viking" gx="-1" gy="12" lv="2"/>
+			<unit name="Viking" gx="-1" gy="14"/>
+			<unit name="Viking" gx="-1" gy="16" lv="2"/>
+	
+		</group>
+
+		<group time="50">
+
+			<unit name="Savage" gx="-4" gy="21" lv="2"/>
+			<unit name="Savage" gx="-4" gy="22"/>
+			<unit name="Savage" gx="-3" gy="23" lv="2"/>
+			<unit name="Savage" gx="-3" gy="24"/>
+
+			<unit name="Savage" gx="-6" gy="21"/>
+			<unit name="Savage" gx="-6" gy="22"/>
+			<unit name="Savage" gx="-5" gy="23"/>
+			<unit name="Savage" gx="-5" gy="24"/>
+
+			<unit name="Savage" gx="-4" gy="25" lv="2"/>
+			<unit name="Savage" gx="-4" gy="26" lv="2"/>
+			<unit name="Savage" gx="-3" gy="27" lv="2"/>
+			<unit name="Savage" gx="-3" gy="28" lv="2"/>
+
+			<unit name="Savage" gx="-6" gy="25" lv="2"/>
+			<unit name="Savage" gx="-6" gy="26" lv="2"/>
+			<unit name="Savage" gx="-5" gy="27" lv="2"/>
+			<unit name="Savage" gx="-5" gy="28" lv="2"/>
+
+			<unit name="Savage" gx="-4" gy="29"/>
+			<unit name="Savage" gx="-4" gy="30"/>
+			<unit name="Savage" gx="-3" gy="31"/>
+			<unit name="Savage" gx="-3" gy="32"/>
+
+			<unit name="Savage" gx="-6" gy="29"/>
+			<unit name="Savage" gx="-6" gy="30"/>
+			<unit name="Savage" gx="-5" gy="31"/>
+			<unit name="Savage" gx="-5" gy="32"/>
+
+
+
+
+      <unit name="Viking" gx="-1" gy="24"/>
+      <unit name="Viking" gx="-1" gy="26" lv="2"/>			
+			<unit name="Viking" gx="-1" gy="28"/>
+			<unit name="Viking" gx="-1" gy="30"/>
+			
+		</group>
+
+	</wave>
+
+	<wave>
+		
+		<group time="5">
+		</group>
+		
+		<dialog dialog="5" head="1"/>
+		
+		<group time="10">
+			
+			
+			<unit name="Savage" gx="-2" gy="18"/>
+			<unit name="Savage" gx="-2" gy="20" lv="2"/>
+			<unit name="Savage" gx="-4" gy="18"/>
+			<unit name="Savage" gx="-4" gy="20"/>
+	  	<unit name="Savage" gx="-6" gy="18" lv="2"/>
+			<unit name="Savage" gx="-6" gy="20"/>
+			
+			<unit name="Savage" gx="-2" gy="24" lv="2"/>
+			<unit name="Savage" gx="-2" gy="26" lv="2"/>
+			<unit name="Savage" gx="-4" gy="24"/>
+			<unit name="Savage" gx="-4" gy="26"/>
+			<unit name="Savage" gx="-6" gy="24" lv="2"/>
+			<unit name="Savage" gx="-6" gy="26"/>
+
+
+
+			<unit name="Savage" gx="-2" gy="30"/>
+			<unit name="Savage" gx="-2" gy="32" lv="2"/>
+			<unit name="Savage" gx="-4" gy="30"/>
+			<unit name="Savage" gx="-4" gy="32" lv="2"/>
+		  <unit name="Savage" gx="-6" gy="30"/>
+			<unit name="Savage" gx="-6" gy="32" lv="2"/>
+			
+			
+						
+			<unit name="Viking" gx="-15" gy="20"/>
+			<unit name="Viking" gx="-15" gy="22" lv="2"/>
+			<unit name="Viking" gx="-17" gy="20"/>
+			<unit name="Viking" gx="-17" gy="22"/>
+
+			<unit name="Viking" gx="-15" gy="28" lv="2"/>
+			<unit name="Viking" gx="-15" gy="30"/>
+			<unit name="Viking" gx="-17" gy="28" lv="2"/>
+			<unit name="Viking" gx="-17" gy="30"/>
+		
+		</group>
+		
+			
+			
+		<group time="75">
+		   
+		 	<unit name="Viking" gx="-6" gy="19" lv="2"/>
+			<unit name="Viking" gx="-6" gy="21" lv="2"/>
+
+			<unit name="Viking" gx="-6" gy="29" lv="2"/>
+	    <unit name="Viking" gx="-6" gy="31" />
+
+			<unit name="Viking" gx="-8" gy="19" lv="2"/>
+			<unit name="Viking" gx="-8" gy="21" lv="2"/>
+			<unit name="Viking" gx="-8" gy="23" />
+			<unit name="Viking" gx="-8" gy="27" />
+			<unit name="Viking" gx="-8" gy="29" lv="2"/>
+			<unit name="Viking" gx="-8" gy="31" />
+		   	
+			<unit name="Boss1" gx="-1" gy="25" />
+			
+	
+			<unit name="Viking" gx="-13" gy="21" lv="2"/>
+			<unit name="Viking" gx="-13" gy="23" />
+			<unit name="Viking" gx="-13" gy="27" lv="3"/>
+			<unit name="Viking" gx="-13" gy="29" lv="2"/>
+	
+			
+		
+		</group>
+	  <dialog dialog="4" head="0"/>
+		
+	</wave>
+
+</level>

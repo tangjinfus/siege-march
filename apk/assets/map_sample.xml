@@ -1,0 +1,13 @@
+<Map gw="100" gh="100">
+	<Grid x="1" y="3" type="unit" name="cavalry 2"/>
+	<Grid x="10" y="14"  type="doodad" name="tree" />
+	<Grid x="20" y="17"  type="building" name="house"/>
+	<Grid x="20" y="24"  type="tower" name="guard tower"/>
+	<Grid x="15" y="10"  type="base" name="woodbase"/>
+	<Grid x="50" y="45"  type="gate" name="stonegate"/>
+	<Grid x="40" y="21"  type="wall" name="stonewall"/>
+	<Grid x="30" y="30"  type="trap" name=""/>
+	<Grid x="30" y="31"  type="water" name=""/>
+	<Grid x="30" y="32"  type="wetland" name=""/>
+	<Grid x="30" y="33"  type="pitch" name=""/>
+</Map>

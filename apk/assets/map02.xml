@@ -1,0 +1,474 @@
+<Map gw="72" gh="48" buildx="44" buildy="0" buildw="38" buildh="48" pitchx="36" pitchy="0" pitchw="36" pitchh="48" bg="2">
+    <Grid x="0" y="0" type="barrier" name="" />
+    <Grid x="1" y="0" type="barrier" name="" />
+    <Grid x="2" y="0" type="barrier" name="" />
+    <Grid x="3" y="0" type="barrier" name="" />
+    <Grid x="4" y="0" type="barrier" name="" />
+    <Grid x="5" y="0" type="barrier" name="" />
+    <Grid x="6" y="0" type="barrier" name="" />
+    <Grid x="7" y="0" type="barrier" name="" />
+    <Grid x="8" y="0" type="barrier" name="" />
+    <Grid x="9" y="0" type="barrier" name="" />
+    <Grid x="10" y="0" type="barrier" name="" />
+    <Grid x="11" y="0" type="barrier" name="" />
+    <Grid x="12" y="0" type="barrier" name="" />
+    <Grid x="13" y="0" type="barrier" name="" />
+    <Grid x="14" y="0" type="barrier" name="" />
+    <Grid x="15" y="0" type="barrier" name="" />
+    <Grid x="16" y="0" type="barrier" name="" />
+    <Grid x="17" y="0" type="barrier" name="" />
+    <Grid x="18" y="0" type="barrier" name="" />
+    <Grid x="19" y="0" type="barrier" name="" />
+    <Grid x="20" y="0" type="barrier" name="" />
+    <Grid x="21" y="0" type="barrier" name="" />
+    <Grid x="44" y="0" type="barrier" name="" />
+    <Grid x="45" y="0" type="barrier" name="" />
+    <Grid x="46" y="0" type="barrier" name="" />
+    <Grid x="47" y="0" type="barrier" name="" />
+    <Grid x="48" y="0" type="barrier" name="" />
+    <Grid x="49" y="0" type="barrier" name="" />
+    <Grid x="50" y="0" type="barrier" name="" />
+    <Grid x="51" y="0" type="barrier" name="" />
+    <Grid x="52" y="0" type="barrier" name="" />
+    <Grid x="53" y="0" type="barrier" name="" />
+    <Grid x="54" y="0" type="barrier" name="" />
+    <Grid x="55" y="0" type="barrier" name="" />
+    <Grid x="56" y="0" type="barrier" name="" />
+    <Grid x="57" y="0" type="barrier" name="" />
+    <Grid x="58" y="0" type="barrier" name="" />
+    <Grid x="59" y="0" type="barrier" name="" />
+    <Grid x="60" y="0" type="barrier" name="" />
+    <Grid x="61" y="0" type="barrier" name="" />
+    <Grid x="62" y="0" type="barrier" name="" />
+    <Grid x="63" y="0" type="barrier" name="" />
+    <Grid x="64" y="0" type="barrier" name="" />
+    <Grid x="65" y="0" type="barrier" name="" />
+    <Grid x="66" y="0" type="barrier" name="" />
+    <Grid x="67" y="0" type="barrier" name="" />
+    <Grid x="68" y="0" type="barrier" name="" />
+    <Grid x="69" y="0" type="barrier" name="" />
+    <Grid x="70" y="0" type="barrier" name="" />
+    <Grid x="71" y="0" type="barrier" name="" />
+    <Grid x="0" y="1" type="barrier" name="" />
+    <Grid x="1" y="1" type="barrier" name="" />
+    <Grid x="2" y="1" type="barrier" name="" />
+    <Grid x="3" y="1" type="barrier" name="" />
+    <Grid x="4" y="1" type="barrier" name="" />
+    <Grid x="5" y="1" type="barrier" name="" />
+    <Grid x="6" y="1" type="barrier" name="" />
+    <Grid x="7" y="1" type="barrier" name="" />
+    <Grid x="8" y="1" type="barrier" name="" />
+    <Grid x="9" y="1" type="barrier" name="" />
+    <Grid x="10" y="1" type="barrier" name="" />
+    <Grid x="11" y="1" type="barrier" name="" />
+    <Grid x="12" y="1" type="barrier" name="" />
+    <Grid x="13" y="1" type="barrier" name="" />
+    <Grid x="47" y="1" type="barrier" name="" />
+    <Grid x="48" y="1" type="barrier" name="" />
+    <Grid x="49" y="1" type="barrier" name="" />
+    <Grid x="50" y="1" type="barrier" name="" />
+    <Grid x="52" y="1" type="barrier" name="" />
+    <Grid x="53" y="1" type="barrier" name="" />
+    <Grid x="54" y="1" type="barrier" name="" />
+    <Grid x="55" y="1" type="barrier" name="" />
+    <Grid x="56" y="1" type="barrier" name="" />
+    <Grid x="57" y="1" type="barrier" name="" />
+    <Grid x="58" y="1" type="barrier" name="" />
+    <Grid x="59" y="1" type="barrier" name="" />
+    <Grid x="60" y="1" type="barrier" name="" />
+    <Grid x="61" y="1" type="barrier" name="" />
+    <Grid x="62" y="1" type="barrier" name="" />
+    <Grid x="63" y="1" type="barrier" name="" />
+    <Grid x="64" y="1" type="barrier" name="" />
+    <Grid x="65" y="1" type="barrier" name="" />
+    <Grid x="66" y="1" type="barrier" name="" />
+    <Grid x="67" y="1" type="barrier" name="" />
+    <Grid x="68" y="1" type="barrier" name="" />
+    <Grid x="69" y="1" type="barrier" name="" />
+    <Grid x="70" y="1" type="barrier" name="" />
+    <Grid x="71" y="1" type="barrier" name="" />
+    <Grid x="0" y="2" type="barrier" name="" />
+    <Grid x="1" y="2" type="barrier" name="" />
+    <Grid x="2" y="2" type="barrier" name="" />
+    <Grid x="3" y="2" type="barrier" name="" />
+    <Grid x="4" y="2" type="barrier" name="" />
+    <Grid x="5" y="2" type="barrier" name="" />
+    <Grid x="6" y="2" type="barrier" name="" />
+    <Grid x="54" y="2" type="barrier" name="" />
+    <Grid x="55" y="2" type="barrier" name="" />
+    <Grid x="56" y="2" type="barrier" name="" />
+    <Grid x="57" y="2" type="barrier" name="" />
+    <Grid x="58" y="2" type="barrier" name="" />
+    <Grid x="59" y="2" type="barrier" name="" />
+    <Grid x="60" y="2" type="barrier" name="" />
+    <Grid x="61" y="2" type="barrier" name="" />
+    <Grid x="62" y="2" type="barrier" name="" />
+    <Grid x="63" y="2" type="barrier" name="" />
+    <Grid x="64" y="2" type="barrier" name="" />
+    <Grid x="65" y="2" type="barrier" name="" />
+    <Grid x="66" y="2" type="barrier" name="" />
+    <Grid x="67" y="2" type="barrier" name="" />
+    <Grid x="68" y="2" type="barrier" name="" />
+    <Grid x="69" y="2" type="barrier" name="" />
+    <Grid x="70" y="2" type="barrier" name="" />
+    <Grid x="71" y="2" type="barrier" name="" />
+    <Grid x="0" y="3" type="barrier" name="" />
+    <Grid x="1" y="3" type="barrier" name="" />
+    <Grid x="3" y="3" type="barrier" name="" />
+    <Grid x="4" y="3" type="barrier" name="" />
+    <Grid x="28" y="3" type="barrier" name="" />
+    <Grid x="28" y="3" type="doodad" name="broken house" />
+    <Grid x="29" y="3" type="barrier" name="" />
+    <Grid x="32" y="3" type="doodad" name="corpse f2" />
+    <Grid x="58" y="3" type="barrier" name="" />
+    <Grid x="59" y="3" type="barrier" name="" />
+    <Grid x="60" y="3" type="barrier" name="" />
+    <Grid x="61" y="3" type="barrier" name="" />
+    <Grid x="62" y="3" type="barrier" name="" />
+    <Grid x="63" y="3" type="barrier" name="" />
+    <Grid x="64" y="3" type="barrier" name="" />
+    <Grid x="65" y="3" type="barrier" name="" />
+    <Grid x="66" y="3" type="barrier" name="" />
+    <Grid x="67" y="3" type="barrier" name="" />
+    <Grid x="68" y="3" type="barrier" name="" />
+    <Grid x="69" y="3" type="barrier" name="" />
+    <Grid x="70" y="3" type="barrier" name="" />
+    <Grid x="71" y="3" type="barrier" name="" />
+    <Grid x="28" y="4" type="barrier" name="" />
+    <Grid x="29" y="4" type="barrier" name="" />
+    <Grid x="44" y="4" type="doodad" name="sign" />
+    <Grid x="62" y="4" type="barrier" name="" />
+    <Grid x="63" y="4" type="barrier" name="" />
+    <Grid x="64" y="4" type="barrier" name="" />
+    <Grid x="65" y="4" type="barrier" name="" />
+    <Grid x="66" y="4" type="barrier" name="" />
+    <Grid x="67" y="4" type="barrier" name="" />
+    <Grid x="68" y="4" type="barrier" name="" />
+    <Grid x="69" y="4" type="barrier" name="" />
+    <Grid x="70" y="4" type="barrier" name="" />
+    <Grid x="71" y="4" type="barrier" name="" />
+    <Grid x="10" y="5" type="doodad" name="tree 4" />
+    <Grid x="17" y="5" type="doodad" name="tree 4" />
+    <Grid x="65" y="5" type="barrier" name="" />
+    <Grid x="66" y="5" type="barrier" name="" />
+    <Grid x="67" y="5" type="barrier" name="" />
+    <Grid x="68" y="5" type="barrier" name="" />
+    <Grid x="69" y="5" type="barrier" name="" />
+    <Grid x="70" y="5" type="barrier" name="" />
+    <Grid x="71" y="5" type="barrier" name="" />
+    <Grid x="13" y="6" type="doodad" name="tree 3" />
+    <Grid x="22" y="6" type="doodad" name="tree 2" />
+    <Grid x="28" y="6" type="doodad" name="corpse m1" />
+    <Grid x="44" y="6" type="barrier" name="" />
+    <Grid x="45" y="6" type="barrier" name="" />
+    <Grid x="46" y="6" type="barrier" name="" />
+    <Grid x="47" y="6" type="barrier" name="" />
+    <Grid x="48" y="6" type="barrier" name="" />
+    <Grid x="49" y="6" type="barrier" name="" />
+    <Grid x="50" y="6" type="barrier" name="" />
+    <Grid x="51" y="6" type="barrier" name="" />
+    <Grid x="52" y="6" type="barrier" name="" />
+    <Grid x="53" y="6" type="barrier" name="" />
+    <Grid x="54" y="6" type="barrier" name="" />
+    <Grid x="55" y="6" type="barrier" name="" />
+    <Grid x="56" y="6" type="barrier" name="" />
+    <Grid x="57" y="6" type="barrier" name="" />
+    <Grid x="58" y="6" type="barrier" name="" />
+    <Grid x="59" y="6" type="barrier" name="" />
+    <Grid x="60" y="6" type="barrier" name="" />
+    <Grid x="61" y="6" type="barrier" name="" />
+    <Grid x="62" y="6" type="barrier" name="" />
+    <Grid x="63" y="6" type="barrier" name="" />
+    <Grid x="64" y="6" type="barrier" name="" />
+    <Grid x="65" y="6" type="barrier" name="" />
+    <Grid x="66" y="6" type="barrier" name="" />
+    <Grid x="67" y="6" type="barrier" name="" />
+    <Grid x="68" y="6" type="barrier" name="" />
+    <Grid x="69" y="6" type="barrier" name="" />
+    <Grid x="70" y="6" type="barrier" name="" />
+    <Grid x="71" y="6" type="barrier" name="" />
+    <Grid x="15" y="7" type="doodad" name="tree 4" />
+    <Grid x="43" y="7" type="barrier" name="" />
+    <Grid x="44" y="7" type="barrier" name="" />
+    <Grid x="45" y="7" type="barrier" name="" />
+    <Grid x="46" y="7" type="barrier" name="" />
+    <Grid x="47" y="7" type="barrier" name="" />
+    <Grid x="48" y="7" type="barrier" name="" />
+    <Grid x="49" y="7" type="barrier" name="" />
+    <Grid x="50" y="7" type="barrier" name="" />
+    <Grid x="51" y="7" type="barrier" name="" />
+    <Grid x="52" y="7" type="barrier" name="" />
+    <Grid x="53" y="7" type="barrier" name="" />
+    <Grid x="54" y="7" type="barrier" name="" />
+    <Grid x="55" y="7" type="barrier" name="" />
+    <Grid x="56" y="7" type="barrier" name="" />
+    <Grid x="57" y="7" type="barrier" name="" />
+    <Grid x="58" y="7" type="barrier" name="" />
+    <Grid x="59" y="7" type="barrier" name="" />
+    <Grid x="60" y="7" type="barrier" name="" />
+    <Grid x="61" y="7" type="barrier" name="" />
+    <Grid x="62" y="7" type="barrier" name="" />
+    <Grid x="63" y="7" type="barrier" name="" />
+    <Grid x="64" y="7" type="barrier" name="" />
+    <Grid x="65" y="7" type="barrier" name="" />
+    <Grid x="66" y="7" type="barrier" name="" />
+    <Grid x="67" y="7" type="barrier" name="" />
+    <Grid x="68" y="7" type="barrier" name="" />
+    <Grid x="69" y="7" type="barrier" name="" />
+    <Grid x="70" y="7" type="barrier" name="" />
+    <Grid x="71" y="7" type="barrier" name="" />
+    <Grid x="30" y="8" type="doodad" name="broken well" />
+    <Grid x="43" y="8" type="barrier" name="" />
+    <Grid x="44" y="8" type="barrier" name="" />
+    <Grid x="45" y="8" type="barrier" name="" />
+    <Grid x="46" y="8" type="barrier" name="" />
+    <Grid x="47" y="8" type="barrier" name="" />
+    <Grid x="48" y="8" type="barrier" name="" />
+    <Grid x="49" y="8" type="barrier" name="" />
+    <Grid x="50" y="8" type="barrier" name="" />
+    <Grid x="51" y="8" type="barrier" name="" />
+    <Grid x="52" y="8" type="barrier" name="" />
+    <Grid x="53" y="8" type="barrier" name="" />
+    <Grid x="54" y="8" type="barrier" name="" />
+    <Grid x="55" y="8" type="barrier" name="" />
+    <Grid x="56" y="8" type="barrier" name="" />
+    <Grid x="57" y="8" type="barrier" name="" />
+    <Grid x="58" y="8" type="barrier" name="" />
+    <Grid x="59" y="8" type="barrier" name="" />
+    <Grid x="60" y="8" type="barrier" name="" />
+    <Grid x="61" y="8" type="barrier" name="" />
+    <Grid x="62" y="8" type="barrier" name="" />
+    <Grid x="63" y="8" type="barrier" name="" />
+    <Grid x="64" y="8" type="barrier" name="" />
+    <Grid x="65" y="8" type="barrier" name="" />
+    <Grid x="66" y="8" type="barrier" name="" />
+    <Grid x="67" y="8" type="barrier" name="" />
+    <Grid x="68" y="8" type="barrier" name="" />
+    <Grid x="69" y="8" type="barrier" name="" />
+    <Grid x="70" y="8" type="barrier" name="" />
+    <Grid x="71" y="8" type="barrier" name="" />
+    <Grid x="26" y="9" type="doodad" name="corpse m2" />
+    <Grid x="42" y="9" type="barrier" name="" />
+    <Grid x="43" y="9" type="barrier" name="" />
+    <Grid x="44" y="9" type="barrier" name="" />
+    <Grid x="45" y="9" type="barrier" name="" />
+    <Grid x="48" y="9" type="wall" name="Wooden Wall" />
+    <Grid x="50" y="9" type="wall" name="Wooden Wall" />
+    <Grid x="61" y="9" type="building" name="Bow Workshop" />
+    <Grid x="66" y="9" type="building" name="Shield Workshop" />
+    <Grid x="42" y="10" type="barrier" name="" />
+    <Grid x="43" y="10" type="barrier" name="" />
+    <Grid x="44" y="10" type="barrier" name="" />
+    <Grid x="45" y="10" type="barrier" name="" />
+    <Grid x="44" y="11" type="pit" name="" />
+    <Grid x="45" y="11" type="fence" name="" />
+    <Grid x="48" y="11" type="wall" name="Wooden Wall" />
+    <Grid x="37" y="12" type="doodad" name="sign" />
+    <Grid x="44" y="12" type="pit" name="" />
+    <Grid x="51" y="12" type="tower" name="Arrow Tower" />
+    <Grid x="44" y="13" type="pit" name="" />
+    <Grid x="45" y="13" type="fence" name="" />
+    <Grid x="48" y="13" type="wall" name="Wooden Wall" />
+    <Grid x="41" y="14" type="barrier" name="" />
+    <Grid x="42" y="14" type="barrier" name="" />
+    <Grid x="43" y="14" type="barrier" name="" />
+    <Grid x="44" y="14" type="fence" name="" />
+    <Grid x="45" y="14" type="fence" name="" />
+    <Grid x="41" y="15" type="barrier" name="" />
+    <Grid x="42" y="15" type="barrier" name="" />
+    <Grid x="48" y="15" type="wall" name="Wooden Wall" />
+    <Grid x="50" y="15" type="wall" name="Wooden Wall" />
+    <Grid x="41" y="16" type="barrier" name="" />
+    <Grid x="42" y="16" type="barrier" name="" />
+    <Grid x="43" y="16" type="doodad" name="flag player" />
+    <Grid x="38" y="17" type="doodad" name="tree 6" />
+    <Grid x="41" y="17" type="barrier" name="" />
+    <Grid x="42" y="17" type="barrier" name="" />
+    <Grid x="41" y="18" type="barrier" name="" />
+    <Grid x="42" y="18" type="barrier" name="" />
+    <Grid x="41" y="19" type="barrier" name="" />
+    <Grid x="42" y="19" type="barrier" name="" />
+    <Grid x="43" y="19" type="barrier" name="" />
+    <Grid x="41" y="20" type="barrier" name="" />
+    <Grid x="42" y="20" type="barrier" name="" />
+    <Grid x="43" y="20" type="barrier" name="" />
+    <Grid x="44" y="20" type="barrier" name="" />
+    <Grid x="3" y="21" type="doodad" name="flag enemy" />
+    <Grid x="41" y="21" type="barrier" name="" />
+    <Grid x="42" y="21" type="barrier" name="" />
+    <Grid x="43" y="21" type="barrier" name="" />
+    <Grid x="44" y="21" type="barrier" name="" />
+    <Grid x="48" y="21" type="wall" name="Wooden Wall" />
+    <Grid x="50" y="21" type="wall" name="Wooden Wall" />
+    <Grid x="41" y="22" type="barrier" name="" />
+    <Grid x="42" y="22" type="barrier" name="" />
+    <Grid x="43" y="22" type="barrier" name="" />
+    <Grid x="44" y="22" type="barrier" name="" />
+    <Grid x="45" y="22" type="fence" name="" />
+    <Grid x="62" y="22" type="wall" name="Stone Wall" />
+    <Grid x="64" y="22" type="wall" name="Stone Wall" />
+    <Grid x="66" y="22" type="wall" name="Stone Wall" />
+    <Grid x="68" y="22" type="wall" name="Stone Wall" />
+    <Grid x="70" y="22" type="wall" name="Stone Wall" />
+    <Grid x="44" y="23" type="pit" name="" />
+    <Grid x="45" y="23" type="fence" name="" />
+    <Grid x="48" y="23" type="wall" name="Wooden Wall" />
+    <Grid x="37" y="24" type="doodad" name="sign" />
+    <Grid x="44" y="24" type="pit" name="" />
+    <Grid x="62" y="24" type="wall" name="Stone Wall" />
+    <Grid x="44" y="25" type="pit" name="" />
+    <Grid x="45" y="25" type="fence" name="" />
+    <Grid x="47" y="25" type="gate" name="Wooden GateHouse" />
+    <Grid x="42" y="26" type="barrier" name="" />
+    <Grid x="43" y="26" type="barrier" name="" />
+    <Grid x="44" y="26" type="barrier" name="" />
+    <Grid x="45" y="26" type="fence" name="" />
+    <Grid x="62" y="26" type="wall" name="Stone Wall" />
+    <Grid x="42" y="27" type="barrier" name="" />
+    <Grid x="43" y="27" type="barrier" name="" />
+    <Grid x="44" y="27" type="barrier" name="" />
+    <Grid x="42" y="28" type="barrier" name="" />
+    <Grid x="43" y="28" type="barrier" name="" />
+    <Grid x="44" y="28" type="barrier" name="" />
+    <Grid x="48" y="28" type="wall" name="Wooden Wall" />
+    <Grid x="62" y="28" type="wall" name="Stone Wall" />
+    <Grid x="3" y="29" type="doodad" name="flag enemy" />
+    <Grid x="31" y="29" type="doodad" name="tree 6" />
+    <Grid x="42" y="29" type="barrier" name="" />
+    <Grid x="43" y="29" type="barrier" name="" />
+    <Grid x="44" y="29" type="barrier" name="" />
+    <Grid x="42" y="30" type="barrier" name="" />
+    <Grid x="43" y="30" type="barrier" name="" />
+    <Grid x="44" y="30" type="barrier" name="" />
+    <Grid x="48" y="30" type="wall" name="Wooden Wall" />
+    <Grid x="50" y="30" type="wall" name="Wooden Wall" />
+    <Grid x="62" y="30" type="wall" name="Stone Wall" />
+    <Grid x="42" y="31" type="barrier" name="" />
+    <Grid x="43" y="31" type="barrier" name="" />
+    <Grid x="42" y="32" type="barrier" name="" />
+    <Grid x="43" y="32" type="barrier" name="" />
+    <Grid x="44" y="32" type="doodad" name="flag player" />
+    <Grid x="61" y="32" type="gate" name="Big Stone GateHouse" />
+    <Grid x="42" y="33" type="barrier" name="" />
+    <Grid x="43" y="33" type="barrier" name="" />
+    <Grid x="67" y="33" type="base" name="Wooden Keep" />
+    <Grid x="41" y="34" type="barrier" name="" />
+    <Grid x="42" y="34" type="barrier" name="" />
+    <Grid x="43" y="34" type="barrier" name="" />
+    <Grid x="41" y="35" type="barrier" name="" />
+    <Grid x="42" y="35" type="barrier" name="" />
+    <Grid x="43" y="35" type="barrier" name="" />
+    <Grid x="41" y="36" type="barrier" name="" />
+    <Grid x="42" y="36" type="barrier" name="" />
+    <Grid x="43" y="36" type="barrier" name="" />
+    <Grid x="44" y="36" type="fence" name="" />
+    <Grid x="45" y="36" type="fence" name="" />
+    <Grid x="62" y="36" type="wall" name="Stone Wall" />
+    <Grid x="44" y="37" type="pit" name="" />
+    <Grid x="45" y="37" type="fence" name="" />
+    <Grid x="44" y="38" type="pit" name="" />
+    <Grid x="48" y="38" type="wall" name="Wooden Wall" />
+    <Grid x="50" y="38" type="wall" name="Wooden Wall" />
+    <Grid x="52" y="38" type="wall" name="Wooden Wall" />
+    <Grid x="54" y="38" type="wall" name="Wooden Wall" />
+    <Grid x="56" y="38" type="wall" name="Stone Wall" />
+    <Grid x="58" y="38" type="wall" name="Stone Wall" />
+    <Grid x="60" y="38" type="wall" name="Stone Wall" />
+    <Grid x="62" y="38" type="wall" name="Stone Wall" />
+    <Grid x="44" y="39" type="pit" name="" />
+    <Grid x="45" y="39" type="fence" name="" />
+    <Grid x="36" y="40" type="doodad" name="sign" />
+    <Grid x="41" y="40" type="barrier" name="" />
+    <Grid x="42" y="40" type="barrier" name="" />
+    <Grid x="43" y="40" type="barrier" name="" />
+    <Grid x="44" y="40" type="fence" name="" />
+    <Grid x="45" y="40" type="fence" name="" />
+    <Grid x="48" y="40" type="wall" name="Wooden Wall" />
+    <Grid x="54" y="40" type="wall" name="Wooden Wall" />
+    <Grid x="41" y="41" type="barrier" name="" />
+    <Grid x="42" y="41" type="barrier" name="" />
+    <Grid x="43" y="41" type="barrier" name="" />
+    <Grid x="41" y="42" type="barrier" name="" />
+    <Grid x="42" y="42" type="barrier" name="" />
+    <Grid x="43" y="42" type="barrier" name="" />
+    <Grid x="48" y="42" type="wall" name="Wooden Wall" />
+    <Grid x="51" y="42" type="tower" name="Arrow Tower" />
+    <Grid x="54" y="42" type="wall" name="Wooden Wall" />
+    <Grid x="10" y="43" type="building" name="Enemy Tent" />
+    <Grid x="13" y="43" type="building" name="Enemy Tent" />
+    <Grid x="42" y="43" type="barrier" name="" />
+    <Grid x="43" y="43" type="barrier" name="" />
+    <Grid x="69" y="43" type="building" name="Wooden House" />
+    <Grid x="42" y="44" type="barrier" name="" />
+    <Grid x="43" y="44" type="barrier" name="" />
+    <Grid x="48" y="44" type="wall" name="Wooden Wall" />
+    <Grid x="61" y="44" type="building" name="Wooden House" />
+    <Grid x="65" y="44" type="building" name="Wooden House" />
+    <Grid x="0" y="45" type="barrier" name="" />
+    <Grid x="1" y="45" type="barrier" name="" />
+    <Grid x="2" y="45" type="barrier" name="" />
+    <Grid x="3" y="45" type="barrier" name="" />
+    <Grid x="4" y="45" type="barrier" name="" />
+    <Grid x="33" y="45" type="doodad" name="tree 6" />
+    <Grid x="36" y="45" type="doodad" name="corpse f2" />
+    <Grid x="42" y="45" type="barrier" name="" />
+    <Grid x="43" y="45" type="barrier" name="" />
+    <Grid x="0" y="46" type="barrier" name="" />
+    <Grid x="8" y="46" type="barrier" name="" />
+    <Grid x="8" y="46" type="doodad" name="tree 3" />
+    <Grid x="9" y="46" type="barrier" name="" />
+    <Grid x="10" y="46" type="barrier" name="" />
+    <Grid x="11" y="46" type="barrier" name="" />
+    <Grid x="12" y="46" type="barrier" name="" />
+    <Grid x="13" y="46" type="barrier" name="" />
+    <Grid x="14" y="46" type="barrier" name="" />
+    <Grid x="16" y="46" type="doodad" name="tree 4" />
+    <Grid x="34" y="46" type="doodad" name="corpse m1" />
+    <Grid x="39" y="46" type="barrier" name="" />
+    <Grid x="39" y="46" type="doodad" name="broken house" />
+    <Grid x="40" y="46" type="barrier" name="" />
+    <Grid x="42" y="46" type="barrier" name="" />
+    <Grid x="43" y="46" type="barrier" name="" />
+    <Grid x="48" y="46" type="wall" name="Wooden Wall" />
+    <Grid x="55" y="46" type="doodad" name="well" />
+    <Grid x="0" y="47" type="barrier" name="" />
+    <Grid x="1" y="47" type="barrier" name="" />
+    <Grid x="2" y="47" type="barrier" name="" />
+    <Grid x="3" y="47" type="barrier" name="" />
+    <Grid x="4" y="47" type="barrier" name="" />
+    <Grid x="5" y="47" type="barrier" name="" />
+    <Grid x="6" y="47" type="barrier" name="" />
+    <Grid x="7" y="47" type="barrier" name="" />
+    <Grid x="8" y="47" type="barrier" name="" />
+    <Grid x="9" y="47" type="barrier" name="" />
+    <Grid x="10" y="47" type="barrier" name="" />
+    <Grid x="11" y="47" type="barrier" name="" />
+    <Grid x="12" y="47" type="barrier" name="" />
+    <Grid x="13" y="47" type="barrier" name="" />
+    <Grid x="13" y="47" type="doodad" name="tree 4" />
+    <Grid x="14" y="47" type="barrier" name="" />
+    <Grid x="15" y="47" type="barrier" name="" />
+    <Grid x="18" y="47" type="doodad" name="tree 4" />
+    <Grid x="39" y="47" type="barrier" name="" />
+    <Grid x="40" y="47" type="barrier" name="" />
+    <Grid x="42" y="47" type="barrier" name="" />
+    <Grid x="43" y="47" type="barrier" name="" />
+    <Grid x="52" y="47" type="doodad" name="corpse m1" />
+    <Grid x="48" y="11" type="unit" name="Archer" />
+    <Grid x="46" y="12" type="unit" name="Spearman" />
+    <Grid x="55" y="17" type="unit" name="Peasant" />
+    <Grid x="53" y="18" type="unit" name="Soldier" />
+    <Grid x="55" y="19" type="unit" name="Peasant" />
+    <Grid x="50" y="21" type="unit" name="Archer" />
+    <Grid x="66" y="22" type="unit" name="Archer" />
+    <Grid x="46" y="24" type="unit" name="Spearman" />
+    <Grid x="48" y="25" type="unit" name="MasterArcher" />
+    <Grid x="50" y="30" type="unit" name="Archer" />
+    <Grid x="59" y="31" type="unit" name="Pikeman" />
+    <Grid x="57" y="33" type="unit" name="Arthur" />
+    <Grid x="62" y="33" type="unit" name="MasterArcher" />
+    <Grid x="59" y="34" type="unit" name="Pikeman" />
+    <Grid x="46" y="38" type="unit" name="Spearman" />
+    <Grid x="59" y="38" type="unit" name="Archer" />
+    <Grid x="48" y="42" type="unit" name="Archer" />
+</Map>

@@ -1,0 +1,380 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>dialogue1</key>
+	<string>偵察兵から敵はわが軍に近づ\nいてきていますという報告が\n来た。</string>
+	<key>dialogue2</key>
+	<string>やつらはまた来たぞ！</string>
+	<key>dialogue3</key>
+	<string>前方で敵の大軍が出現した！</string>
+	<key>dialogue4</key>
+	<string>持ち堪えろ！これが敵の最後\nの突撃だ！</string>
+	<key>dialogue5</key>
+	<string>俺の道を阻むなんていい度胸\nだな、八つ裂きにしてやる！</string>
+	<key>dialogue6</key>
+	<string>友よ、今ならまだ降伏できる\nぞ。</string>
+	<key>dialogue7</key>
+	<string>私の弓術の全てを見せてやる。</string>
+	<key>dialogue8</key>
+	<string>正直に言うとそのおいぼれと\n違っておまえはよく戦って\nくれた。</string>
+	<key>dialogue9</key>
+	<string>この大陸での最強の騎士団は\n私の指揮下に入っている。</string>
+	<key>dialogue10</key>
+	<string>捕虜は要らない、全員殺せ！</string>
+	<key>dialogue11</key>
+	<string>友よ、死を迎える時が来た。</string>
+	<key>dialogue12</key>
+	<string>どうやら少々甘く見ていたよ\nうだ。</string>
+	<key>dialogue13</key>
+	<string>待ってろよ！今度こそ貴様を\n倒してみせるぜ！</string>
+	<key>dialogue14</key>
+	<string>ラッパを吹け、我々の軍隊が\nやって来た！</string>
+	<key>dialogue15</key>
+	<string>俺の前にひざまずけばいい。</string>
+	<key>dialogue16</key>
+	<string>すぐに貴様と貴様の軍隊を潰\nしてやる！</string>
+	<key>dialogue17</key>
+	<string>本物の戦争の味を味あわせて\nやるッ！</string>
+	<key>dialogue18</key>
+	<string>貴様の城へまた1つの部隊を\n送ったよ、ゆっくり楽しめ\nばいい！</string>
+	
+	<key>dialogue19</key>
+	<string>閣下、敵は我々の要塞に向か\nってかかって来ました。</string>
+	<key>dialogue20</key>
+	<string>戦死したあるいは本陣が潰さ\nれた場合、戦闘失敗になり\nます。</string>
+	<key>dialogue21</key>
+	<string>戦闘中で要塞を抜けたい時、\n城門しか頼れません。</string>
+	<key>dialogue22</key>
+	<string>城壁上の兵士は城壁と城門の\n間でしか移動できません。</string>
+	<key>dialogue23</key>
+	<string>敵を倒したら金を獲得できま\nす。兵士を雇う時やレベルア\nップする時に金が必要です。</string>
+	<key>dialogue24</key>
+	<string>敵の旗手を倒したあるいは軍\n営を落とした時、多額の金を\n手に入れます。</string>
+	<key>dialogue25</key>
+	<string>勇敢に戦いましょう!王国の\nために!栄光のために!</string>
+	<key>dialogue26</key>
+	<string>地上に塗られたアスファルト\nを踏んだ敵を火傷させられま\nす。</string>
+	<key>dialogue27</key>
+	<string>アーチャーに火矢を放させて\nアスファルトを燃やします。</string>
+	<key>dialogue28</key>
+	<string>魔法師は力を貸してくれるそ\nうです。魔法の使用は戦局に\n大きな影響があります。</string>
+	<key>dialogue29</key>
+	<string>魔法呪文をタッチし、魔法陣\nを必要な場所まで移動した後、\n決定をタッチしてください。</string>
+	<key>dialogue30</key>
+	<string>使える魔法は治療、凍結、火\n球の魔法です。</string>
+
+	<key>dialogue31</key>
+	<string>ここはもともと我々の都市\nだった.</string>
+	<key>dialogue32</key>
+	<string>貴方の騎士たちより私はも\nっと騎士道精神に富んでい\nる.</string>
+	<key>dialogue33</key>
+	<string>武器さえ捨てれば、無事に\n帰還することを約束する.</string>
+	<key>dialogue34</key>
+	<string>色んなチャンスをあげたの\nに.</string>
+	<key>dialogue35</key>
+	<string>君たちはみんな偉大な戦士\nだ.自分の領地に戻ってくだ\nさい.</string>
+	<key>dialogue36</key>
+	<string>私の兵士たちの叫びを聞き\nましたか?</string>
+	<key>dialogue37</key>
+	<string>友よ!これだけの人数では私\nと対抗できないぞ.</string>
+	<key>dialogue38</key>
+	<string>貴方が私を追い詰めて秘密\n武器を使わせました.</string>
+	<key>dialogue39</key>
+	<string>閣下!大聖堂と牧師を保護し\nてください.</string>
+	<key>dialogue40</key>
+	<string>閣下!牧師たちと大聖堂を守\nってください.</string>
+	<key>dialogue41</key>
+	<string>閣下！アーチャーを指揮して\nアスファルトに火をつける\nタイミングを注意ください.</string>
+	<key>dialogue42</key>
+	<string>我々の弓がやつらの巨大戦\n車にあまりダメージを与え\nられません.</string>
+	<key>dialogue43</key>
+	<string>我々の弓がマムルーク歩兵\nにあまりダメージを与えら\nれません.</string>
+
+	<key>tip1</key>
+	<string>閣下、まもなく敵は侵攻を開始\nする模様です。我々の要塞を\n守りましょう。</string>
+	<key>tip2</key>
+	<string>建築や防御ユニットや軍隊を買え\nたり、要らないユニットを売れ\nます。</string>
+	<key>tip3</key>
+	<string>敵の攻撃を受けた要塞や建築を\n修理できます。</string>
+	<key>tip4</key>
+	<string>兵たちの位置を指定し直し、より\n適当な場所に配置しましょう。</string>
+	<key>tip5</key>
+	<string>城壁の上に配置できるのは遠距離\n部隊のみです。</string>
+	<key>tip6</key>
+	<string>城壁の上に立つと部隊の攻撃精\n度も高くなるし、敵の攻撃に命\n中されにくくなります。</string>	
+	<key>tip7</key>
+	<string>要塞の防御を完了した気がすると\n「START」をタッチして戦闘を開\n始してください。</string>	
+
+	<key>help1</key>
+	<string>戦場でアーチャーをタッチして火矢を放たせれば敵を\n火傷させられます。</string>
+	<key>help2</key>
+	<string>長柄武器を持つ敵は城壁や建物にちょっと大きなダメ\nージを与えられ、カタパルトと破城槌は城を攻める時\nには便利な武器です。</string>
+	<key>help3</key>
+	<string>城の防衛施設を建築する時、ゲートを忘れないように\nしてください。部隊は城から出入りするには城門を通\nらなければなりません。</string>
+	<key>help4</key>
+	<string>戦闘の中でアーサーが死亡した或は本陣が敵に潰され\nたらゲームオーバーになります。</string>
+	<key>help5</key>
+	<string>城壁上の敵を攻撃できるのは遠距離部隊しかないです。城壁上の部隊の攻撃精度が最も高いです。</string>
+	<key>help6</key>
+	<string>整備モードでは兵士の補充を行えたり、防衛施設を\n建築したり、建物を修理したり、要らない軍隊を売\nったりすることができます。</string>
+	<key>help7</key>
+	<string>部隊を増やすためには木製の民家や民家を建築しない\nといけないです。敵を倒す方法は色々ありますが、う\nまい手法を取ればとるほど獲得できる金額も多くなり\nます。</string>
+	<key>help8</key>
+	<string>普通の矢で厚い鎧と盾を貫くことがなかなかできませ\nん。この時はクロスボウ兵に任せましょう。</string>
+	<key>help9</key>
+	<string>敵旗手を倒した或は敵本陣を落とした時、厚い報酬を\nもらうことができます。</string>
+	<key>help10</key>
+	<string>城壁上に立つと兵士の攻撃力が高くなり、城壁によっ\nて敵からの攻撃を受けにくくなります。</string>
+	<key>help11</key>
+	<string>ある兵種への弓や石弓のダメージが少なくなる時、相\n手に勝つために他の手段を取る必要があります。</string>
+
+	<key>slogan1</key>
+	<string>王国のために！</string>
+	<key>slogan2</key>
+	<string>アタック！</string>
+	<key>slogan3</key>
+	<string>敵を倒せ！</string>
+	<key>slogan4</key>
+	<string>ファイト！</string>
+	<key>slogan5</key>
+	<string>前進を続け！</string>
+	<key>slogan6</key>
+	<string>絶対に諦めない！</string>
+	<key>slogan7</key>
+	<string>死ね！</string>
+	<key>slogan8</key>
+	<string>栄光のために！</string>
+	<key>slogan9</key>
+	<string>持ち堪えろ！</string>
+	<key>slogan10</key>
+	<string>突撃！</string>
+	<key>slogan11</key>
+	<string>執行できない</string>
+
+	<key>Spearman</key>
+	<string>パイク</string>
+	<key>Pikeman</key>
+	<string>フアランク</string>
+	<key>Axeman</key>
+	<string>ウォーリア</string>
+	<key>RoyalGuard</key>
+	<string>ロイヤルガード</string>
+	<key>Peasant</key>
+	<string>村人</string>
+	<key>Soldier</key>
+	<string>ソルジャー</string>
+	<key>Swordman</key>
+	<string>剣士</string>
+	<key>Horseman</key>
+	<string>ランサー</string>
+	<key>Cavalryman</key>
+	<string>ヘビーランサー</string>
+	<key>Archer</key>
+	<string>アーチャー</string>
+	<key>MasterArcher</key>
+	<string>神箭手</string>
+	<key>Crossbowman</key>
+	<string>クロスボウ兵</string>
+	<key>Maceman</key>
+	<string>ハンマー兵</string>
+	<key>Knight</key>
+	<string>ナイト</string>
+	<key>Paladin</key>
+	<string>パラディン</string>
+	<key>Arthur</key>
+	<string>アーサー</string>
+	
+	<key>Spearman Description</key>
+	<string>値段安いの兵士.</string>
+	<key>Pikeman Description</key>
+	<string>訓練を受けた兵士.</string>
+	<key>Axeman Description</key>
+	<string>建築物に対する攻\n撃を得意する兵士.</string>
+	<key>RoyalGuard Description</key>
+	<string>瞬間に建築物を壊\nせるエリート戦士.</string>
+	<key>Peasant Description</key>
+	<string>農具を捨てた村民.</string>
+	<key>Soldier Description</key>
+	<string>戦場での主力軍.</string>
+	<key>Swordman Description</key>
+	<string>戦闘経験を持つ兵士.</string>
+	<key>Horseman Description</key>
+	<string>高機動力を持つ剣士.</string>
+	<key>Cavalryman Description</key>
+	<string>長槍を使用して敵の\n陣地を突撃する騎士.</string>
+	<key>Archer Description</key>
+	<string>普通の射手.</string>
+	<key>MasterArcher Description</key>
+	<string>経験に富む射手.</string>
+	<key>Crossbowman Description</key>
+	<string>普通の鎧では彼の\n攻撃を防ぎ切れない.</string>
+	<key>Maceman Description</key>
+	<string>城壁に立つと石を\n投げることができます.</string>
+	<key>Knight Description</key>
+	<string>攻撃・守備共に優れ,弓や石\n弓からのダメージが少ない.</string>
+	<key>Paladin Description</key>
+	<string>誰にも止められぬ戦士,弓や\n石弓の攻撃を怖がらない.</string>
+	<key>Arthur Description</key>
+	<string>聖剣を持って\n王国を守る勇士.</string>
+
+	<key>Church</key>
+	<string>教会</string>
+	<key>Church Description</key>
+	<string>建物と要塞の防御力をアップ\nさせます</string>
+	<key>Bow Workshop</key>
+	<string>弓の工房</string>
+	<key>Bow Workshop Description</key>
+	<string>遠距離部隊の攻撃力をアップ\nさせます</string>
+	<key>Shield Workshop</key>
+	<string>盾の工房</string>
+	<key>Shield Workshop Description</key>
+	<string>すべての兵士の防御力をアップ\nさせます</string>
+	<key>Sword Workshop</key>
+	<string>剣の工房</string>
+	<key>Sword Workshop Description</key>
+	<string>近距離部隊の攻撃力をアップ\nさせます</string>
+	<key>Stables</key>
+	<string>馬屋</string>
+	<key>Stables Description</key>
+	<string>兵士の移動スピードをアップ\nさせます</string>
+	<key>Magic Tower</key>
+	<string>マジックタワー</string>
+	<key>Magic Tower Description</key>
+	<string>戦場で魔法を使えるようになり\nます</string>
+	<key>Wooden House</key>
+	<string>木製の民家</string>
+	<key>Wooden House Description</key>
+	<string>人口の容量を5人増やします</string>
+	<key>House</key>
+	<string>民家</string>
+	<key>House Description</key>
+	<string>人口の容量を10人増やします</string>
+	<key>Wooden Keep</key>
+	<string>木製の本陣</string>
+	<key>Wooden Keep Description</key>
+	<string>敵に潰されないよう\nにここを守れ！</string>
+	<key>Wooden Base</key>
+	<string>木製の基地</string>
+	<key>Fortress</key>
+	<string>城堡</string>
+	<key>Stronghold</key>
+	<string>要塞</string>
+	<key>Repair</key>
+	<string>リペア技術</string>
+	<key>Repair Description</key>
+	<string>リペアレベルが高いほど高けれ\nば修理コストを下げられます</string>
+
+	<key>Fence</key>
+	<string>板塀</string>
+	<key>Fence Description</key>
+	<string>敵の進撃のスピードを遅めます</string>
+	<key>Wooden Wall</key>
+	<string>木の壁</string>
+	<key>Wooden Wall Description</key>
+	<string>木製の塀</string>
+	<key>Stone Wall</key>
+	<string>城壁</string>
+	<key>Stone Wall Description</key>
+	<string>強固な石の城壁</string>
+	<key>Wooden GateHouse</key>
+	<string>木の城門</string>
+	<key>Wooden GateHouse Description</key>
+	<string>木製の城門</string>
+	<key>Big Wooden GateHouse</key>
+	<string>大木の城門</string>
+	<key>Big Wooden GateHouse Description</key>
+	<string>大きな木製の城門</string>
+	<key>Stone GateHouse</key>
+	<string>城門</string>
+	<key>Stone GateHouse Description</key>
+	<string>強固な石の城門</string>
+	<key>Big Stone GateHouse</key>
+	<string>大城門</string>
+	<key>Big Stone GateHouse Description</key>
+	<string>強固な石の大城門</string>
+	<key>Arrow Tower</key>
+	<string>アロータワー</string>
+	<key>Arrow Tower Description</key>
+	<string>要塞を防御する矢塔</string>
+	<key>Big Arrow Tower</key>
+	<string>ビッグ・アロータワー</string>
+	<key>Big Arrow Tower Description</key>
+	<string>要塞を防御する高級矢塔</string>
+	<key>Square Tower</key>
+	<string>クロスボウタワー</string>
+	<key>Square Tower Description</key>
+	<string>石弓を放つ矢塔</string>
+	<key>Big Square Tower</key>
+	<string>ビッグ・クロスボウタワー</string>
+	<key>Big Square Tower Description</key>
+	<string>石弓を放つ高級矢塔</string>
+	<key>Round Tower</key>
+	<string>カタパルトタワー</string>
+	<key>Round Tower Description</key>
+	<string>石塊を放つ円塔</string>
+	<key>Big Round Tower</key>
+	<string>ビッグ・カタパルトタワー</string>
+	<key>Big Round Tower Description</key>
+	<string>石塊を放つ大円塔</string>
+	<key>Pitch</key>
+	<string>アスファルト</string>
+	<key>Pitch Description</key>
+	<string>アーチャーに火をつけられ、\n敵を火傷させます</string>
+	<key>Pit</key>
+	<string>トリック</string>
+	<key>Pit Description</key>
+	<string>罠に引っかかった敵に巨大なダメー\nジを与えます</string>
+
+	<key>Chapter1</key>
+	<string>第一章 王国の陥落</string>
+	<key>Chapter2</key>
+	<string>第二章 孤軍奮闘</string>
+	<key>Chapter3</key>
+	<string>第三章  命がけの一撃</string>
+	<key>Chapter4</key>
+	<string>第四章 戦争と平和</string>
+	
+	<key>Level1</key>
+	<string>Stage 1 蛮族の侵入</string>
+	<key>Level2</key>
+	<string>Stage 2 救援</string>
+	<key>Level3</key>
+	<string>Stage 3 最後の拠点</string>
+	<key>Level4</key>
+	<string>Stage 4 ファースト・ブラッド</string>
+	<key>Level5</key>
+	<string>Stage 5 沼地</string>
+	<key>Level6</key>
+	<string>Stage 6 神箭手</string>
+	<key>Level7</key>
+	<string>Stage 7 裏切者の末日</string>
+	<key>Level8</key>
+	<string>Stage 8 最強の騎士団</string>
+	<key>Level9</key>
+	<string>Stage 9 ホームランドのために</string>
+	<key>Level10</key>
+	<string>Stage 10 戦争と平和</string>
+	<key>Glory</key>
+	<string>栄光モード</string>
+	<key>Crusader1</key>
+	<string>Stage 1 東方の海岸</string>
+	<key>Crusader2</key>
+	<string>Stage 2 血と火</string>
+	<key>Crusader3</key>
+	<string>Stage 3 聖城の戦い</string>
+
+	<key>thank</key>
+	<string>あなたの努力によって平和が再びこの大陸に訪れた！</string>
+	<key>glory unlock</key>
+	<string>ゲーム中の栄光モードはすでに解禁された。栄光モードで\nゲームを進むことができるようになった。（GLORY MODE）</string>
+
+	<key>letter</key>
+	<string>教皇からの手紙が届きました。\n教皇は「聖戦に参戦するのは\nすべての騎士の義務である」\nと呼びかけている。準備はい\nかがですか ？</string>
+	
+	<key>Unlock Warning</key>
+	<string>ステージ</string>
+    <key>Unlock Warning 2</key>
+	<string>でロックを解除</string>
+</dict>
+</plist>

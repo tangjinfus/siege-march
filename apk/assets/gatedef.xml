@@ -1,0 +1,6 @@
+﻿<Gates>		
+	<Gate name="Wooden GateHouse" id="203" gw="3" gh="3" user="1" price="90" stone="0" maxhp="1000" defense="0" height="50" image1="wood_small.png" image2="wood_small_b2.png" image3="wood_small_b2.png" shadow="3x3.png"/>
+	<Gate name="Big Wooden GateHouse" id="204" gw="4" gh="4" user="1" price="120" stone="0" maxhp="1400" defense="0" height="50" image1="wood_large.png" image2="wood_large_b1.png" image3="wood_large_b2.png" shadow="4x4.png"/>
+	<Gate name="Stone GateHouse" id="205" gw="3" gh="3" user="1" price="180" stone="1" maxhp="1800" defense="0" height="50" image1="stone_small.png" image2="stone_small_b1.png" image3="stone_small_b2.png" shadow="3x3.png"/>
+	<Gate name="Big Stone GateHouse" id="206" gw="4" gh="4" user="1" price="240" stone="1" maxhp="2400" defense="0" height="50" image1="stone_large.png" image2="stone_large_b1.png" image3="stone_large_b2.png" shadow="4x4.png"/>
+</Gates>

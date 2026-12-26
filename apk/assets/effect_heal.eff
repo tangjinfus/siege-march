@@ -1,0 +1,51 @@
+<effect name="heal">
+	<emitter name="lig" life="0.4">
+		<param name="settings" mode="once" type="area" width="32" height="8"/>
+		<param name="image" file="particle3.png" blend="add" width="4" height="50"/>
+		<param name="life" min="0.3" max="0.5"/>
+		<param name="angle" min="0.0" max="0.0"/>
+		<param name="rotangle" type="random" min="0.0" max="0.0"/>
+		<param name="speed" min="0.0" max="0.0"/>
+		<param name="gravity" min="0.0" max="0.0"/>
+		<param name="scale" min="0.7" max="1.0"/>
+		<param name="rotspeed" min="0.0" max="0.0"/>
+		<param name="r" min="80" max="120"/>
+		<param name="g" min="140" max="170"/>
+		<param name="b" min="255" max="255"/>
+		<param name="a" min="255" max="255"/>	
+		<param name="timetrack">
+			<track time="0.0" quantity="60.0"/>
+			<track time="0.3" quantity="40.0"/>	
+			<track time="0.4" quantity="0.0"/>
+		</param>
+		<param name="lifetrack">
+			<track life="0.0" speed="0.0" gravity="0.0" scale="2.0" rotspeed="0.0" r="1.0" g="1.0" b="1.0" a="0.0"/>
+			<track life="0.2" speed="0.0" gravity="0.0" scale="2.0" rotspeed="0.0" r="1.0" g="1.0" b="1.0" a="0.3"/>
+			<track life="0.8" speed="0.0" gravity="0.0" scale="2.0" rotspeed="0.0" r="1.0" g="1.0" b="1.0" a="0.3"/>
+			<track life="1.0" speed="0.0" gravity="0.0" scale="2.0" rotspeed="0.0" r="1.0" g="1.0" b="1.0" a="0.0"/>
+		</param>
+	</emitter>
+	<emitter name="spark" life="0.5" offsety="10">
+		<param name="settings" mode="once" type="area" width="30" height="30"/>
+		<param name="image" file="spark.png" blend="add" width="24" height="24"/>
+		<param name="life" min="0.2" max="0.5"/>
+		<param name="angle" min="260.0" max="280.0"/>
+		<param name="rotangle" type="random" min="0.0" max="360.0"/>
+		<param name="speed" min="80.0" max="100.0"/>
+		<param name="gravity" min="500.0" max="700.0"/>
+		<param name="scale" min="0.2" max="1.0"/>
+		<param name="rotspeed" min="0.4" max="1.0"/>
+		<param name="r" min="255" max="255"/>
+		<param name="g" min="255" max="255"/>
+		<param name="b" min="255" max="255"/>
+		<param name="a" min="255" max="255"/>	
+		<param name="timetrack">
+			<track time="0.0" quantity="250.0"/>
+			<track time="0.6" quantity="0.0"/>
+		</param>
+		<param name="lifetrack">
+			<track life="0.0" speed="1.0" gravity="0.0" scale="1.5" rotspeed="1.0" r="0.1" g="0.2" b="0.39" a="1.0"/>			
+			<track life="1.0" speed="0.2" gravity="-2.0" scale="0.3" rotspeed="1.0" r="0.2" g="0.3" b="0.45" a="0.3"/>
+		</param>
+	</emitter>
+</effect>

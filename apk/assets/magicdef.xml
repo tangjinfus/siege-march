@@ -1,0 +1,5 @@
+﻿<Magics>		
+	<Magic name="Cure" id="0" cd="50" param="25"/>
+	<Magic name="Ice" id="1" cd="80" param="7"/>
+	<Magic name="Fire" id="2" cd="110" param="150"/>
+</Magics>

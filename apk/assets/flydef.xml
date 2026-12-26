@@ -1,0 +1,21 @@
+<FlyObjects>
+	<FlyObject name="arrow1" type="para" objtype="arrow" image="arrow1.png" trace="" explosion="" remain="arrow1_r.png" last="0" speed="600" angle="45" collision="single" />
+	<FlyObject name="firearrow" type="para" objtype="arrow" image="arrow1.png" trace="effect_ftrack.eff" explosion="" remain="arrow1_r.png" last="0" speed="600" angle="45" collision="single" />
+
+	<FlyObject name="towerarrow" type="para" objtype="arrow" image="arrow1.png" trace="" explosion="" remain="arrow1_r.png" last="0" speed="600" angle="10" collision="single" />
+
+	<FlyObject name="stone1" type="para" objtype="stone" image="stone1.png" trace="" explosion="effect_stone.eff" remain="" last="0" speed="200" angle="45" rot="-30" rotspeed="800" collision="single" />
+	<FlyObject name="stone2" type="para" objtype="stone" image="stone2.png" trace="" explosion="" remain="" last="0" speed="200" angle="5" rot="-30" rotspeed="800" collision="single" />
+
+	<FlyObject name="archer_arrow1" type="para" objtype="arrow" image="archer_arrow1.png" trace="" explosion="" remain="archer_arrow1_r.png" last="0" speed="600" angle="45" collision="single" />
+	<FlyObject name="archer_arrow2" type="para" objtype="arrow" image="archer_arrow2.png" trace="" explosion="" remain="archer_arrow2_r.png" last="0" speed="600" angle="45" collision="single" />
+	<FlyObject name="archer_arrow1e" type="para" objtype="arrow" image="archer_arrow1e.png" trace="" explosion="" remain="archer_arrow1e_r.png" last="0" speed="600" angle="45" collision="single" />
+	<FlyObject name="archer_arrow2e" type="para" objtype="arrow" image="archer_arrow2e.png" trace="" explosion="" remain="archer_arrow2e_r.png" last="0" speed="600" angle="45" collision="single" />
+	<FlyObject name="crossbowman_arrow" type="para" objtype="arrow" image="crossbowman_arrow.png" trace="" explosion="" remain="crossbowman_arrow_r.png" last="0" speed="600" angle="45" collision="single" />
+	<FlyObject name="crossbowman_arrow_e" type="para" objtype="arrow" image="crossbowman_arrow_e.png" trace="" explosion="" remain="crossbowman_arrow_e_r.png" last="0" speed="600" angle="45" collision="single" />
+
+	<FlyObject name="ballista_arrow1" type="para" objtype="arrow" image="ballista_arrow1.png" trace="" explosion="" remain="ballista_arrow1_r.png" last="0" speed="700" angle="1" collision="single" />
+	<FlyObject name="ballista_arrow2" type="para" objtype="arrow" image="ballista_arrow2.png" trace="" explosion="" remain="ballista_arrow2_r.png" last="0" speed="700" angle="1" collision="single" />
+	<FlyObject name="trebuchet_stone" type="para" objtype="stone" image="trebuchet_stone_s.png" trace="" explosion="effect_mud.eff" remain="trebuchet_stonehalf_s.png" last="0" speed="300" angle="45" rot="-30" rotspeed="800" collision="single" />
+	<FlyObject name="stone3" type="para" objtype="stone" image="trebuchet_stone_l.png" trace="" explosion="" remain="trebuchet_stonehalf_l.png" last="0" speed="300" angle="45" rot="-30" rotspeed="800" collision="single" />
+</FlyObjects>

@@ -1,0 +1,380 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>dialogue1</key>
+	<string>The scout found a group of\nenemy is approaching.</string>
+	<key>dialogue2</key>
+	<string>They are coming again!</string>
+	<key>dialogue3</key>
+	<string>Huge amounts of enemy appear\nin the front!</string>
+	<key>dialogue4</key>
+	<string>Hold on! It's their last charge.</string>
+	<key>dialogue5</key>
+	<string>Dare you get in my way? I will\ntear you up!</string>
+	<key>dialogue6</key>
+	<string>My friend, surrender now before\nit's too late.</string>
+	<key>dialogue7</key>
+	<string>Let me show you my magic\narchery.</string>
+	<key>dialogue8</key>
+	<string>Seriously, you are a better\nfighter than the old guy.</string>
+	<key>dialogue9</key>
+	<string>The matchless horsemen in the\nland are under my lead.</string>
+	<key>dialogue10</key>
+	<string>I don't keep prisoners. All of\nyou are going to die!</string>
+	<key>dialogue11</key>
+	<string>My friend, it's time to die.</string>
+	<key>dialogue12</key>
+	<string>Seems I really underestimated\nyou.</string>
+	<key>dialogue13</key>
+	<string>I'm gonna beat you down this\ntime. You'll see.</string>
+	<key>dialogue14</key>
+	<string>Blow the horn. My army is\ncoming.</string>
+	<key>dialogue15</key>
+	<string>Are you ready to kneel down\nbefore me?</string>
+	<key>dialogue16</key>
+	<string>I will beat your so-called\narmy very soon.</string>
+	<key>dialogue17</key>
+	<string>You will go through a real\nwar very soon.</string>
+	<key>dialogue18</key>
+	<string>I sent a troop to your\nfortress. Take time to enjoy.</string>
+	
+	<key>dialogue19</key>
+	<string>My master, the enemy is\nrushing to our stronghold.</string>
+	<key>dialogue20</key>
+	<string>Either your death or your\nkeeps’ devastation will lead the\nbattle to fail.</string>
+	<key>dialogue21</key>
+	<string>During the battle, only through\nthe gatehouse can you get out\nof the stronghold.</string>
+	<key>dialogue22</key>
+	<string>Soldiers distributing on the wall\ncan only move on the wall and\nthe gatehouse.</string>
+	<key>dialogue23</key>
+	<string>Killing the enemy may earn\nmoney. Both soldier recruitment\nand upgrade need money.</string>
+	<key>dialogue24</key>
+	<string>If we can destroy the enemy’s\nbanner men and their tents, we\ncan earn a lot of money!</string>
+	<key>dialogue25</key>
+	<string>Let’s fight as a hero! For the\nkingdom! For the honor!</string>
+	<key>dialogue26</key>
+	<string>When you paint pitch on the\nground, any enemy step on the\npitch will get burned.</string>
+	<key>dialogue27</key>
+	<string>Let the archer shoot a fire\narrow and ignite the pitch.</string>
+	<key>dialogue28</key>
+	<string>The magician is willing to help\nus. It would be a great help\nto use magic in the battle. </string>
+	<key>dialogue29</key>
+	<string>Click magic spell, move the\nmagic circle to the desired\nplace and click OK.</string>
+	<key>dialogue30</key>
+	<string>For magic you can use healing,\ncold and fireball magic.</string>
+	
+	<key>dialogue31</key>
+	<string>The city is mine!</string>
+	<key>dialogue32</key>
+	<string>I am a true knight, unlike you.</string>
+	<key>dialogue33</key>
+	<string>Drop your blades and you \nmay survive!</string>
+	<key>dialogue34</key>
+	<string>I am tired of your \nimpertinence.</string>
+	<key>dialogue35</key>
+	<string>Flee for your lives while you \nstill can!</string>
+	<key>dialogue36</key>
+	<string>Can you hear them scream?</string>
+	<key>dialogue37</key>
+	<string>What is this? Do you call this \nan attack?</string>
+	<key>dialogue38</key>
+	<string>You force me to use our secret \nweapon.</string>
+	<key>dialogue39</key>
+	<string>The house of our Lord is in \ndanger!</string>
+	<key>dialogue40</key>
+	<string>My Liege! We must protect the \nCathedral!</string>
+	<key>dialogue41</key>
+	<string>My Lord! The archers await your \nsign to ignite the pit.</string>
+	<key>dialogue42</key>
+	<string>Our arrows alone cannot harm \nto their chariots!</string>
+	<key>dialogue43</key>
+	<string>Our arrows alone cannot the \nMamelukes!</string>
+
+	<key>tip1</key>
+	<string>My master, the enemy is coming to \nattack soon. We have to protect our \nstronghold.</string>
+	<key>tip2</key>
+	<string>You can buy buildings, defensive \nunits or troops and sell unwanted \nunits.</string>
+	<key>tip3</key>
+	<string>You can also repair the stronghold \nunits or buildings attacked by the \nenemy.</string>
+	<key>tip4</key>
+	<string>Relocate the position of your soldiers \nand send them to a more suitable \nplace.</string>
+	<key>tip5</key>
+	<string>Only the long-range troops can be \nput on the stone wall.</string>
+	<key>tip6</key>
+	<string>The troops on the stone wall feature \nhigh attack accuracy with less \nchance to get shot.</string>	
+	<key>tip7</key>
+	<string>When you finish the defense work \non your stronghold, click “START” to \nbegin the battle.</string>	
+
+	<key>help1</key>
+	<string>Click an archer and then the pit to set the pit aflame.</string>
+	<key>help2</key>
+	<string>Enemies with long range arms will damage your \nwalls more effectively. </string>
+	<key>help3</key>
+	<string>A guarded gatehouse gives your troops a chance for \nsorties and safe returns.</string>
+	<key>help4</key>
+	<string>Arthur must not fall of the battle is lost.</string>
+	<key>help5</key>
+	<string>Only long-range weapons can harm your men behind \nthe battlements.</string>
+	<key>help6</key>
+	<string>Repair and rebuild your stronghold between waves.\nYou can sell unused troops, elements and structures \nto raise funds.</string>
+	<key>help7</key>
+	<string>Build more houses to raise bigger armies.Train your \ntroops and make more money by winning a battle.</string>
+	<key>help8</key>
+	<string>Common archers are too weak to pierce strong \narmour. Crossbows will do the trick.</string>
+	<key>help9</key>
+	<string>Kill the enemy bannerman and the camp for rich \nloot.</string>
+	<key>help10</key>
+	<string>Fighters on a stone wall are stronger and safer.</string>
+	<key>help11</key>
+	<string>Some units are nearly impervious to arrows and bolts – \nbut there are other means to defeat them.</string>
+
+	<key>slogan1</key>
+	<string>FOR THE KINGDOM!</string>
+	<key>slogan2</key>
+	<string>WE MUST HOLD!</string>
+	<key>slogan3</key>
+	<string>DEFEAT ENEMY!</string>
+	<key>slogan4</key>
+	<string>BE BRAVE,MEN!</string>
+	<key>slogan5</key>
+	<string>KEEP MOVING!</string>
+	<key>slogan6</key>
+	<string>SHOW NO MERCY!</string>
+	<key>slogan7</key>
+	<string>READY TO DIE!</string>
+	<key>slogan8</key>
+	<string>FOR YOUR HONOUR!</string>
+	<key>slogan9</key>
+	<string>PROTECT THE BANNER!</string>
+	<key>slogan10</key>
+	<string>CHARGE!</string>
+	<key>slogan11</key>
+	<string>NOT AVAILABLE!</string>
+
+	<key>Spearman</key>
+	<string>Spearman</string>
+	<key>Pikeman</key>
+	<string>Pikeman</string>
+	<key>Axeman</key>
+	<string>Axeman</string>
+	<key>RoyalGuard</key>
+	<string>RoyalGuard</string>
+	<key>Peasant</key>
+	<string>Peasant</string>
+	<key>Soldier</key>
+	<string>Soldier</string>
+	<key>Swordman</key>
+	<string>Swordman</string>
+	<key>Horseman</key>
+	<string>Horseman</string>
+	<key>Cavalryman</key>
+	<string>Cavalryman</string>
+	<key>Archer</key>
+	<string>Archer</string>
+	<key>MasterArcher</key>
+	<string>MasterArcher</string>
+	<key>Crossbowman</key>
+	<string>Crossbowman</string>
+	<key>Maceman</key>
+	<string>Maceman</string>
+	<key>Knight</key>
+	<string>Knight</string>
+	<key>Paladin</key>
+	<string>Paladin</string>
+	<key>Arthur</key>
+	<string>Arthur</string>
+	
+	<key>Spearman Description</key>
+	<string>Un-experienced foot-soldiers.</string>
+	<key>Pikeman Description</key>
+	<string>Trained mercenaries.</string>
+	<key>Axeman Description</key>
+	<string>Effectively attacks buildings \nand defensive structures..</string>
+	<key>RoyalGuard Description</key>
+	<string>Elite soldiers will destroy a \nbuilding instantly.</string>
+	<key>Peasant Description</key>
+	<string>These simple farmers have \njust left aside their plough to fight.</string>
+	<key>Soldier Description</key>
+	<string>The back-bone of a good army.</string>
+	<key>Swordman Description</key>
+	<string>Fierce and experienced warriors.</string>
+	<key>Horseman Description</key>
+	<string>Fast moving mounted swordmen.</string>
+	<key>Cavalryman Description</key>
+	<string>Attacks enemy lines with a \nlong lance.</string>
+	<key>Archer Description</key>
+	<string>Common archer.</string>
+	<key>MasterArcher Description</key>
+	<string>Trained archers.</string>
+	<key>Crossbowman Description</key>
+	<string>regular armour will not resist \nhis attack.</string>
+	<key>Maceman Description</key>
+	<string>Throws stones from the battlements \nand kill enemies on the ground.</string>
+	<key>Knight Description</key>
+	<string>Can attack and defend. Arrows and \nbolts barely hurt them.</string>
+	<key>Paladin Description</key>
+	<string>Sacred fighters devoid of fear.</string>
+	<key>Arthur Description</key>
+	<string>Protects the entire realm \nwith a holy sword.</string>
+
+	<key>Church</key>
+	<string>Church</string>
+	<key>Church Description</key>
+	<string>Improve the defense of buildings \nand strongholds.</string>
+	<key>Bow Workshop</key>
+	<string>Bow Workshop</string>
+	<key>Bow Workshop Description</key>
+	<string>Increase the attack power of \nlong-range forces.</string>
+	<key>Shield Workshop</key>
+	<string>Shield Workshop</string>
+	<key>Shield Workshop Description</key>
+	<string>Improve the defense of overall \nsoldiers.</string>
+	<key>Sword Workshop</key>
+	<string>Sword Workshop</string>
+	<key>Sword Workshop Description</key>
+	<string>Increase the attack power of \nshort-range forces.</string>
+	<key>Stables</key>
+	<string>Stables</string>
+	<key>Stables Description</key>
+	<string>Stables allow soldiers to move faster.</string>
+	<key>Magic Tower</key>
+	<string>Magic Tower</string>
+	<key>Magic Tower Description</key>
+	<string>Magic Towers enable you to use \nmagic in the battlefield.</string>
+	<key>Wooden House</key>
+	<string>Wooden House</string>
+	<key>Wooden House Description</key>
+	<string>provide a home for 5 \nadditional fighters.</string>
+	<key>House</key>
+	<string>House</string>
+	<key>House Description</key>
+	<string>provide a home for 10 \nadditional fighters.</string>
+	<key>Wooden Keep</key>
+	<string>Wooden Keep</string>
+	<key>Wooden Keep Description</key>
+	<string>Protect your Headquarters at \nall cost or loose the battle.</string>
+	<key>Wooden Base</key>
+	<string>Wooden Base</string>
+	<key>Fortress</key>
+	<string>Fortress</string>
+	<key>Stronghold</key>
+	<string>Stronghold</string>
+	<key>Repair</key>
+	<string>Maintenance skills</string>
+	<key>Repair Description</key>
+	<string>Higher maintenance skill can \nlower your maintenance cost.</string>
+	
+	<key>Fence</key>
+	<string>Fence</string>
+	<key>Fence Description</key>
+	<string>Fences delay enemy attacks - good \nin combination with archers.</string>
+	<key>Wooden Wall</key>
+	<string>Wooden Wall</string>
+	<key>Wooden Wall Description</key>
+	<string>solid defence structure.</string>
+	<key>Stone Wall</key>
+	<string>Stone Wall</string>
+	<key>Stone Wall Description</key>
+	<string>superior defence structure</string>
+	<key>Wooden GateHouse</key>
+	<string>Wooden GateHouse</string>
+	<key>Wooden GateHouse Description</key>
+	<string>place archers on top.</string>
+	<key>Big Wooden GateHouse</key>
+	<string>Big Wooden GateHouse</string>
+	<key>Big Wooden GateHouse Description</key>
+	<string>place a huge number of \narchers on top.</string>
+	<key>Stone GateHouse</key>
+	<string>Stone GateHouse</string>
+	<key>Stone GateHouse Description</key>
+	<string>superior gatehouse.</string>
+	<key>Big Stone GateHouse</key>
+	<string>Big Stone GateHouse</string>
+	<key>Big Stone GateHouse Description</key>
+	<string>superior gatehouse for a huge \nnumber of archers.</string>
+	<key>Arrow Tower</key>
+	<string>Arrow Tower</string>
+	<key>Arrow Tower Description</key>
+	<string>defend your stronghold with \nthis long range weapon.</string>
+	<key>Big Arrow Tower</key>
+	<string>Big Arrow Tower</string>
+	<key>Big Arrow Tower Description</key>
+	<string>Superior long range defensive \nstructure.</string>
+	<key>Square Tower</key>
+	<string>Square Tower</string>
+	<key>Square Tower Description</key>
+	<string>attacks approaching foes \nwith a ballista.</string>
+	<key>Big Square Tower</key>
+	<string>Big Square Tower</string>
+	<key>Big Square Tower Description</key>
+	<string>attacks approaching foes \nwith a superior ballista.</string>
+	<key>Round Tower</key>
+	<string>Round Tower</string>
+	<key>Round Tower Description</key>
+	<string>attacks approaching foes \nwith a catapult.</string>
+	<key>Big Round Tower</key>
+	<string>Big Round Tower</string>
+	<key>Big Round Tower Description</key>
+	<string>attacks approaching foes \nwith a superior catapult.</string>
+	<key>Pitch</key>
+	<string>Pitch</string>
+	<key>Pitch Description</key>
+	<string>ignite patches of pit with a flaming \narrow to burn approaching enemies.</string>
+	<key>Pit</key>
+	<string>Pit</string>
+	<key>Pit Description</key>
+	<string>place these traps in the path \nof approaching foes.</string>
+
+	<key>Chapter1</key>
+	<string>Chapter One Fall of the Kingdom</string>
+	<key>Chapter2</key>
+	<string>Chapter Two Alone</string>
+	<key>Chapter3</key>
+	<string>Chapter Three Counterattack in Desperation</string>
+	<key>Chapter4</key>
+	<string>Chapter Four Decision</string>
+	
+	<key>Level1</key>
+	<string>Stage 1 Border Invasion</string>
+	<key>Level2</key>
+	<string>Stage 2 Rescue</string>
+	<key>Level3</key>
+	<string>Stage 3 Last Stand</string>
+	<key>Level4</key>
+	<string>Stage 4 First Blood</string>
+	<key>Level5</key>
+	<string>Stage 5 The Wetlands</string>
+	<key>Level6</key>
+	<string>Stage 6 Master Archer Euler</string>
+	<key>Level7</key>
+	<string>Stage 7 A Traitor's End</string>
+	<key>Level8</key>
+	<string>Stage 8 The Matchless Horsemen</string>
+	<key>Level9</key>
+	<string>Stage 9 For Our Homeland</string>
+	<key>Level10</key>
+	<string>Stage 10 Peace or War</string>
+	<key>Glory</key>
+	<string>Glory Mode</string>
+	<key>Crusader1</key>
+	<string>Stage 1 East Coast</string>
+	<key>Crusader2</key>
+	<string>Stage 2 Burn and Blood</string>
+	<key>Crusader3</key>
+	<string>Stage 3 The Holy City</string>
+
+	<key>thank</key>
+	<string>Thank you for bringing peace to this land!</string>
+	<key>glory unlock</key>
+	<string>The Glory Mode is unlocked. You can start the game in this \nmode.</string>
+
+	<key>letter</key>
+	<string>We received a letter from the \npope who called all the knights \nto join the holy war in the east. \nAre you ready?</string>
+	
+	 <key>Unlock Warning</key>
+	<string>Unlock At Stage</string>
+    <key>Unlock Warning 2</key>
+	<string>.</string>
+</dict>
+</plist>

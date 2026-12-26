@@ -1,0 +1,19 @@
+﻿<Doodads>
+	<Doodad name="corpse f1" id="300" barrier="0" gw="1" gh="1" image="corpse_female_1.png"/>
+	<Doodad name="corpse f2" id="301" barrier="0" gw="1" gh="1" image="corpse_female_2.png"/>
+	<Doodad name="corpse m1" id="302" barrier="0" gw="1" gh="1" image="corpse_male_1.png"/>
+	<Doodad name="corpse m2" id="303" barrier="0" gw="1" gh="1" image="corpse_male_2.png"/>
+	<Doodad name="flag enemy" id="304" barrier="0" gw="1" gh="1" image="flag_enemy.png"/>
+	<Doodad name="flag player" id="305" barrier="0" gw="1" gh="1" image="flag_player.png"/>
+	<Doodad name="broken house" id="306" barrier="0" gw="2" gh="2" image="house_broken.png" shadow="2x2.png"/>
+	<Doodad name="sign" id="307" barrier="0" gw="1" gh="1" image="sign.png"/>
+	<Doodad name="well" id="308" barrier="0" gw="1" gh="1" image="well.png"/>
+	<Doodad name="broken well" id="309" barrier="0" gw="1" gh="1" image="well_broken.png"/>
+
+	<Doodad name="tree 1" id="310" barrier="0" gw="1" gh="1" image="tree_1.png"/>
+	<Doodad name="tree 2" id="311" barrier="0" gw="1" gh="1" image="tree_2.png"/>
+	<Doodad name="tree 3" id="312" barrier="0" gw="1" gh="1" image="tree_3.png"/>
+	<Doodad name="tree 4" id="313" barrier="0" gw="1" gh="1" image="tree_4.png"/>
+	<Doodad name="tree 5" id="314" barrier="0" gw="1" gh="1" image="tree_5.png"/>
+	<Doodad name="tree 6" id="315" barrier="0" gw="1" gh="1" image="tree_6.png"/>
+</Doodads>

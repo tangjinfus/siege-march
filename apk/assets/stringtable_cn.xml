@@ -1,0 +1,380 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>dialogue1</key>
+	<string>侦察兵报告有一支敌军正在\n靠近我军。</string>
+	<key>dialogue2</key>
+	<string>他们又来了！</string>
+	<key>dialogue3</key>
+	<string>前方出现了大量的敌军！</string>
+	<key>dialogue4</key>
+	<string>坚持住!这是敌军最后一次冲\n锋。</string>
+	<key>dialogue5</key>
+	<string>敢挡住我的路?我要把你撕碎！</string>
+	<key>dialogue6</key>
+	<string>我的朋友,现在投降还来得及。</string>
+	<key>dialogue7</key>
+	<string>让你见识一下我神奇的箭术。</string>
+	<key>dialogue8</key>
+	<string>说真的,你比那个老家伙打的\n好。</string>
+	<key>dialogue9</key>
+	<string>这个陆地上最强的骑兵团是我\n指挥的。</string>
+	<key>dialogue10</key>
+	<string>我不要战俘,你们都要死！</string>
+	<key>dialogue11</key>
+	<string>朋友,死亡的时刻到了。</string>
+	<key>dialogue12</key>
+	<string>看来我真的小看你了。</string>
+	<key>dialogue13</key>
+	<string>这次我会把你击败的,你给我\n等着。</string>
+	<key>dialogue14</key>
+	<string>吹响军号,我的军队来了。</string>
+	<key>dialogue15</key>
+	<string>准备好跪在我面前了么?</string>
+	<key>dialogue16</key>
+	<string>我很快就会击败你那些所谓\n的军队。</string>
+	<key>dialogue17</key>
+	<string>你很快就会经历一场真正的\n战争。</string>
+	<key>dialogue18</key>
+	<string>我又派了一支部队去你的城\n堡，慢慢享受吧。</string>
+	
+	<key>dialogue19</key>
+	<string>阁下，敌人已经向我们的要\n塞冲过来了。</string>
+	<key>dialogue20</key>
+	<string>您战死或大本营被击毁战斗\n都将失败。</string>
+	<key>dialogue21</key>
+	<string>在战斗中，想要走出要塞只\n有依靠城门。</string>
+	<key>dialogue22</key>
+	<string>在城墙上的士兵只能在城墙\n和城门上移动。</string>
+	<key>dialogue23</key>
+	<string>杀死敌人会获得金钱，无论\n是雇佣士兵或升级都需要钱。</string>
+	<key>dialogue24</key>
+	<string>如果我们能摧毁敌人旗手和\n帐篷，会得到不少钱!</string>
+	<key>dialogue25</key>
+	<string>让我们英勇的战斗吧!为了\n王国!为了荣耀!</string>
+	<key>dialogue26</key>
+	<string>如果在地上涂抹了沥青，可\n以烧伤走到沥青上的敌军。</string>
+	<key>dialogue27</key>
+	<string>让弓箭手向沥青上射出一支\n火箭引燃沥青。</string>
+	<key>dialogue28</key>
+	<string>魔法师愿意帮助我们，使用\n魔法将对战局有很大的帮助。</string>
+	<key>dialogue29</key>
+	<string>点击魔法符咒，将魔法阵移\n到需要的地方点击确认。</string>
+	<key>dialogue30</key>
+	<string>魔法可以使用治疗，冰冻和\n火球魔法。</string>
+
+	<key>dialogue31</key>
+	<string>这座城市原本属于我们。</string>
+	<key>dialogue32</key>
+	<string>其实我比你们的骑士更富有\n骑士精神。</string>
+	<key>dialogue33</key>
+	<string>只要放下武器,我保证你们会\n平安离开。</string>
+	<key>dialogue34</key>
+	<string>我真的给了你们很多次机会。</string>
+	<key>dialogue35</key>
+	<string>你们都是伟大的战士,请回到\n自己领土上。</string>
+	<key>dialogue36</key>
+	<string>听到我士兵的呐喊声了么?</string>
+	<key>dialogue37</key>
+	<string>朋友!就这么点人是没有办法\n和我抗衡的。</string>
+	<key>dialogue38</key>
+	<string>是你逼我使用秘密武器的。</string>
+	<key>dialogue39</key>
+	<string>阁下!大教堂和牧师都需要你\n们的保护。</string>
+	<key>dialogue40</key>
+	<string>阁下!请保护牧师们还有大教\n堂的安全。</string>
+	<key>dialogue41</key>
+	<string>阁下!指挥弓箭手引燃沥青时\n要注意时机。</string>
+	<key>dialogue42</key>
+	<string>我们的弓箭对他们的巨型战\n车伤害很小。</string>
+	<key>dialogue43</key>
+	<string>我们的弓箭对馬穆魯克步兵\n的伤害很小。</string>
+
+	<key>tip1</key>
+	<string>阁下，敌人就要进攻了，我们要\n保卫我们的要塞。</string>
+	<key>tip2</key>
+	<string>您可以购买建筑，防御单位或军\n队，卖掉不需要的单位。</string>
+	<key>tip3</key>
+	<string>还可以修理被敌人攻击过的要塞\n单位或者建筑。</string>
+	<key>tip4</key>
+	<string>重新安排您的士兵的位置，把他\n们派到更合适的位置。</string>
+	<key>tip5</key>
+	<string>只有远程攻击部队可以放在城墙\n上。</string>
+	<key>tip6</key>
+	<string>在城墙上部队攻击准确度高而且\n不容易被敌人射中。</string>	
+	<key>tip7</key>
+	<string>当您觉得已经完成要塞的防御，\n点击”START”开始战斗。</string>	
+
+	<key>help1</key>
+	<string>在战场上点触弓箭手射出火箭可以引燃沥青烧伤敌军。</string>
+	<key>help2</key>
+	<string>长兵器的敌军对城墙和建筑的伤害较大，而投石车和攻\n城车是攻城的利器。</string>
+	<key>help3</key>
+	<string>在建造城防的时候不要忘记造门，只有城门才能让部队\n进出城堡。</string>
+	<key>help4</key>
+	<string>在战斗中亚瑟(ARTHUR)死亡或者大本营被摧毁都会导致\n游戏失败。</string>
+	<key>help5</key>
+	<string>只有远程部队才能在城墙上攻击敌人。在城墙上的部队\n攻击精度最高。</string>
+	<key>help6</key>
+	<string>休整模式可以补充兵员，建造城防。可以将不需要的军\n队或者建筑卖出或修理损坏的建筑。</string>
+	<key>help7</key>
+	<string>增加部队必须增加木屋和民居。打败敌军的方式有很多\n，使用技巧高，得到的金钱就多。</string>
+	<key>help8</key>
+	<string>普通弓箭手很难射穿厚重的盔甲和盾牌，这个时候只能\n依靠弩兵。</string>
+	<key>help9</key>
+	<string>有机会杀死敌军的号角手或者拆除敌军的军营都能获得\n丰厚的回报。</string>
+	<key>help10</key>
+	<string>站在城墙上的士兵攻击力更强，而且依靠城墙保护不容\n易被敌军击中。</string>
+	<key>help11</key>
+	<string>当弓箭和弩箭对敌方某些兵种伤害很小的时候就需要使\n用其他手段去战胜对方。</string>
+
+	<key>slogan1</key>
+	<string>为了王国!</string>
+	<key>slogan2</key>
+	<string>攻击!</string>
+	<key>slogan3</key>
+	<string>击溃敌军!</string>
+	<key>slogan4</key>
+	<string>战斗!</string>
+	<key>slogan5</key>
+	<string>继续前进!</string>
+	<key>slogan6</key>
+	<string>绝不放弃!</string>
+	<key>slogan7</key>
+	<string>准备去死吧!</string>
+	<key>slogan8</key>
+	<string>为了荣誉!</string>
+	<key>slogan9</key>
+	<string>坚持住!</string>
+	<key>slogan10</key>
+	<string>冲锋!</string>
+	<key>slogan11</key>
+	<string>NOT AVAILABLE!</string>
+
+	<key>Spearman</key>
+	<string>长矛兵</string>
+	<key>Pikeman</key>
+	<string>戟兵</string>
+	<key>Axeman</key>
+	<string>战斧兵</string>
+	<key>RoyalGuard</key>
+	<string>近卫军</string>
+	<key>Peasant</key>
+	<string>农夫</string>
+	<key>Soldier</key>
+	<string>士兵</string>
+	<key>Swordman</key>
+	<string>剑士</string>
+	<key>Horseman</key>
+	<string>骑兵</string>
+	<key>Cavalryman</key>
+	<string>重骑兵</string>
+	<key>Archer</key>
+	<string>弓箭手</string>
+	<key>MasterArcher</key>
+	<string>神箭手</string>
+	<key>Crossbowman</key>
+	<string>弩兵</string>
+	<key>Maceman</key>
+	<string>铁锤兵</string>
+	<key>Knight</key>
+	<string>骑士</string>
+	<key>Paladin</key>
+	<string>圣骑士</string>
+	<key>Arthur</key>
+	<string>亚瑟</string>
+	
+	<key>Spearman Description</key>
+	<string>价格低廉的士兵</string>
+	<key>Pikeman Description</key>
+	<string>受过训练的士兵</string>
+	<key>Axeman Description</key>
+	<string>擅长攻击建筑</string>
+	<key>RoyalGuard Description</key>
+	<string>瞬间可以毁坏建筑的精英战士</string>
+	<key>Peasant Description</key>
+	<string>刚放下农具的村民</string>
+	<key>Soldier Description</key>
+	<string>战场主力军</string>
+	<key>Swordman Description</key>
+	<string>有战斗经验的士兵</string>
+	<key>Horseman Description</key>
+	<string>高机动力的剑士</string>
+	<key>Cavalryman Description</key>
+	<string>使用骑士长枪突袭敌军阵地</string>
+	<key>Archer Description</key>
+	<string>一般的弓箭手</string>
+	<key>MasterArcher Description</key>
+	<string>富有经验的弓箭手</string>
+	<key>Crossbowman Description</key>
+	<string>普通盔甲也挡不住他的攻击</string>
+	<key>Maceman Description</key>
+	<string>在城墙上投石,\n在地面上杀敌</string>
+	<key>Knight Description</key>
+	<string>攻防兼备,\n弓箭和弩对他们伤害不大</string>
+	<key>Paladin Description</key>
+	<string>勇不可挡的战士,\n不惧怕弓箭和弩的攻击</string>
+	<key>Arthur Description</key>
+	<string>手持圣剑保卫\n王国的勇士</string>
+
+	<key>Church</key>
+	<string>教堂</string>
+	<key>Church Description</key>
+	<string>增加建筑和要塞的防御力</string>
+	<key>Bow Workshop</key>
+	<string>弓箭作坊</string>
+	<key>Bow Workshop Description</key>
+	<string>增加远程部队的攻击力</string>
+	<key>Shield Workshop</key>
+	<string>盾牌作坊</string>
+	<key>Shield Workshop Description</key>
+	<string>增加全体士兵防御力</string>
+	<key>Sword Workshop</key>
+	<string>刀剑作坊</string>
+	<key>Sword Workshop Description</key>
+	<string>增加近程部队的攻击力</string>
+	<key>Stables</key>
+	<string>马厩</string>
+	<key>Stables Description</key>
+	<string>增加士兵的移动速度</string>
+	<key>Magic Tower</key>
+	<string>魔法塔</string>
+	<key>Magic Tower Description</key>
+	<string>在战场上可以使用魔法</string>
+	<key>Wooden House</key>
+	<string>木屋</string>
+	<key>Wooden House Description</key>
+	<string>增加5个人口容量</string>
+	<key>House</key>
+	<string>民居</string>
+	<key>House Description</key>
+	<string>增加10个人口容量</string>
+	<key>Wooden Keep</key>
+	<string>木质大本营</string>
+	<key>Wooden Keep Description</key>
+	<string>保护它不被敌军摧毁</string>
+	<key>Wooden Base</key>
+	<string>木质基地</string>
+	<key>Fortress</key>
+	<string>城堡</string>
+	<key>Stronghold</key>
+	<string>要塞</string>
+	<key>Repair</key>
+	<string>维修技术</string>
+	<key>Repair Description</key>
+	<string>维修等级越高将可以\n降低修理的费用越多</string>
+
+	<key>Fence</key>
+	<string>木栅栏</string>
+	<key>Fence Description</key>
+	<string>用于延迟敌军进攻</string>
+	<key>Wooden Wall</key>
+	<string>木墙</string>
+	<key>Wooden Wall Description</key>
+	<string>木制的围墙</string>
+	<key>Stone Wall</key>
+	<string>城墙</string>
+	<key>Stone Wall Description</key>
+	<string>坚固的石头城墙</string>
+	<key>Wooden GateHouse</key>
+	<string>木城门</string>
+	<key>Wooden GateHouse Description</key>
+	<string>木制的城门</string>
+	<key>Big Wooden GateHouse</key>
+	<string>大木城门</string>
+	<key>Big Wooden GateHouse Description</key>
+	<string>大型木制的城门</string>
+	<key>Stone GateHouse</key>
+	<string>城门</string>
+	<key>Stone GateHouse Description</key>
+	<string>坚固的石头城门</string>
+	<key>Big Stone GateHouse</key>
+	<string>大城门</string>
+	<key>Big Stone GateHouse Description</key>
+	<string>大型坚固的石头城门</string>
+	<key>Arrow Tower</key>
+	<string>箭塔</string>
+	<key>Arrow Tower Description</key>
+	<string>防御要塞的箭塔</string>
+	<key>Big Arrow Tower</key>
+	<string>高箭塔</string>
+	<key>Big Arrow Tower Description</key>
+	<string>防御要塞的高级箭塔</string>
+	<key>Square Tower</key>
+	<string>巨弩塔</string>
+	<key>Square Tower Description</key>
+	<string>发射弩箭的箭塔</string>
+	<key>Big Square Tower</key>
+	<string>巨弩高塔</string>
+	<key>Big Square Tower Description</key>
+	<string>发射弩箭的高级箭塔</string>
+	<key>Round Tower</key>
+	<string>投石塔</string>
+	<key>Round Tower Description</key>
+	<string>发射石块的圆形塔</string>
+	<key>Big Round Tower</key>
+	<string>投石高塔</string>
+	<key>Big Round Tower Description</key>
+	<string>发射石块的圆形高塔</string>
+	<key>Pitch</key>
+	<string>沥青</string>
+	<key>Pitch Description</key>
+	<string>可以被弓箭手引燃后烧伤敌军</string>
+	<key>Pit</key>
+	<string>机关</string>
+	<key>Pit Description</key>
+	<string>可以重创触发机关的敌军</string>
+	
+	<key>Chapter1</key>
+	<string>第一章 王国的沦陷</string>
+	<key>Chapter2</key>
+	<string>第二章 孤军奋战</string>
+	<key>Chapter3</key>
+	<string>第三章  绝地反击</string>
+	<key>Chapter4</key>
+	<string>第四章 最后的战役</string>
+	
+	<key>Level1</key>
+	<string>第1关 蛮族入侵</string>
+	<key>Level2</key>
+	<string>第2关 救援</string>
+	<key>Level3</key>
+	<string>第3关 最后的据点</string>
+	<key>Level4</key>
+	<string>第4关 第一滴血</string>
+	<key>Level5</key>
+	<string>第5关 沼泽地</string>
+	<key>Level6</key>
+	<string>第6关 神箭手罗兰</string>
+	<key>Level7</key>
+	<string>第7关 叛徒的末日</string>
+	<key>Level8</key>
+	<string>第8关 最强骑兵团</string>
+	<key>Level9</key>
+	<string>第9关 为了家园</string>
+	<key>Level10</key>
+	<string>第10关 最后的战役</string>
+	<key>Glory</key>
+	<string>光荣模式</string>
+	<key>Crusader1</key>
+	<string>第1关  东方海岸</string>
+	<key>Crusader2</key>
+	<string>第2关  血与火</string>
+	<key>Crusader3</key>
+	<string>第3关 圣城之战</string>
+	
+	<key>thank</key>
+	<string>感谢你为这块大陆带来了和平！</string>
+	<key>glory unlock</key>
+	<string>游戏中的光荣模式已经打开，您可以进行光荣模式的游\n戏。（GLORY MODE）</string>
+
+	<key>letter</key>
+	<string>我们收到了教皇的来信，教皇\n号召所有的骑士去东方加入圣\n战。准备好了？</string>
+    
+    <key>Unlock Warning</key>
+	<string>在第</string>
+    <key>Unlock Warning 2</key>
+	<string>关解锁</string>
+</dict>
+</plist>

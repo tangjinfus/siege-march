@@ -1,0 +1,671 @@
+﻿<Units>
+	<Unit name="ourking" res="ourking" l="220" w="45" h="55">
+		<Motions>
+			<Motion name="骑士走路" type="walk"/>
+			<Motion name="骑士跑步" type="run"/>
+			<Motion name="骑士站立" type="stand"/>
+			<Motion name="骑士攻击1" type="attack" at="0.56"/>
+			<Motion name="骑士攻击2" type="attack" at="0.43" index="1"/>
+			<Motion name="骑士死亡1" type="dead"/>
+			<Motion name="骑士死亡2" type="dead" index="1"/>
+			<Motion name="骑士受伤" type="hurt"/>
+			<Motion name="骑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="arthurhorse" res="arthurhorse" l="220" w="66" h="71">
+		<Motions>
+			<Motion name="骑兵走路" type="walk"/>
+			<Motion name="骑兵跑步" type="run"/>
+			<Motion name="骑兵站立" type="stand"/>
+			<Motion name="骑兵攻击" type="attack" at="0.8"/>
+			<Motion name="骑兵死亡" type="dead"/>
+			<Motion name="骑兵受伤" type="hurt"/>
+			<Motion name="骑兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+
+	<Unit name="archer_1" res="archer_1" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弓箭手走路" type="walk"/>
+			<Motion name="弓箭手跑" type="run"/>
+			<Motion name="弓箭手站立待机" type="stand"/>
+			<Motion name="弓箭手攻击" type="attack" at="0.72"/>
+			<Motion name="弓箭手死亡1" type="dead"/>
+			<Motion name="弓箭手死亡2" type="dead" index="1"/>	
+			<Motion name="弓箭手受伤" type="hurt"/>
+			<Motion name="弓箭手欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="archer_2" res="archer_2" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弓箭手走路" type="walk"/>
+			<Motion name="弓箭手跑" type="run"/>
+			<Motion name="弓箭手站立待机" type="stand"/>
+			<Motion name="弓箭手攻击" type="attack" at="0.8"/>
+			<Motion name="弓箭手死亡1" type="dead"/>
+			<Motion name="弓箭手死亡2" type="dead" index="1"/>	
+			<Motion name="弓箭手受伤" type="hurt"/>
+			<Motion name="弓箭手欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="cavalry_1" res="cavalry_1" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑兵走路" type="walk"/>
+			<Motion name="骑兵跑步" type="run"/>
+			<Motion name="骑兵站立" type="stand"/>
+			<Motion name="骑兵攻击" type="attack" at="0.75"/>
+			<Motion name="骑兵死亡" type="dead"/>	
+			<Motion name="骑兵受伤" type="hurt"/>
+			<Motion name="骑兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="cavalry_2" res="cavalry_2" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑兵走路" type="walk"/>
+			<Motion name="骑兵跑步" type="run"/>
+			<Motion name="骑兵站立" type="stand"/>
+			<Motion name="骑兵攻击" type="attack" at="0.7"/>
+			<Motion name="骑兵死亡" type="dead"/>	
+			<Motion name="骑兵受伤" type="hurt"/>
+			<Motion name="骑兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="crossbowman" res="crossbowman" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弩兵走路" type="walk"/>
+			<Motion name="弩兵跑步" type="run"/>
+			<Motion name="弩兵站立" type="stand"/>
+			<Motion name="弩兵攻击" type="attack" at="0.86"/>
+			<Motion name="弩兵死亡" type="dead"/>
+			<Motion name="弩兵死亡2" type="dead" index="1"/>	
+			<Motion name="弩兵受伤" type="hurt"/>
+			<Motion name="弩兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="hammer" res="hammer" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="铁锤兵走路" type="walk"/>
+			<Motion name="铁锤兵跑步" type="run"/>
+			<Motion name="铁锤兵站立" type="stand"/>
+			<Motion name="铁锤兵攻击1" type="attack" at="0.45"/>
+			<Motion name="铁锤兵攻击2" type="attack" at="0.75" index="1"/>
+			<Motion name="铁锤兵死亡1" type="dead"/>
+			<Motion name="铁锤兵死亡2" type="dead" index="1"/>
+			<Motion name="铁锤兵受伤" type="hurt"/>
+			<Motion name="铁锤兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>	
+	<Unit name="knight_1" res="knight_1" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑士走路" type="walk"/>
+			<Motion name="骑士跑步" type="run"/>
+			<Motion name="骑士站立" type="stand"/>
+			<Motion name="骑士攻击1" type="attack" at="0.6"/>
+			<Motion name="骑士攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="骑士死亡1" type="dead"/>
+			<Motion name="骑士死亡2" type="dead" index="1"/>
+			<Motion name="骑士受伤" type="hurt"/>
+			<Motion name="骑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="knight_2" res="knight_2" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑士走路" type="walk"/>
+			<Motion name="骑士跑步" type="run"/>
+			<Motion name="骑士站立" type="stand"/>
+			<Motion name="骑士攻击1" type="attack" at="0.56"/>
+			<Motion name="骑士攻击2" type="attack" at="0.43" index="1"/>
+			<Motion name="骑士死亡1" type="dead"/>
+			<Motion name="骑士死亡2" type="dead" index="1"/>
+			<Motion name="骑士受伤" type="hurt"/>
+			<Motion name="骑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="royalguard" res="royalguard" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="斧兵走路" type="walk"/>
+			<Motion name="斧兵跑步" type="run"/>
+			<Motion name="斧兵待机" type="stand"/>
+			<Motion name="斧兵攻击1" type="attack" at="0.5"/>
+			<Motion name="斧兵攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="斧兵扑街" type="dead"/>
+			<Motion name="斧兵扑街2" type="dead" index="1"/>
+			<Motion name="斧兵被打" type="hurt"/>
+			<Motion name="斧兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="spearman_1" res="spearman_1" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="枪兵走路" type="walk"/>
+			<Motion name="枪兵跑步" type="run"/>
+			<Motion name="枪兵站立" type="stand"/>
+			<Motion name="枪兵攻击1" type="attack" at="0.33"/>
+			<Motion name="枪兵攻击2" type="attack" at="0.33" index="1"/>
+			<Motion name="枪兵死亡1" type="dead"/>
+			<Motion name="枪兵死亡2" type="dead" index="1"/>
+			<Motion name="枪兵受伤" type="hurt"/>
+			<Motion name="枪兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="spearman_2" res="spearman_2" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="枪兵走路" type="walk"/>
+			<Motion name="枪兵跑步" type="run"/>
+			<Motion name="枪兵站立" type="stand"/>
+			<Motion name="枪兵攻击1" type="attack" at="0.33"/>
+			<Motion name="枪兵攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="枪兵死亡1" type="dead"/>
+			<Motion name="枪兵死亡2" type="dead" index="1"/>
+			<Motion name="枪兵受伤" type="hurt"/>
+			<Motion name="枪兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="spearman_3" res="spearman_3" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="斧兵走路" type="walk"/>
+			<Motion name="斧兵跑步" type="run"/>
+			<Motion name="斧兵待机" type="stand"/>
+			<Motion name="斧兵攻击1" type="attack" at="0.5"/>
+			<Motion name="斧兵攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="斧兵扑街" type="dead"/>
+			<Motion name="斧兵扑街2" type="dead" index="1"/>
+			<Motion name="斧兵被打" type="hurt"/>
+			<Motion name="斧兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="swordsman_1" res="swordsman_1" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="走路" type="walk"/>
+			<Motion name="跑步" type="run"/>
+			<Motion name="站立" type="stand"/>
+			<Motion name="攻击1" type="attack" at="0.44"/>
+			<Motion name="攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="死亡1" type="dead"/>
+			<Motion name="死亡2" type="dead" index="1"/>
+			<Motion name="受伤" type="hurt"/>
+			<Motion name="欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="swordsman_2" res="swordsman_2" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="剑士走路" type="walk"/>
+			<Motion name="剑士跑步" type="run"/>
+			<Motion name="剑士站立" type="stand"/>
+			<Motion name="剑士攻击1" type="attack" at="0.56"/>
+			<Motion name="剑士攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="剑士死亡1" type="dead"/>
+			<Motion name="剑士死亡2" type="dead" index="1"/>
+			<Motion name="剑士受伤" type="hurt"/>
+			<Motion name="剑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="swordsman_3" res="swordsman_3" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="剑士走路" type="walk"/>
+			<Motion name="剑士跑步" type="run"/>
+			<Motion name="剑士站立" type="stand"/>
+			<Motion name="剑士攻击1" type="attack" at="0.6"/>
+			<Motion name="剑士攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="剑士死亡1" type="dead"/>
+			<Motion name="剑士死亡2" type="dead" index="1"/>
+			<Motion name="剑士受伤" type="hurt"/>
+			<Motion name="剑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+
+
+	<Unit name="archer_1e" res="archer_1e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弓箭手走路" type="walk"/>
+			<Motion name="弓箭手跑" type="run"/>
+			<Motion name="弓箭手站立待机" type="stand"/>
+			<Motion name="弓箭手攻击" type="attack" at="0.71"/>
+			<Motion name="弓箭手死亡1" type="dead"/>
+			<Motion name="弓箭手死亡2" type="dead" index="1"/>
+			<Motion name="弓箭手受伤" type="hurt"/>
+			<Motion name="弓箭手欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="archer_2e" res="archer_2e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弓箭手走路" type="walk"/>
+			<Motion name="弓箭手跑" type="run"/>
+			<Motion name="弓箭手站立待机" type="stand"/>
+			<Motion name="弓箭手攻击" type="attack" at="0.8"/>
+			<Motion name="弓箭手死亡1" type="dead"/>
+			<Motion name="弓箭手死亡2" type="dead" index="1"/>
+			<Motion name="弓箭手受伤" type="hurt"/>
+			<Motion name="弓箭手欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="catapult" res="catapult" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="投石车 移动" type="walk"/>
+			<Motion name="投石车 移动" type="run"/>
+			<Motion name="投石车" type="stand"/>
+			<Motion name="投石车 投石" type="attack" at="0.1"/>
+			<Motion name="投石车 死亡" type="dead"/>
+			<Motion name="投石车" type="hurt"/>
+		</Motions>
+	</Unit>
+	<Unit name="batteringram" res="batteringram" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="攻城车 移动" type="walk"/>
+			<Motion name="攻城车 移动" type="run"/>
+			<Motion name="攻城车" type="stand"/>
+			<Motion name="攻城车 冲击" type="attack" at="0.89"/>
+			<Motion name="攻城车 死亡" type="dead"/>
+		</Motions>
+	</Unit>
+	<Unit name="cavalry_1e" res="cavalry_1e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑兵走路" type="walk"/>
+			<Motion name="骑兵跑步" type="run"/>
+			<Motion name="骑兵站立" type="stand"/>
+			<Motion name="骑兵攻击" type="attack" at="0.75"/>
+			<Motion name="骑兵死亡" type="dead"/>	
+			<Motion name="骑兵受伤" type="hurt"/>
+			<Motion name="骑兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="cavalry_2e" res="cavalry_2e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑兵走路" type="walk"/>
+			<Motion name="骑兵跑步" type="run"/>
+			<Motion name="骑兵站立" type="stand"/>
+			<Motion name="骑兵攻击" type="attack" at="0.7"/>
+			<Motion name="骑兵死亡" type="dead"/>	
+			<Motion name="骑兵受伤" type="hurt"/>
+			<Motion name="骑兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="crossbowman_e" res="crossbowman_e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弩兵走路" type="walk"/>
+			<Motion name="弩兵跑步" type="run"/>
+			<Motion name="弩兵站立" type="stand"/>
+			<Motion name="弩兵攻击" type="attack" at="0.86"/>
+			<Motion name="弩兵死亡" type="dead"/>
+			<Motion name="弩兵死亡2" type="dead" index="1"/>	
+			<Motion name="弩兵受伤" type="hurt"/>
+			<Motion name="弩兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="bugler" res="bugler" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="走路" type="walk"/>
+			<Motion name="跑步" type="run"/>
+			<Motion name="站立" type="stand"/>
+			<Motion name="攻击2" type="attack" at="0.7"/>
+			<Motion name="攻击1" type="skill"/>
+			<Motion name="死亡1" type="dead"/>
+			<Motion name="受伤" type="hurt"/>
+			<Motion name="欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="hammer_e" res="hammer_e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="铁锤兵走路" type="walk"/>
+			<Motion name="铁锤兵跑步" type="run"/>
+			<Motion name="铁锤兵站立" type="stand"/>
+			<Motion name="铁锤兵攻击1" type="attack" at="0.45"/>
+			<Motion name="铁锤兵死亡1" type="dead"/>
+			<Motion name="铁锤兵死亡2" type="dead" index="1"/>
+			<Motion name="铁锤兵受伤" type="hurt"/>
+			<Motion name="铁锤兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="knight_1e" res="knight_1e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑士走路" type="walk"/>
+			<Motion name="骑士跑步" type="run"/>
+			<Motion name="骑士站立" type="stand"/>
+			<Motion name="骑士攻击1" type="attack" at="0.5"/>
+			<Motion name="骑士攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="骑士死亡1" type="dead"/>
+			<Motion name="骑士死亡2" type="dead" index="1"/>
+			<Motion name="骑士受伤" type="hurt"/>
+			<Motion name="骑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="knight_2e" res="knight_2e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑士走路" type="walk"/>
+			<Motion name="骑士跑步" type="run"/>
+			<Motion name="骑士站立" type="stand"/>
+			<Motion name="骑士攻击1" type="attack" at="0.56"/>
+			<Motion name="骑士攻击2" type="attack" at="0.43" index="1"/>
+			<Motion name="骑士死亡1" type="dead"/>
+			<Motion name="骑士死亡2" type="dead" index="1"/>
+			<Motion name="骑士受伤" type="hurt"/>
+			<Motion name="骑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="royalguard_e" res="royalguard_e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="斧兵走路" type="walk"/>
+			<Motion name="斧兵跑步" type="run"/>
+			<Motion name="斧兵待机" type="stand"/>
+			<Motion name="斧兵攻击1" type="attack" at="0.5"/>
+			<Motion name="斧兵攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="斧兵扑街" type="dead"/>
+			<Motion name="斧兵扑街2" type="dead" index="1"/>
+			<Motion name="斧兵被打" type="hurt"/>
+			<Motion name="斧兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="savage_1e" res="savage_1e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="野蛮人走路" type="walk"/>
+			<Motion name="野蛮人跑步" type="run"/>
+			<Motion name="野蛮人站立" type="stand"/>
+			<Motion name="野蛮人攻击" type="attack" at="0.5"/>
+			<Motion name="野蛮人死亡1" type="dead"/>
+			<Motion name="野蛮人死亡2" type="dead" index="1"/>
+			<Motion name="野蛮人受伤" type="hurt"/>
+			<Motion name="野蛮人欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="savage_2e" res="savage_2e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="野蛮人走路" type="walk"/>
+			<Motion name="野蛮人跑步" type="run"/>
+			<Motion name="野蛮人站立" type="stand"/>
+			<Motion name="野蛮人攻击" type="attack" at="0.5"/>
+			<Motion name="野蛮人死亡1" type="dead"/>
+			<Motion name="野蛮人死亡2" type="dead" index="1"/>
+			<Motion name="野蛮人受伤" type="hurt"/>
+			<Motion name="野蛮人欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="spearman_1e" res="spearman_1e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="枪兵走路" type="walk"/>
+			<Motion name="枪兵跑步" type="run"/>
+			<Motion name="枪兵站立" type="stand"/>
+			<Motion name="枪兵攻击1" type="attack" at="0.33"/>
+			<Motion name="枪兵攻击2" type="attack" at="0.33" index="1"/>
+			<Motion name="枪兵死亡1" type="dead"/>
+			<Motion name="枪兵死亡2" type="dead" index="1"/>
+			<Motion name="枪兵受伤" type="hurt"/>
+			<Motion name="枪兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="spearman_2e" res="spearman_2e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="枪兵走路" type="walk"/>
+			<Motion name="枪兵跑步" type="run"/>
+			<Motion name="枪兵站立" type="stand"/>
+			<Motion name="枪兵攻击1" type="attack" at="0.33"/>
+			<Motion name="枪兵攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="枪兵死亡1" type="dead"/>
+			<Motion name="枪兵死亡2" type="dead" index="1"/>
+			<Motion name="枪兵受伤" type="hurt"/>
+			<Motion name="枪兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="spearman_3e" res="spearman_3e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="斧兵走路" type="walk"/>
+			<Motion name="斧兵跑步" type="run"/>
+			<Motion name="斧兵待机" type="stand"/>
+			<Motion name="斧兵攻击1" type="attack" at="0.5"/>
+			<Motion name="斧兵攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="斧兵扑街" type="dead"/>
+			<Motion name="斧兵扑街2" type="dead" index="1"/>
+			<Motion name="斧兵被打" type="hurt"/>
+			<Motion name="斧兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="swordsman_1e" res="swordsman_1e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="走路" type="walk"/>
+			<Motion name="跑步" type="run"/>
+			<Motion name="站立" type="stand"/>
+			<Motion name="攻击1" type="attack" at="0.44"/>
+			<Motion name="攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="死亡1" type="dead"/>
+			<Motion name="死亡2" type="dead" index="1"/>
+			<Motion name="受伤" type="hurt"/>
+			<Motion name="欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="swordsman_2e" res="swordsman_2e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="剑士走路" type="walk"/>
+			<Motion name="剑士跑步" type="run"/>
+			<Motion name="剑士站立" type="stand"/>
+			<Motion name="剑士攻击1" type="attack" at="0.56"/>
+			<Motion name="剑士攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="剑士死亡1" type="dead"/>
+			<Motion name="剑士死亡2" type="dead" index="1"/>
+			<Motion name="剑士受伤" type="hurt"/>
+			<Motion name="剑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="swordsman_3e" res="swordsman_3e" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="剑士走路" type="walk"/>
+			<Motion name="剑士跑步" type="run"/>
+			<Motion name="剑士站立" type="stand"/>
+			<Motion name="剑士攻击1" type="attack" at="0.6"/>
+			<Motion name="剑士攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="剑士死亡1" type="dead"/>
+			<Motion name="剑士死亡2" type="dead" index="1"/>
+			<Motion name="剑士受伤" type="hurt"/>
+			<Motion name="剑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="boss_1" res="boss_1" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="野蛮人走路" type="walk"/>
+			<Motion name="野蛮人跑步" type="run"/>
+			<Motion name="野蛮人站立" type="stand"/>
+			<Motion name="野蛮人攻击" type="attack" at="0.63"/>
+			<Motion name="攻击2" type="attack" at="0.43" index="1"/>
+			<Motion name="野蛮人死亡1" type="dead"/>
+			<Motion name="野蛮人死亡2" type="dead" index="1"/>
+			<Motion name="野蛮人受伤" type="hurt"/>
+			<Motion name="野蛮人欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="boss_2" res="boss_2" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弓箭手走路" type="walk"/>
+			<Motion name="弓箭手跑" type="run"/>
+			<Motion name="弓箭手站立待机" type="stand"/>
+			<Motion name="弓箭手攻击" type="attack" at="0.78"/>
+			<Motion name="弓箭手死亡1" type="dead"/>
+			<Motion name="弓箭手死亡2" type="dead" index="1"/>
+			<Motion name="弓箭手受伤" type="hurt"/>
+			<Motion name="弓箭手欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="boss_3" res="boss_3" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="野蛮人走路" type="walk"/>
+			<Motion name="野蛮人跑步" type="run"/>
+			<Motion name="野蛮人站立" type="stand"/>
+			<Motion name="野蛮人攻击" type="attack" at="0.33"/>
+			<Motion name="野蛮人攻击 副本" type="attack" at="0.44" index="1"/>
+			<Motion name="野蛮人死亡1" type="dead"/>
+			<Motion name="野蛮人死亡2" type="dead" index="1"/>
+			<Motion name="野蛮人受伤" type="hurt"/>
+			<Motion name="野蛮人欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="boss_4" res="boss_4" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑士走路" type="walk"/>
+			<Motion name="骑士跑步" type="run"/>
+			<Motion name="骑士站立" type="stand"/>
+			<Motion name="骑士攻击1" type="attack" at="0.56"/>
+			<Motion name="骑士攻击2" type="attack" at="0.43" index="1"/>
+			<Motion name="骑士死亡1" type="dead"/>
+			<Motion name="骑士死亡2" type="dead" index="1"/>
+			<Motion name="骑士受伤" type="hurt"/>
+			<Motion name="骑士欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="boss_5" res="boss_5" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骑兵走路" type="walk"/>
+			<Motion name="骑兵跑步" type="run"/>
+			<Motion name="骑兵站立" type="stand"/>
+			<Motion name="骑兵攻击" type="attack" at="0.7"/>
+			<Motion name="骑兵死亡" type="dead"/>
+			<Motion name="骑兵受伤" type="hurt"/>
+			<Motion name="骑兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="boss_6" res="boss_6" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="走路" type="walk"/>
+			<Motion name="跑步" type="run"/>
+			<Motion name="站立" type="stand"/>
+			<Motion name="攻击" type="attack" at="0.63"/>
+			<Motion name="死亡" type="dead"/>
+			<Motion name="受伤" type="hurt"/>
+			<Motion name="欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	
+	<Unit name="boss_7" res="boss_7" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="主将 走" type="walk"/>
+			<Motion name="主将" type="run"/>
+			<Motion name="主将 副本" type="stand"/>
+			<Motion name="主将 攻击1" type="attack" at="0.63"/>
+			<Motion name="主将 攻击2" type="attack" at="0.43" index="1"/>
+			<Motion name="主将死亡1" type="dead"/>
+			<Motion name="主将死亡2" type="dead" index="1"/>
+			<Motion name="主将 欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="boss_8" res="boss_8" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="主帅萨拉丁 走路" type="walk"/>
+			<Motion name="主帅萨拉丁 跑步" type="run"/>
+			<Motion name="主帅萨拉丁 站立" type="stand"/>
+			<Motion name="主帅萨拉丁 攻击" type="attack" at="0.63"/>
+			<Motion name="主帅萨拉丁 攻击2" type="attack" at="0.43" index="1"/>
+			<Motion name="主帅萨拉丁 死亡" type="dead"/>
+			<Motion name="主帅萨拉丁 死亡2" type="dead" index="1"/>
+			<Motion name="主帅萨拉丁 欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+
+	<Unit name="bugler_a" res="bugler_a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="走路" type="walk"/>
+			<Motion name="跑步" type="run"/>
+			<Motion name="站立" type="stand"/>
+			<Motion name="攻击1" type="attack" at="0.7"/>
+			<Motion name="攻击1" type="skill"/>
+			<Motion name="死亡1" type="dead"/>
+			<Motion name="死亡2" type="dead" index="1"/>
+			<Motion name="受伤" type="hurt"/>
+			<Motion name="欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="archer_1a" res="archer_1a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="阿拉伯弓兵 走" type="walk"/>
+			<Motion name="阿拉伯弓兵 跑" type="run"/>
+			<Motion name="阿拉伯弓兵 副本" type="stand"/>
+			<Motion name="阿拉伯弓兵 攻击1" type="attack" at="0.72"/>
+			<Motion name="阿拉伯弓兵 死亡1" type="dead"/>
+			<Motion name="阿拉伯弓兵 死亡1" type="dead" index="1"/>	
+			<Motion name="阿拉伯弓兵" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="archer_2a" res="archer_2a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="弓骑兵 走路" type="walk"/>
+			<Motion name="弓骑兵 跑步" type="run"/>
+			<Motion name="弓骑兵 站立" type="stand"/>
+			<Motion name="弓骑兵 攻击" type="attack" at="0.72"/>
+			<Motion name="弓骑兵 死亡" type="dead"/>
+			<Motion name="弓骑士 欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="swordsman_1a" res="swordsman_1a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="阿拉伯剑士 走路" type="walk"/>
+			<Motion name="阿拉伯剑士 跑步" type="run"/>
+			<Motion name="阿拉伯剑士 站立" type="stand"/>
+			<Motion name="阿拉伯剑士 攻击" type="attack" at="0.44"/>
+			<Motion name="阿拉伯剑士 攻击 2" type="attack" at="0.5" index="1"/>
+			<Motion name="阿拉伯剑士 死亡" type="dead"/>
+			<Motion name="阿拉伯剑士 死亡2" type="dead" index="1"/>
+			<Motion name="阿拉伯剑士 欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="spearman_1a" res="spearman_1a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="动作走路" type="walk"/>
+			<Motion name="动作跑步" type="run"/>
+			<Motion name="动作站立" type="stand"/>
+			<Motion name="动作攻击1" type="attack" at="0.33"/>
+			<Motion name="动作攻击2" type="attack" at="0.33" index="1"/>
+			<Motion name="动作死亡1" type="dead"/>
+			<Motion name="动作死亡2" type="dead" index="1"/>
+			<Motion name="动作欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="royalguard_a" res="royalguard_a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="阿拉伯亲兵走路" type="walk"/>
+			<Motion name="阿拉伯亲兵 跑步" type="run"/>
+			<Motion name="阿拉伯亲兵站立" type="stand"/>
+			<Motion name="阿拉伯亲兵攻击-1" type="attack" at="0.5"/>
+			<Motion name="阿拉伯亲兵攻击-2" type="attack" at="0.5" index="1"/>
+			<Motion name="阿拉伯亲兵死亡-1" type="dead"/>
+			<Motion name="阿拉伯亲兵死亡-2" type="dead" index="1"/>
+			<Motion name="斧兵被打" type="hurt"/>
+			<Motion name="阿拉伯亲兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="ballista_1a" res="ballista_1a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="巨型弩车  行走" type="walk"/>
+			<Motion name="巨型弩车  行走" type="run"/>
+			<Motion name="巨型弩车  待机" type="stand"/>
+			<Motion name="巨型弩车 攻击" type="attack" at="0.89"/>
+			<Motion name="巨型弩车" type="dead"/>
+		</Motions>
+	</Unit>
+	<Unit name="cavalry_1a" res="cavalry_1a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="骆驼骑兵走路" type="walk"/>
+			<Motion name="骆驼骑兵跑" type="run"/>
+			<Motion name="骆驼骑兵站立" type="stand"/>
+			<Motion name="骆驼骑兵攻击" type="attack" at="0.7"/>
+			<Motion name="骆驼骑兵死亡" type="dead"/>
+			<Motion name="骆驼骑兵欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="slave_a" res="slave_a" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="奴隶走" type="walk"/>
+			<Motion name="奴隶站立 副本" type="run"/>
+			<Motion name="奴隶站立" type="stand"/>
+			<Motion name="奴隶攻击" type="attack" at="0.44"/>
+			<Motion name="奴隶攻击2" type="attack" at="0.5" index="1"/>
+			<Motion name="奴隶死亡" type="dead"/>
+			<Motion name="奴隶攻击4" type="dead" index="1"/>
+			<Motion name="奴隶欢呼" type="cheer"/>
+		</Motions>
+	</Unit>
+	<Unit name="churchman" res="churchman" l="220" w="40" h="45">
+		<Motions>
+			<Motion name="神父 副本" type="walk"/>
+			<Motion name="神父 副本" type="run"/>
+			<Motion name="神父" type="stand"/>
+			<Motion name="神父 副本 5" type="attack" at="0.44"/>
+			<Motion name="神父 副本 3" type="dead"/>
+			<Motion name="神父 副本 4" type="dead" index="1"/>
+			<Motion name="神父 副本 2" type="cheer"/>
+		</Motions>
+	</Unit>
+</Units>

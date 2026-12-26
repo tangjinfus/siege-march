@@ -1,0 +1,799 @@
+﻿<level mode="normal" goldrate="0.2" map="14"  award="1000">
+
+	<wave>
+ 		
+	<group time="5">
+						
+	</group>
+	
+	<dialog dialog="3" head="0"/>
+
+ 	<group time="10">
+ 		
+      <unit name="Slave"         gx="-4" gy="12" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="14" lv="5"/>
+			<unit name="Slave"         gx="-4" gy="16" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="18" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="20" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="22" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="24" lv="5"/>
+ 			<unit name="RoyalGuard A"  gx="-3" gy="26" lv="5"/> 
+      <unit name="Camel"         gx="-2" gy="28" lv="5"/>
+  	  <unit name="RoyalGuard A"  gx="-3" gy="30" lv="5"/> 
+			<unit name="Slave"         gx="-4" gy="32" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="34" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="36" lv="5"/>
+  	  <unit name="Slave"         gx="-4" gy="38" lv="5"/> 
+	    <unit name="Slave"         gx="-4" gy="40" lv="5"/>
+  	  <unit name="Slave"         gx="-4" gy="42" lv="5"/> 
+  	  <unit name="Slave"         gx="-4" gy="44" lv="5"/>
+ 
+</group>		
+ 
+ 
+ <group time="40">
+ 		
+      <unit name="Archer A" gx="-4" gy="14" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="16" lv="5"/>
+			<unit name="Archer A" gx="-4" gy="18" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="20" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="22" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="24" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="26" lv="5"/>
+ 			<unit name="CavalryArcher A" gx="-3" gy="28" lv="5"/> 
+      <unit name="Camel" gx="-2" gy="30" lv="5"/>
+  	  <unit name="CavalryArcher A" gx="-3" gy="32" lv="5"/> 
+			<unit name="Archer A" gx="-4" gy="34" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="36" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="38" lv="5"/>
+  	  <unit name="Archer A" gx="-4" gy="40" lv="5"/> 
+	    <unit name="Archer A" gx="-4" gy="42" lv="5"/>
+  	  <unit name="Archer A" gx="-4" gy="44" lv="5"/> 
+  	  <unit name="Archer A" gx="-4" gy="46" lv="5"/>
+ 
+</group>
+ 
+ <group time="70">
+ 			
+      <unit name="Slave"         gx="-4" gy="12" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="14" lv="5"/>
+			<unit name="Slave"         gx="-4" gy="16" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="18" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="20" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="22" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="24" lv="5"/>
+ 			<unit name="RoyalGuard A"  gx="-3" gy="26" lv="5"/> 
+      <unit name="Camel"         gx="-2" gy="28" lv="5"/>
+  	  <unit name="RoyalGuard A"  gx="-3" gy="30" lv="5"/> 
+			<unit name="Slave"         gx="-4" gy="32" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="34" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="36" lv="5"/>
+  	  <unit name="Slave"         gx="-4" gy="38" lv="5"/> 
+	    <unit name="Slave"         gx="-4" gy="40" lv="5"/>
+  	  <unit name="Slave"         gx="-4" gy="42" lv="5"/> 
+  	  <unit name="Slave"         gx="-4" gy="44" lv="5"/>
+ 
+ 
+</group>		
+
+<group time="100">
+	    <unit name="Archer A" gx="-4" gy="14" lv="5"/>
+			<unit name="Archer A" gx="-4" gy="16" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="18" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="20" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="22" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="24" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="26" lv="5"/>
+ 			<unit name="CavalryArcher A" gx="-3" gy="28" lv="5"/> 
+      <unit name="Camel" gx="-2" gy="30" lv="5"/>
+  	  <unit name="CavalryArcher A" gx="-3" gy="32" lv="5"/> 
+			<unit name="Archer A" gx="-4" gy="34" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="36" lv="5"/>
+	    <unit name="Archer A" gx="-4" gy="38" lv="5"/>
+  	  <unit name="Archer A" gx="-4" gy="40" lv="5"/> 
+	    <unit name="Archer A" gx="-4" gy="42" lv="5"/>
+  	  <unit name="Archer A" gx="-4" gy="44" lv="5"/> 
+  	  <unit name="Archer A" gx="-4" gy="46" lv="5"/>
+</group>
+
+<group time="130">
+ 				
+      <unit name="Slave"         gx="-4" gy="12" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="14" lv="5"/>
+			<unit name="Slave"         gx="-4" gy="16" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="18" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="20" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="22" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="24" lv="5"/>
+ 			<unit name="RoyalGuard A"  gx="-3" gy="26" lv="5"/> 
+      <unit name="Camel"         gx="-2" gy="28" lv="5"/>
+  	  <unit name="RoyalGuard A"  gx="-3" gy="30" lv="5"/> 
+			<unit name="Slave"         gx="-4" gy="32" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="34" lv="5"/>
+	    <unit name="Slave"         gx="-4" gy="36" lv="5"/>
+  	  <unit name="Slave"         gx="-4" gy="38" lv="5"/> 
+	    <unit name="Slave"         gx="-4" gy="40" lv="5"/>
+  	  <unit name="Slave"         gx="-4" gy="42" lv="5"/> 
+  	  <unit name="Slave"         gx="-4" gy="44" lv="5"/>
+ 
+ 
+</group>		
+ 	</wave>
+ 	
+
+
+<wave>
+
+ 	 <group time="5">
+	
+	 </group>
+	 <dialog dialog="31" head="8"/>
+		
+	 <group time="10">
+
+		 <unit name="RoyalGuard A" gx="-2" gy="30" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="28" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="30" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="32" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="27" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="29" lv="5"/>
+		 <unit name="Swordman A" gx="-6" gy="31" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="33" lv="5"/> 
+		 
+	 </group>
+
+	 <group time="35">
+
+		 <unit name="RoyalGuard A" gx="-2" gy="20" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="18" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="20" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="22" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="17" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="19" lv="5"/>
+		 <unit name="Swordman A" gx="-6" gy="21" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="23" lv="5"/> 
+
+	 </group>
+
+	 <group time="60">
+  
+		 <unit name="RoyalGuard A" gx="-2" gy="40" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="38" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="40" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="42" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="37" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="39" lv="5"/>
+		 <unit name="Swordman A" gx="-6" gy="41" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="43" lv="5"/> 
+
+	 </group>
+ 
+ 	 <group time="85">
+  
+		<unit name="RoyalGuard A" gx="-2" gy="30" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="28" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="30" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="32" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="27" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="29" lv="5"/>
+		 <unit name="Swordman A" gx="-6" gy="31" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="33" lv="5"/> 
+
+	 </group>
+ 		
+ <group time="110">
+   <unit name="RoyalGuard A" gx="-2" gy="20" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="18" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="20" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="22" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="17" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="19" lv="5"/>
+		 <unit name="Swordman A" gx="-6" gy="21" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="23" lv="5"/> 
+
+	 </group>
+
+
+	 <group time="135">
+  
+	 <unit name="RoyalGuard A" gx="-2" gy="40" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="38" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="40" lv="5"/> 
+		 <unit name="Spearman A" gx="-4" gy="42" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="37" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="39" lv="5"/>
+		 <unit name="Swordman A" gx="-6" gy="41" lv="5"/> 
+		 <unit name="Swordman A" gx="-6" gy="43" lv="5"/> 
+
+	 </group>
+
+
+
+ 		
+ 		
+ 	</wave>
+ 	 
+ 	
+ 	<wave>
+ 		
+<group time="5">
+ 		
+   </group>
+   
+   	<dialog dialog="33" head="8"/>
+   	
+ <group time="10">
+     
+     	<unit name="Catapult" gx="-11" gy="12" lv="5"/>
+     	 
+      <unit name="Camel"	      gx="-1" gy="15" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="15" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="15" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="15" lv="5"/>   
+     
+          
+     	<unit name="Catapult" gx="-11" gy="18" lv="5"/>
+     	 
+      <unit name="Camel"	      gx="-1" gy="21" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="21" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="21" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="21" lv="5"/>   
+     	
+     	
+     	<unit name="Catapult" gx="-11" gy="24" lv="5"/>
+     	
+      <unit name="Camel"	      gx="-1" gy="27" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="27" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="27" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="27" lv="5"/>   
+       
+     	<unit name="Catapult" gx="-11" gy="30" lv="5"/>
+     	
+       <unit name="Camel" gx="-1" gy="33" lv="5"/> 
+       <unit name="RoyalGuard A" gx="-5" gy="33" lv="5"/> 
+       <unit name="RoyalGuard A" gx="-9" gy="33" lv="5"/> 
+       <unit name="RoyalGuard A" gx="-13" gy="33" lv="5"/> 
+       
+      <unit name="Catapult" gx="-11" gy="36" lv="5"/>
+      
+      <unit name="Camel" gx="-1" gy="39" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="39" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="39" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="39" lv="5"/> 
+      
+     	<unit name="Catapult" gx="-11" gy="42" lv="5"/>
+ 
+ 			<unit name="Ballista" gx="-3" gy="12" lv="5"/>
+ 		  <unit name="Ballista" gx="-3" gy="18" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="24" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="30" lv="5"/>
+      <unit name="Ballista" gx="-3" gy="36" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="42" lv="5"/>
+     	
+	   
+  </group>
+
+  
+   <group time="120">
+
+	   
+     	<unit name="Catapult" gx="-11" gy="12" lv="5"/>
+     	 
+      <unit name="Camel"	      gx="-1" gy="15" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="15" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="15" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="15" lv="5"/>   
+     
+          
+     	<unit name="Catapult" gx="-11" gy="18" lv="5"/>
+     	 
+      <unit name="Camel"	      gx="-1" gy="21" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="21" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="21" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="21" lv="5"/>   
+     	
+     	
+     	<unit name="Catapult" gx="-11" gy="24" lv="5"/>
+     	
+      <unit name="Camel"	      gx="-1" gy="27" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="27" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="27" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="27" lv="5"/>   
+       
+     	<unit name="Catapult" gx="-11" gy="30" lv="5"/>
+     	
+       <unit name="Camel" gx="-1" gy="33" lv="5"/> 
+       <unit name="RoyalGuard A" gx="-5" gy="33" lv="5"/> 
+       <unit name="RoyalGuard A" gx="-9" gy="33" lv="5"/> 
+       <unit name="RoyalGuard A" gx="-13" gy="33" lv="5"/> 
+       
+      <unit name="Catapult" gx="-11" gy="36" lv="5"/>
+      
+      <unit name="Camel" gx="-1" gy="39" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="39" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="39" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="39" lv="5"/> 
+      
+     	<unit name="Catapult" gx="-11" gy="42" lv="5"/>
+ 
+ 	    <unit name="Camel" gx="-1" gy="45" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-5" gy="45" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-9" gy="45" lv="5"/> 
+      <unit name="RoyalGuard A" gx="-13" gy="45" lv="5"/> 
+      
+     	<unit name="Catapult" gx="-11" gy="48" lv="5"/>
+ 
+ 
+ 			<unit name="Ballista" gx="-3" gy="12" lv="5"/>
+ 		  <unit name="Ballista" gx="-3" gy="18" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="24" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="30" lv="5"/>
+      <unit name="Ballista" gx="-3" gy="36" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="42" lv="5"/>
+	   
+		 
+     
+  </group>
+  
+
+ 		
+ 	</wave>
+ 	
+
+ 
+ 	
+ 
+ 	
+ 	<wave>
+ 		<group time="5">
+		
+		</group>
+		
+		<dialog dialog="11" head="7"/>
+		
+ <group time="10">
+ 
+ 
+     <unit name="Swordman A" gx="-1" gy="9" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="8" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="10" lv="5"/>
+		 
+     <unit name="Swordman A" gx="-2" gy="13" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="12" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="14" lv="5"/>
+		 
+	   <unit name="Swordman A" gx="-1" gy="17" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="16" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="18" lv="5"/>
+		 
+		 <unit name="Swordman A" gx="-2" gy="21" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="20" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="22" lv="5"/>		 
+		 
+		 <unit name="Swordman A" gx="-1" gy="25" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="24" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="26" lv="5"/>	
+		 
+		 		 
+		 <unit name="Camel" gx="-1" gy="30" lv="5"/>
+     <unit name="RoyalGuard A" gx="-3" gy="29" lv="5"/>
+		 <unit name="RoyalGuard A" gx="-3" gy="31" lv="5"/>
+		 		 
+		 
+		 <unit name="Swordman A" gx="-2" gy="34" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="33" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="35" lv="5"/>		 
+
+     <unit name="Swordman A" gx="-1" gy="38" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="37" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="39" lv="5"/>
+		 
+		 
+		 <unit name="Swordman A" gx="-2" gy="42" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="41" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="43" lv="5"/>
+		 
+		 <unit name="Swordman A" gx="-1" gy="46" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="45" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="47" lv="5"/>
+		 
+		 <unit name="Swordman A" gx="-2" gy="50" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="49" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="51" lv="5"/>
+		 
+  </group>
+  
+   <group time="70">
+ 
+     <unit name="CavalryArcher A" gx="-1" gy="9" lv="5"/>
+     <unit name="Archer A" gx="-3" gy="8" lv="5"/>
+		 <unit name="Archer A" gx="-3" gy="10" lv="5"/>
+		 
+     <unit name="CavalryArcher A" gx="-2" gy="13" lv="5"/>
+     <unit name="Archer A" gx="-4" gy="12" lv="5"/>
+		 <unit name="Archer A" gx="-4" gy="14" lv="5"/>
+		 
+	   <unit name="CavalryArcher A" gx="-1" gy="17" lv="5"/>
+     <unit name="Archer A" gx="-3" gy="16" lv="5"/>
+		 <unit name="Archer A" gx="-3" gy="18" lv="5"/>
+		 
+		 <unit name="CavalryArcher A" gx="-2" gy="21" lv="5"/>
+     <unit name="Archer A" gx="-4" gy="20" lv="5"/>
+		 <unit name="Archer A" gx="-4" gy="22" lv="5"/>		 
+		 
+		 <unit name="CavalryArcher A" gx="-1" gy="25" lv="5"/>
+     <unit name="Archer A" gx="-3" gy="24" lv="5"/>
+		 <unit name="Archer A" gx="-3" gy="26" lv="5"/>	
+		 
+		 		 
+		 <unit name="CavalryArcher A" gx="-1" gy="30" lv="5"/>
+     <unit name="Archer A" gx="-3" gy="29" lv="5"/>
+		 <unit name="Archer A" gx="-3" gy="31" lv="5"/>
+		 		 
+		 
+		 <unit name="CavalryArcher A" gx="-2" gy="34" lv="5"/>
+     <unit name="Archer A" gx="-4" gy="33" lv="5"/>
+		 <unit name="Archer A" gx="-4" gy="35" lv="5"/>		 
+
+     <unit name="CavalryArcher A" gx="-1" gy="38" lv="5"/>
+     <unit name="Archer A" gx="-3" gy="37" lv="5"/>
+		 <unit name="Archer A" gx="-3" gy="39" lv="5"/>
+		 
+		 
+		 <unit name="CavalryArcher A" gx="-2" gy="42" lv="5"/>
+     <unit name="Archer A" gx="-4" gy="41" lv="5"/>
+		 <unit name="Archer A" gx="-4" gy="43" lv="5"/>
+		 
+		 <unit name="CavalryArcher A" gx="-1" gy="46" lv="5"/>
+     <unit name="Archer A" gx="-3" gy="45" lv="5"/>
+		 <unit name="Archer A" gx="-3" gy="47" lv="5"/>
+		 
+		 <unit name="CavalryArcher A" gx="-2" gy="50" lv="5"/>
+     <unit name="Archer A" gx="-4" gy="49" lv="5"/>
+		 <unit name="Archer A" gx="-4" gy="51" lv="5"/>
+
+ 
+  </group>
+  
+ 
+  
+  <group time="140">
+  
+     <unit name="Swordman A" gx="-1" gy="9" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="8" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="10" lv="5"/>
+		 
+     <unit name="Swordman A" gx="-2" gy="13" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="12" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="14" lv="5"/>
+		 
+	   <unit name="RoyalGuard A" gx="-1" gy="17" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="16" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="18" lv="5"/>
+		 
+		 <unit name="RoyalGuard A" gx="-2" gy="21" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="20" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="22" lv="5"/>		 
+		 
+	
+		 		 
+		 <unit name="Boss7" gx="-5" gy="30" lv="5"/>
+     <unit name="Camel" gx="-1" gy="28" lv="5"/>
+		 <unit name="Camel" gx="-1" gy="32" lv="5"/>
+		 
+		 <unit name="Camel" gx="-4" gy="28" lv="5"/>
+		 <unit name="Camel" gx="-4" gy="32" lv="5"/>		 
+		 
+		 <unit name="Camel" gx="-7" gy="28" lv="5"/>
+		 <unit name="Camel" gx="-7" gy="32" lv="5"/>		 
+		 
+		 <unit name="Camel" gx="-10" gy="28" lv="5"/>
+		 <unit name="Camel" gx="-10" gy="32" lv="5"/>		 
+		 
+		 
+
+     <unit name="RoyalGuard A" gx="-1" gy="38" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="37" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="39" lv="5"/>
+		 
+		 
+		 <unit name="RoyalGuard A" gx="-2" gy="42" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="41" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="43" lv="5"/>
+		 
+		 <unit name="Swordman A" gx="-1" gy="46" lv="5"/>
+     <unit name="Spearman A" gx="-3" gy="45" lv="5"/>
+		 <unit name="Spearman A" gx="-3" gy="47" lv="5"/>
+		 
+		 <unit name="Swordman A" gx="-2" gy="50" lv="5"/>
+     <unit name="Spearman A" gx="-4" gy="49" lv="5"/>
+		 <unit name="Spearman A" gx="-4" gy="51" lv="5"/>
+ </group>
+ 
+ <dialog dialog="4" head="0"/>
+ 	</wave>
+ 	
+ 	<wave>
+ 		 <group time="5">
+ 		 	
+	 </group>
+  <dialog dialog="38" head="8"/>
+   
+    <group time="10">
+      <unit name="Battering Ram" gx="-3" gy="12" lv="5"/>  	
+      <unit name="Battering Ram" gx="-3" gy="15" lv="5"/>  	
+     	<unit name="Battering Ram" gx="-3" gy="18" lv="5"/>
+      
+      <unit name="Battering Ram" gx="-3" gy="24" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="27" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="30" lv="5"/>
+     	
+      <unit name="Battering Ram" gx="-3" gy="36" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="39" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="42" lv="5"/>
+     	
+     	<unit name="Battering Ram" gx="-3" gy="48" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="51" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="54" lv="5"/>
+ 
+   </group>
+     	
+    <group time="35">
+    	
+      <unit name="Battering Ram" gx="-3" gy="12" lv="5"/>  	
+      <unit name="Battering Ram" gx="-3" gy="15" lv="5"/>  	
+     	<unit name="Battering Ram" gx="-3" gy="18" lv="5"/>
+      
+      <unit name="Battering Ram" gx="-3" gy="24" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="27" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="30" lv="5"/>
+     	
+      <unit name="Battering Ram" gx="-3" gy="36" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="39" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="42" lv="5"/>
+     	
+     	<unit name="Battering Ram" gx="-3" gy="48" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="51" lv="5"/>
+     	<unit name="Battering Ram" gx="-3" gy="54" lv="5"/>
+ 
+   </group>
+  
+ <group time="75">
+      <unit name="Catapult" gx="-3" gy="12" lv="5"/>  	
+      <unit name="Catapult" gx="-3" gy="15" lv="5"/>  	
+     	<unit name="Catapult" gx="-3" gy="18" lv="5"/>
+      
+      <unit name="Catapult" gx="-3" gy="24" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="27" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="30" lv="5"/>
+     	
+      <unit name="Catapult" gx="-3" gy="36" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="39" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="42" lv="5"/>
+ 
+ 
+  	  <unit name="Catapult" gx="-3" gy="48" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="51" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="54" lv="5"/>
+   </group>
+     	
+    <group time="100">
+    	
+      <unit name="Catapult" gx="-3" gy="12" lv="5"/>  	
+      <unit name="Catapult" gx="-3" gy="15" lv="5"/>  	
+     	<unit name="Catapult" gx="-3" gy="18" lv="5"/>
+      
+      <unit name="Catapult" gx="-3" gy="24" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="27" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="30" lv="5"/>
+     	
+      <unit name="Catapult" gx="-3" gy="36" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="39" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="42" lv="5"/>
+ 
+       <unit name="Catapult" gx="-3" gy="48" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="51" lv="5"/>
+     	<unit name="Catapult" gx="-3" gy="54" lv="5"/>
+   </group> 
+	    
+  
+  <group time="140">
+      <unit name="Ballista" gx="-3" gy="12" lv="5"/>  	
+      <unit name="Ballista" gx="-3" gy="15" lv="5"/>  	
+     	<unit name="Ballista" gx="-3" gy="18" lv="5"/>
+      
+      <unit name="Ballista" gx="-3" gy="24" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="27" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="30" lv="5"/>
+     	
+      <unit name="Ballista" gx="-3" gy="36" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="39" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="42" lv="5"/>
+    
+	    <unit name="Ballista" gx="-3" gy="48" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="51" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="54" lv="5"/>
+    </group>
+    
+  <group time="165">
+ 	
+ 	     <unit name="Ballista" gx="-3" gy="12" lv="5"/>  	
+      <unit name="Ballista" gx="-3" gy="15" lv="5"/>  	
+     	<unit name="Ballista" gx="-3" gy="18" lv="5"/>
+      
+      <unit name="Ballista" gx="-3" gy="24" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="27" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="30" lv="5"/>
+     	
+      <unit name="Ballista" gx="-3" gy="36" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="39" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="42" lv="5"/>
+ 	  
+       <unit name="Ballista" gx="-3" gy="48" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="51" lv="5"/>
+     	<unit name="Ballista" gx="-3" gy="54" lv="5"/>
+  </group>
+ 
+ <dialog dialog="4" head="0"/>
+
+   
+   
+ 	</wave>
+ 	
+ 	
+ 	
+ 	<wave>
+ 		
+	 <group time="5">
+ 		 
+	 </group>
+    <dialog dialog="31" head="8"/>
+ 		
+ 		 <group time="10">
+
+	    <unit name="RoyalGuard A" gx="-2" gy="10" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-2" gy="12" lv="5"/>
+			<unit name="RoyalGuard A" gx="-2" gy="14" lv="5"/>
+			
+		  <unit name="RoyalGuard A" gx="-4" gy="20" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-4" gy="22" lv="5"/>
+			<unit name="RoyalGuard A" gx="-4" gy="24" lv="5"/>
+			
+			
+			
+			
+			<unit name="RoyalGuard A" gx="-4" gy="40" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-4" gy="42" lv="5"/>
+			<unit name="RoyalGuard A" gx="-4" gy="44" lv="5"/>
+			
+			<unit name="RoyalGuard A" gx="-2" gy="50" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-2" gy="52" lv="5"/>
+			<unit name="RoyalGuard A" gx="-2" gy="54" lv="5"/>
+			
+			
+		  <unit name="RoyalGuard A" gx="-5" gy="10" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-5" gy="12" lv="5"/>
+			<unit name="RoyalGuard A" gx="-5" gy="14" lv="5"/>
+			
+		  <unit name="RoyalGuard A" gx="-7" gy="20" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-7" gy="22" lv="5"/>
+			<unit name="RoyalGuard A" gx="-7" gy="24" lv="5"/>
+			
+		
+			
+			<unit name="RoyalGuard A" gx="-7" gy="40" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-7" gy="42" lv="5"/>
+			<unit name="RoyalGuard A" gx="-7" gy="44" lv="5"/>
+			
+			<unit name="RoyalGuard A" gx="-5" gy="50" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-5" gy="52" lv="5"/>
+			<unit name="RoyalGuard A" gx="-5" gy="54" lv="5"/>
+			
+    </group>
+ 
+   <group time="50">
+   	
+    	<unit name="RoyalGuard A" gx="-2" gy="10" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-2" gy="12" lv="5"/>
+			<unit name="RoyalGuard A" gx="-2" gy="14" lv="5"/>
+			
+		  <unit name="RoyalGuard A" gx="-4" gy="20" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-4" gy="22" lv="5"/>
+			<unit name="RoyalGuard A" gx="-4" gy="24" lv="5"/>
+			
+			<unit name="RoyalGuard A" gx="-3" gy="30" lv="5"/>
+	    <unit name="Boss7" gx="-2" gy="32" lv="5"/>
+			<unit name="RoyalGuard A" gx="-3" gy="34" lv="5"/>
+			
+			<unit name="RoyalGuard A" gx="-4" gy="40" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-4" gy="42" lv="5"/>
+			<unit name="RoyalGuard A" gx="-4" gy="44" lv="5"/>
+			
+			<unit name="RoyalGuard A" gx="-2" gy="50" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-2" gy="52" lv="5"/>
+			<unit name="RoyalGuard A" gx="-2" gy="54" lv="5"/>
+	  
+   	  <unit name="RoyalGuard A" gx="-5" gy="10" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-5" gy="12" lv="5"/>
+			<unit name="RoyalGuard A" gx="-5" gy="14" lv="5"/>
+			
+		  <unit name="RoyalGuard A" gx="-7" gy="20" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-7" gy="22" lv="5"/>
+			<unit name="RoyalGuard A" gx="-7" gy="24" lv="5"/>
+		
+			
+			<unit name="RoyalGuard A" gx="-7" gy="40" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-7" gy="42" lv="5"/>
+			<unit name="RoyalGuard A" gx="-7" gy="44" lv="5"/>
+			
+			<unit name="RoyalGuard A" gx="-5" gy="50" lv="5"/>
+	    <unit name="RoyalGuard A" gx="-5" gy="52" lv="5"/>
+			<unit name="RoyalGuard A" gx="-5" gy="54" lv="5"/>
+   	 </group>
+   	  
+   	  
+   	 <dialog dialog="32" head="8"/>
+   	    
+   <group time="120">
+   	
+     
+		 
+ 		  <unit name="Camel" gx="-2" gy="18" lv="3"/>
+		  <unit name="Camel" gx="-2" gy="20" lv="3"/>
+	    <unit name="Camel" gx="-2" gy="22" lv="3"/>
+			<unit name="Camel" gx="-2" gy="24" lv="3"/>
+		
+			<unit name="Camel" gx="-2" gy="40" lv="3"/>
+	    <unit name="Camel" gx="-2" gy="42" lv="3"/>
+			<unit name="Camel" gx="-2" gy="44" lv="3"/>
+			<unit name="Camel" gx="-2" gy="46" lv="3"/>
+
+   	
+    	<unit name="Camel" gx="-4" gy="18" lv="3"/>
+		  <unit name="Camel" gx="-4" gy="20" lv="3"/>
+	    <unit name="Camel" gx="-4" gy="22" lv="3"/>
+			<unit name="Camel" gx="-4" gy="24" lv="3"/>
+		
+			<unit name="Camel" gx="-4" gy="40" lv="3"/>
+	    <unit name="Camel" gx="-4" gy="42" lv="3"/>
+			<unit name="Camel" gx="-4" gy="44" lv="3"/>
+			<unit name="Camel" gx="-4" gy="46" lv="3"/>
+   	
+   	 </group>
+  
+    
+   
+   		 <group time="180">
+   	
+     <unit name="Camel" gx="-2" gy="18" lv="3"/>
+		  <unit name="Camel" gx="-2" gy="20" lv="3"/>
+	    <unit name="Camel" gx="-2" gy="22" lv="3"/>
+			<unit name="Camel" gx="-2" gy="24" lv="3"/>
+		
+			<unit name="Camel" gx="-2" gy="40" lv="3"/>
+	    <unit name="Camel" gx="-2" gy="42" lv="3"/>
+			<unit name="Camel" gx="-2" gy="44" lv="3"/>
+			<unit name="Camel" gx="-2" gy="46" lv="3"/>
+			
+			
+			<unit name="Camel" gx="-3" gy="30" lv="3"/>
+	    <unit name="Boss8" gx="-2" gy="32" lv="3"/>
+			<unit name="Camel" gx="-3" gy="34" lv="3"/>
+			
+				<unit name="Camel" gx="-4" gy="18" lv="3"/>
+		  <unit name="Camel" gx="-4" gy="20" lv="3"/>
+	    <unit name="Camel" gx="-4" gy="22" lv="3"/>
+			<unit name="Camel" gx="-4" gy="24" lv="3"/>
+		
+			<unit name="Camel" gx="-4" gy="40" lv="3"/>
+	    <unit name="Camel" gx="-4" gy="42" lv="3"/>
+			<unit name="Camel" gx="-4" gy="44" lv="3"/>
+			<unit name="Camel" gx="-4" gy="46" lv="3"/>
+		
+   	 </group>
+    
+      <dialog dialog="33" head="8"/>
+      
+
+ 	</wave>
+</level>

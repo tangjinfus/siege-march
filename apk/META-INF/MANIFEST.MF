@@ -1,0 +1,2650 @@
+Manifest-Version: 1.0
+Built-By: Generated-by-ADT
+Created-By: Android Gradle 3.5.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: E3a0zn8DkFtaKJQxIORcO7HUfsA=
+
+Name: META-INF/androidx.activity_activity.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: META-INF/androidx.appcompat_appcompat-resources.version
+SHA1-Digest: z3RL0AeFCwRgHchlgV7A9eYMaXA=
+
+Name: META-INF/androidx.appcompat_appcompat.version
+SHA1-Digest: z3RL0AeFCwRgHchlgV7A9eYMaXA=
+
+Name: META-INF/androidx.arch.core_core-runtime.version
+SHA1-Digest: OGGiGAP82euSpAMCew2iu3rdTeE=
+
+Name: META-INF/androidx.core_core.version
+SHA1-Digest: 7EwKRurFcupmz0D17+jbdNaARNM=
+
+Name: META-INF/androidx.cursoradapter_cursoradapter.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: META-INF/androidx.customview_customview.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: META-INF/androidx.drawerlayout_drawerlayout.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: META-INF/androidx.fragment_fragment.version
+SHA1-Digest: BeF7ZGqBckDCBhhvlPj0xwl01dw=
+
+Name: META-INF/androidx.interpolator_interpolator.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: META-INF/androidx.lifecycle_lifecycle-livedata-core.version
+SHA1-Digest: OGGiGAP82euSpAMCew2iu3rdTeE=
+
+Name: META-INF/androidx.lifecycle_lifecycle-livedata.version
+SHA1-Digest: OGGiGAP82euSpAMCew2iu3rdTeE=
+
+Name: META-INF/androidx.lifecycle_lifecycle-runtime.version
+SHA1-Digest: +XsPgR8lkGq3jxqliRDbV1fGTFg=
+
+Name: META-INF/androidx.lifecycle_lifecycle-viewmodel.version
+SHA1-Digest: +XsPgR8lkGq3jxqliRDbV1fGTFg=
+
+Name: META-INF/androidx.loader_loader.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: META-INF/androidx.savedstate_savedstate.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: META-INF/androidx.vectordrawable_vectordrawable-animated.version
+SHA1-Digest: BeF7ZGqBckDCBhhvlPj0xwl01dw=
+
+Name: META-INF/androidx.vectordrawable_vectordrawable.version
+SHA1-Digest: BeF7ZGqBckDCBhhvlPj0xwl01dw=
+
+Name: META-INF/androidx.versionedparcelable_versionedparcelable.versio
+ n
+SHA1-Digest: BeF7ZGqBckDCBhhvlPj0xwl01dw=
+
+Name: META-INF/androidx.viewpager_viewpager.version
+SHA1-Digest: xTi2bHEQyjoCjM/kItDx+iAKmTU=
+
+Name: androidsupportmultidexversion.txt
+SHA1-Digest: gF8/SvLp1eokrdixUBupaQNqKyE=
+
+Name: assets/Charge.xml
+SHA1-Digest: pnU3F5UqoR8fr3bKwTgsNhHfmMg=
+
+Name: assets/Config.xml
+SHA1-Digest: k8yv2BTW3Le0ajr39WNk6/WkKJ0=
+
+Name: assets/ConsumeCodeInfo.xml
+SHA1-Digest: qaQZ37YSX/mgpCKo8mMoQyAXat8=
+
+Name: assets/English.lproj/InfoPlist.strings
+SHA1-Digest: 9PEPW5BJ0OFAfrxA/kUBKo5GDQM=
+
+Name: assets/English.lproj/Localizable.strings
+SHA1-Digest: SDljT2dmoakO36wMOPS65iaJPKk=
+
+Name: assets/English.lproj/Localizable.strings.bak
+SHA1-Digest: hd1aOeHZvHrbPnfxpWfPc74S5vw=
+
+Name: assets/archer_1.bin
+SHA1-Digest: vC/gUHTO0OQY7T8q3AVH+2PKlaM=
+
+Name: assets/archer_1.png
+SHA1-Digest: Z5tQfPPRNvNSrVvAGHJIhjTHREM=
+
+Name: assets/archer_1.xml
+SHA1-Digest: hssQ/o2QdX071ElSYvcaQWIP1Nc=
+
+Name: assets/archer_1a.bin
+SHA1-Digest: UmcMPOADKJGXBIOMGrKvsKbq73o=
+
+Name: assets/archer_1a.png
+SHA1-Digest: rc7HZQAhFJTcwH2ctAN+r6f1718=
+
+Name: assets/archer_1a.xml
+SHA1-Digest: sEYiaQJgV3xi3oO+rNzBvM4NTvw=
+
+Name: assets/archer_1e.bin
+SHA1-Digest: RUnlpI0YSXNpW9Osj6pe89XEwFM=
+
+Name: assets/archer_1e.png
+SHA1-Digest: UxIlrJGMmPlQNZMpAgcRlVqdfro=
+
+Name: assets/archer_1e.xml
+SHA1-Digest: W/JAncoJwj4yvaJIkDlL8Di3T8o=
+
+Name: assets/archer_2.bin
+SHA1-Digest: 4/nw/pdQhYFHYGmV6Cv1I9ezxSo=
+
+Name: assets/archer_2.png
+SHA1-Digest: e5j0b72VrEF2/ToK7wlY3HyqFfE=
+
+Name: assets/archer_2.xml
+SHA1-Digest: OIUeaOiVhPRYPUKWuvVDvSab2Hc=
+
+Name: assets/archer_2a.bin
+SHA1-Digest: tvFJMEuKeOVEaZWbhZtBrkc8Up4=
+
+Name: assets/archer_2a.png
+SHA1-Digest: 7q3mUCBTJrwTc8gQF4zX6TXsJbE=
+
+Name: assets/archer_2a.xml
+SHA1-Digest: scnfkiWa93VVE2JoUBuDxC5sQmo=
+
+Name: assets/archer_2e.bin
+SHA1-Digest: x/H+669sp1KY5bng6xuEy2U2KnM=
+
+Name: assets/archer_2e.png
+SHA1-Digest: 6b09lxHTEEe0njNJ9NDAcQnn4FU=
+
+Name: assets/archer_2e.xml
+SHA1-Digest: 3QuvHaxeAy2ooHhPmnQnLqj0tv0=
+
+Name: assets/arthurhorse.bin
+SHA1-Digest: NLYdcujFQWKRQ4TbITOFcokIIjQ=
+
+Name: assets/arthurhorse.png
+SHA1-Digest: WxO6JJj+cBRbkBLtRdWaKj/sGxg=
+
+Name: assets/arthurhorse.xml
+SHA1-Digest: UAjcM43G3PhH0u4fsgoLuMubOaQ=
+
+Name: assets/ballista_1.bin
+SHA1-Digest: K9iNOgzEb0TcOqXR7D7h8ApPlqE=
+
+Name: assets/ballista_1.png
+SHA1-Digest: if/L6KETlk8avX8BjU/bSqFUgvw=
+
+Name: assets/ballista_1.xml
+SHA1-Digest: SGdXMDtGntOe1FAL6PrlqCVE4JI=
+
+Name: assets/ballista_1a.bin
+SHA1-Digest: FWxLIZXaKpvULeq9feQZ5YAdZkQ=
+
+Name: assets/ballista_1a.png
+SHA1-Digest: IMe1eF/rDEjJuEkgKAVqr1Ca8nk=
+
+Name: assets/ballista_1a.xml
+SHA1-Digest: ADpZG38xvCeqrk812V2uj5qTkeg=
+
+Name: assets/ballista_2.bin
+SHA1-Digest: Uf/oiyqry6elbAvbMYzKCnALJOc=
+
+Name: assets/ballista_2.png
+SHA1-Digest: Nq60buvQAtGWTUjCWO00fV3etoQ=
+
+Name: assets/ballista_2.xml
+SHA1-Digest: Ijv9G2hfXq+V1qM/63p8AYoHSqE=
+
+Name: assets/basedef.xml
+SHA1-Digest: y3Ti5K9aDDE7ekz6KpD8MQBe4MU=
+
+Name: assets/batteringram.bin
+SHA1-Digest: 2TEue0bn7Akr3x3nLVtxLEhpC68=
+
+Name: assets/batteringram.png
+SHA1-Digest: EA+DLy4YYr9qd032WBfe1wyWC/M=
+
+Name: assets/batteringram.xml
+SHA1-Digest: XIoCwXB5YPm5A5ukKfros1vfMlg=
+
+Name: assets/bg01_1.pkm
+SHA1-Digest: pTTLjqt+atGh+x5duxlTRM0ddcM=
+
+Name: assets/bg01_2.pkm
+SHA1-Digest: UM+voEJK35b7wZHkv+4yuA/aa2E=
+
+Name: assets/bg02_1.pkm
+SHA1-Digest: umKDMc2E0dFy93fpx9ktFZhzcCI=
+
+Name: assets/bg02_2.pkm
+SHA1-Digest: Tmfge+r7eLh3dEZxKPjj/ow48SI=
+
+Name: assets/bg03_1.pkm
+SHA1-Digest: MCuFqvzpZ1oQNQUIiFGg4ju4wWo=
+
+Name: assets/bg03_2.pkm
+SHA1-Digest: t3eAoChx/jAvWrmwaKRaHTAkCxE=
+
+Name: assets/bg04_1.pkm
+SHA1-Digest: icOUzT6CaVXyqwQ1kdHueM4kW4I=
+
+Name: assets/bg04_2.pkm
+SHA1-Digest: /fvX1tZ4dunzlJ1gkBJMbjkXpo4=
+
+Name: assets/bg04_3.pkm
+SHA1-Digest: mo69bACD+HsJraT8Ibb7bTW4ivQ=
+
+Name: assets/bg05_1.pkm
+SHA1-Digest: 4vhI9OkJxK7U8SZ9bF0dn7DVI3s=
+
+Name: assets/bg05_2.pkm
+SHA1-Digest: FCfqIa47eXp8CUSjsT53DdOkyCs=
+
+Name: assets/bg05_3.pkm
+SHA1-Digest: Y2SM/O8HtzdoSmTRxQvYyNfR6YY=
+
+Name: assets/bg06_1.pkm
+SHA1-Digest: ch65pbhuDDwqqFytmtOFE0Y67Yg=
+
+Name: assets/bg06_2.pkm
+SHA1-Digest: pPWasxyZ8H7L7wp1bm2aQLTAsdw=
+
+Name: assets/bg06_3.pkm
+SHA1-Digest: 3/zFnhb81l8VOsDiVwgWkvb+g+M=
+
+Name: assets/bg07_1.pkm
+SHA1-Digest: zW8+NeNCOqUyv0mU2kBlJ6YmunQ=
+
+Name: assets/bg07_2.pkm
+SHA1-Digest: DgNzUaIMrVTadbGr1EeNrj5OOAw=
+
+Name: assets/bg07_3.pkm
+SHA1-Digest: 8yv1ixZobAlWzG+n9m1E8tc9V40=
+
+Name: assets/bg08_1.pkm
+SHA1-Digest: i2lvRncDFIYNNvXtfAmM8OB8Xv0=
+
+Name: assets/bg08_2.pkm
+SHA1-Digest: gjoOLHOnjjkte0HHGRE09mzUHFc=
+
+Name: assets/bg08_3.pkm
+SHA1-Digest: d8vhSTo0JzVryVdenKmqSS8LsQQ=
+
+Name: assets/bg09_1.pkm
+SHA1-Digest: ZQMFIj1uvNbdKxtr+Q+L8hjrH+E=
+
+Name: assets/bg09_2.pkm
+SHA1-Digest: I7M8L4DDbzCWRkH9RXu1/piPIbs=
+
+Name: assets/bg09_3.pkm
+SHA1-Digest: aagOB18xmeTcNHjX5MgtZskMIvU=
+
+Name: assets/bg10_1.pkm
+SHA1-Digest: UL5xUQ0PMWI7+IWRYlqH8Sk+Jxo=
+
+Name: assets/bg10_2.pkm
+SHA1-Digest: PzDEZK3Qgu5vbGowGinSsMZhYkM=
+
+Name: assets/bg10_3.pkm
+SHA1-Digest: KWVd4Nf5km9n2EZjYEXcNB3hF3w=
+
+Name: assets/bg11_1.pkm
+SHA1-Digest: hbtgUXzbiwZQYHgoUEcKBSPhiS0=
+
+Name: assets/bg11_2.pkm
+SHA1-Digest: XESkzwOEzjeP91q/0zj0xWWkGyw=
+
+Name: assets/bg11_3.pkm
+SHA1-Digest: itnEaXy9ipj+d3nUMWrPR9xjGSI=
+
+Name: assets/bg12_1.pkm
+SHA1-Digest: T5Q7Yoy55ZlyPvRuBIwBNKPCqJs=
+
+Name: assets/bg12_2.pkm
+SHA1-Digest: 8rPUO/jnWSlLGkeaUj2Z6I8Q060=
+
+Name: assets/bg12_3.pkm
+SHA1-Digest: EL4Sg7Q0PQM/pg9E4tgbB6HbyK0=
+
+Name: assets/bg13_1.pkm
+SHA1-Digest: QSFjCgzDSKK3seC3cHiYYc0ngws=
+
+Name: assets/bg13_2.pkm
+SHA1-Digest: 3IlwnWK7bMK35E9GT4qUgl9B5qs=
+
+Name: assets/bg13_3.pkm
+SHA1-Digest: uJZpX9MitbWHEkSTf1rtSWI3Hi0=
+
+Name: assets/bg14_1.pkm
+SHA1-Digest: u0KmVAfDTALiGNOfvkZLXjjBoqo=
+
+Name: assets/bg14_2.pkm
+SHA1-Digest: Cy2tg7voDuxWmJBFYIYy6vJa9yc=
+
+Name: assets/bg14_3.pkm
+SHA1-Digest: mvZC36CMuz+QzOcZ22ldNjyGRjY=
+
+Name: assets/bgm_begin.mp3
+SHA1-Digest: CQ+4fa5I6IiayFDMnkiVnIGWjY4=
+
+Name: assets/bgm_defeat.mp3
+SHA1-Digest: 4dNrZ1SOf0YtvCFznu1xIEaSd2E=
+
+Name: assets/bgm_defense1.mp3
+SHA1-Digest: KJmoynarhAQ49WHRFfJiyTu7yzY=
+
+Name: assets/bgm_defense2.mp3
+SHA1-Digest: MvkGkxIMtTAKtW5fF3eVF5sHIEo=
+
+Name: assets/bgm_defense3.mp3
+SHA1-Digest: U+teKQJV3LIKiKmGWT7uukihIZQ=
+
+Name: assets/bgm_defense4.mp3
+SHA1-Digest: x2ZUOusRYyKcV4QW5YcfNgqdvFY=
+
+Name: assets/bgm_rest.mp3
+SHA1-Digest: NjRmCNfCV+OihJ+ZlAryjQb2zsI=
+
+Name: assets/bgm_victory.mp3
+SHA1-Digest: HvmNXJ6TDXBDRx6j+tMQP4SsYBc=
+
+Name: assets/blank.png
+SHA1-Digest: oZRA39BIAG4WHbgHy+y14QWOXXU=
+
+Name: assets/board_exit.png
+SHA1-Digest: KFCOtul74QEELS/+p5hOpLaOqvM=
+
+Name: assets/board_pause.png
+SHA1-Digest: 37YnU0gv43/NU+Jv59w9rYHTf5A=
+
+Name: assets/board_purchase.png
+SHA1-Digest: 5e2tkRueCphioBQHjh8uWOHEt0Q=
+
+Name: assets/boss_1.bin
+SHA1-Digest: lxcpIZZ1zzqosCPTSGHmonV7V/E=
+
+Name: assets/boss_1.png
+SHA1-Digest: ubV0ON/WZE6HzXZg0YO+Hzh/kSI=
+
+Name: assets/boss_1.xml
+SHA1-Digest: d2CAq7B/ddnLyRQ2/1YcrXrvHKk=
+
+Name: assets/boss_2.bin
+SHA1-Digest: Qdu0RJ6+YUs92+GdiC6nf/isi6k=
+
+Name: assets/boss_2.png
+SHA1-Digest: VTWw9i3YFaJiI2zmO3VlMNiLc+I=
+
+Name: assets/boss_2.xml
+SHA1-Digest: NhpoohiWOPAwvzVxCYRF1sopEu4=
+
+Name: assets/boss_3.bin
+SHA1-Digest: gwiu0HyT9Y8nAjYJTHn1wOZb0pk=
+
+Name: assets/boss_3.png
+SHA1-Digest: HmAJ2vXd4nKHnjmKfO8H/8gMPxM=
+
+Name: assets/boss_3.xml
+SHA1-Digest: 8Ja+nbjnp3NOQUSpPY8l1hJGsUQ=
+
+Name: assets/boss_4.bin
+SHA1-Digest: O/XTZiAl05JRp1AJQJhMkbvipv4=
+
+Name: assets/boss_4.png
+SHA1-Digest: ucewQUlhd+verTDmXCemyUOlLhs=
+
+Name: assets/boss_4.xml
+SHA1-Digest: nUHQ882YEJQNCg6yJ18H0rJlZjE=
+
+Name: assets/boss_5.bin
+SHA1-Digest: NGidjdqyebGvCVPzPTgyiDtRkY8=
+
+Name: assets/boss_5.png
+SHA1-Digest: XFBq05FIPALSAVB+TefgWRDZW0A=
+
+Name: assets/boss_5.xml
+SHA1-Digest: s0RzZyRJaZiYH3dotjen3mTGFgs=
+
+Name: assets/boss_6.bin
+SHA1-Digest: G3liZ+N5YdCu8bwD27HI9f49Cnk=
+
+Name: assets/boss_6.png
+SHA1-Digest: J24LI9y4QJexM3fdmMvmI5lDM/A=
+
+Name: assets/boss_6.xml
+SHA1-Digest: RSC3EC80uI66r5/AxglqG/Ekc4Q=
+
+Name: assets/boss_7.bin
+SHA1-Digest: 3bfyr4SAP5F+Q6pv20YQdcLY7cA=
+
+Name: assets/boss_7.png
+SHA1-Digest: 5pBSIMOWH14hBUadXjZC/Qpqrps=
+
+Name: assets/boss_7.xml
+SHA1-Digest: Zo2UVJ+g5IULuQS9wKeUFbQ5Y80=
+
+Name: assets/boss_8.bin
+SHA1-Digest: 6zTmjXNdJaXp34kYBz2GFwHSJuM=
+
+Name: assets/boss_8.png
+SHA1-Digest: iEiKuGas+nvJM55HIZZ6ynXB4/E=
+
+Name: assets/boss_8.xml
+SHA1-Digest: cH6DIGGYJuoPd+Axi9QxrTAOR1I=
+
+Name: assets/bugler.bin
+SHA1-Digest: FNaAvLrpBlmBrimwXS/l250eATo=
+
+Name: assets/bugler.png
+SHA1-Digest: ND12rdAYYLoAKDwoB18cY7FUhR4=
+
+Name: assets/bugler.xml
+SHA1-Digest: KmelvavYGIHW8enmH1IOZev5gpQ=
+
+Name: assets/bugler_a.bin
+SHA1-Digest: h/lSGAy9qH8Oela1Zv8MeRk/MzA=
+
+Name: assets/bugler_a.png
+SHA1-Digest: BEYXPlqDDCM50wgpZjYsQpTj3gM=
+
+Name: assets/bugler_a.xml
+SHA1-Digest: pLObDj6AjtYvc28GcxMuXNjUN94=
+
+Name: assets/building.png
+SHA1-Digest: grjWcH6ZGj0I/wmkvDzTSZp2NwA=
+
+Name: assets/building.xml
+SHA1-Digest: f1b+cyKYVoPKZ/apj7NI69O1ots=
+
+Name: assets/buildingdef.xml
+SHA1-Digest: eLv3B3ITFBRfvZdfQBR2g+7nE2A=
+
+Name: assets/buildlist_back1.png
+SHA1-Digest: FXOaltvSQV7VHvPXtUtqLCeqeg4=
+
+Name: assets/buildlist_back2.png
+SHA1-Digest: SSKWOFtKNmz9TF5TLwSxKZzxEH8=
+
+Name: assets/catapult.bin
+SHA1-Digest: q3Veop6TyoYyBjKn3ipSEAOXd5Y=
+
+Name: assets/catapult.png
+SHA1-Digest: /IKYwlosonRulVdakMQENmXBhQs=
+
+Name: assets/catapult.xml
+SHA1-Digest: ghpJQ6s6T19G/7TXxbUoJy0BHY0=
+
+Name: assets/cavalry_1.bin
+SHA1-Digest: tulRyjpkjYFF+34W+TISBn2dWVQ=
+
+Name: assets/cavalry_1.png
+SHA1-Digest: ztn805hmG3p3XbxTriI48FJPoxw=
+
+Name: assets/cavalry_1.xml
+SHA1-Digest: sn65zj2BzmRwUGaMdNnlPzoqsxM=
+
+Name: assets/cavalry_1a.bin
+SHA1-Digest: 5plobRa/zWDMNdHc944WAa35Pko=
+
+Name: assets/cavalry_1a.png
+SHA1-Digest: ez8Paf0qpjfVuK4frQiSmLeRRlk=
+
+Name: assets/cavalry_1a.xml
+SHA1-Digest: g5f8bKWifFQYf4One3tpW+1GJYk=
+
+Name: assets/cavalry_1e.bin
+SHA1-Digest: 4JJS2Etv8CE9b12ircBUdW9WUeE=
+
+Name: assets/cavalry_1e.png
+SHA1-Digest: Wesij/61DP3Tazn2C+1Iodr8Mco=
+
+Name: assets/cavalry_1e.xml
+SHA1-Digest: pVz54K8xUEFS/OVSYCFls5zEQP4=
+
+Name: assets/cavalry_2.bin
+SHA1-Digest: OjgyDQtb/+8aB6bdLPwD1QejOlA=
+
+Name: assets/cavalry_2.png
+SHA1-Digest: d//BDsCRB7gTDGZKironnaQ0mrk=
+
+Name: assets/cavalry_2.xml
+SHA1-Digest: F4t3z1TlPNU7YZnpx7J2Z2mkr2Y=
+
+Name: assets/cavalry_2e.bin
+SHA1-Digest: x0Mfuf8AP676KnfLxIVL831nh54=
+
+Name: assets/cavalry_2e.png
+SHA1-Digest: E0TVkO3c/1yOkVaI/eGRCtxJldI=
+
+Name: assets/cavalry_2e.xml
+SHA1-Digest: uxewP58Oze/rTpfUKv7NSlKdMIA=
+
+Name: assets/churchman.bin
+SHA1-Digest: XxF+sbbto/LE0seV4OduNXvmEw8=
+
+Name: assets/churchman.png
+SHA1-Digest: 28hBnHrjlW7TemDmX/xtAZrv9wQ=
+
+Name: assets/churchman.xml
+SHA1-Digest: vjOxFpHdmF88SZXm/jF8Kf8g7aI=
+
+Name: assets/crossbowman.bin
+SHA1-Digest: XEK7wehSeqOVg90Jd7y7MoBJIhE=
+
+Name: assets/crossbowman.png
+SHA1-Digest: Sy/7QcnhfnFjChn21WzqDvecp6s=
+
+Name: assets/crossbowman.xml
+SHA1-Digest: pI37+1pSUWm/tXt+Ja0stdyg4Jo=
+
+Name: assets/crossbowman_e.bin
+SHA1-Digest: AGz+APmrbokqDh0qSb++sFYWvtQ=
+
+Name: assets/crossbowman_e.png
+SHA1-Digest: 5TWvqgrW6HC0TG44u4SLzd2RYY8=
+
+Name: assets/crossbowman_e.xml
+SHA1-Digest: b51Q/fwIXQBN6wvINS9iXzZeECU=
+
+Name: assets/crusader01_cn.txt
+SHA1-Digest: IlQ93Wuu8wK703jRRBqWurxIGBE=
+
+Name: assets/crusader01_en.txt
+SHA1-Digest: 2AQye7Ud8SAs9yQxhG/5g0pSKjc=
+
+Name: assets/crusader01_ja.txt
+SHA1-Digest: Min1EUeE3sIPNnRLrd6TfIIwjrk=
+
+Name: assets/crusader01_tw.txt
+SHA1-Digest: 2vmSXEPNjuBVCBbbNHuruyx8asY=
+
+Name: assets/crusader02_cn.txt
+SHA1-Digest: 647gS4x//TSkZ1zWrkTHZUM07u0=
+
+Name: assets/crusader02_en.txt
+SHA1-Digest: 3IAuDbjMwviK3UtrDV46HcYqEVc=
+
+Name: assets/crusader02_ja.txt
+SHA1-Digest: uekHNJ3gjUM4OCGfhq8zYtGGdPY=
+
+Name: assets/crusader02_tw.txt
+SHA1-Digest: oHxvuUWc+lmiF0AQsKkgYe4kl1U=
+
+Name: assets/crusader03_cn.txt
+SHA1-Digest: HX0yzyZ4zpuc+2MOo1LxbyZFegk=
+
+Name: assets/crusader03_en.txt
+SHA1-Digest: 63uf1Z2MfSDh6azYepn9HlPVVL4=
+
+Name: assets/crusader03_ja.txt
+SHA1-Digest: qefbVkDn0Cqzo9P2S18VcJNIBuw=
+
+Name: assets/crusader03_tw.txt
+SHA1-Digest: LbDyzLUAYd3sQZbOKHDf56VgMz0=
+
+Name: assets/crusader_01.png
+SHA1-Digest: 0iueYn5AvlG7bUSfVUBqAIoFnMY=
+
+Name: assets/crusader_02.png
+SHA1-Digest: AFwFn63MlkcH/jCPF7jhtmRY2iQ=
+
+Name: assets/crusader_03.png
+SHA1-Digest: fOk1vy9saepf1nPTyk6fYQQq2Yg=
+
+Name: assets/currency_hd.fnt
+SHA1-Digest: EJrK5keguER5c2dZsQ13IJYVwyk=
+
+Name: assets/currency_hd.png
+SHA1-Digest: HX4l9OVkd4Siblx4eNrsnDSaDcU=
+
+Name: assets/defeat_arthurdead_cn.png
+SHA1-Digest: xyhXOA6dFLBkzwq0Oay0iXLfqMY=
+
+Name: assets/defeat_arthurdead_en.png
+SHA1-Digest: MR+6/x72On4RNH3l4eolpe/uGUg=
+
+Name: assets/defeat_arthurdead_ja.png
+SHA1-Digest: db4PjNaOMIyKN0jyPeo93WHH8Rw=
+
+Name: assets/defeat_arthurdead_tw.png
+SHA1-Digest: TW9sslePHnIM3cJwtylJjWtQLK8=
+
+Name: assets/defeat_basedestroy_cn.png
+SHA1-Digest: ojtVwG1wnIvC3bykEdoTAUCAUu0=
+
+Name: assets/defeat_basedestroy_en.png
+SHA1-Digest: XTx6CkXryUx9+798U6TonXfGJEw=
+
+Name: assets/defeat_basedestroy_ja.png
+SHA1-Digest: fkGu2Vil8j1Fng4CksHkxl+cG3A=
+
+Name: assets/defeat_basedestroy_tw.png
+SHA1-Digest: m/pIe9z+8s/KxV8zQbZM4nwLbTU=
+
+Name: assets/defeat_cathedral_cn.png
+SHA1-Digest: euT5Qj5r7rxvlHJFwhf2bjWIJTc=
+
+Name: assets/defeat_cathedral_en.png
+SHA1-Digest: jdVazbsDQiOGdsppE+LyulUV/dQ=
+
+Name: assets/defeat_cathedral_ja.png
+SHA1-Digest: p78GoN98F+xKTdoC/NWfOW/C0NE=
+
+Name: assets/defeat_cathedral_tw.png
+SHA1-Digest: 9OwWCKnwFtIqI4ECcsJkiUCzBA8=
+
+Name: assets/defeat_churchmendead_cn.png
+SHA1-Digest: cJJeGScyxj0Fv/234ZOzno3GYb4=
+
+Name: assets/defeat_churchmendead_en.png
+SHA1-Digest: U3wtQB9A1FhcjbG/YzIgFV1/9Ms=
+
+Name: assets/defeat_churchmendead_ja.png
+SHA1-Digest: VSAld9u8cTjmDlF2p4obAC99neM=
+
+Name: assets/defeat_churchmendead_tw.png
+SHA1-Digest: eb0JUkgorD17bwfzEjQgbhog/cc=
+
+Name: assets/doodad.png
+SHA1-Digest: hZdHiOqd1/84cL7DEBKr+PHQp9Y=
+
+Name: assets/doodad.xml
+SHA1-Digest: N/zrnvzAePUgCLTGr5+hwkQ/EpE=
+
+Name: assets/doodaddef.xml
+SHA1-Digest: UwojmY2p2v/j2cBSpqOZ8kR5iCQ=
+
+Name: assets/eff.png
+SHA1-Digest: 187pDA5gQr3ALSrx9lcL/WZ7B50=
+
+Name: assets/eff.xml
+SHA1-Digest: k7FpJpxKnRE5n6u7VsoOczOEgSY=
+
+Name: assets/effect_bigfire.eff
+SHA1-Digest: lEaWaZraCoMr07tHKAwKiNQg8gg=
+
+Name: assets/effect_blood.eff
+SHA1-Digest: acE6dm9/rFLIu1cx7h70w6z5kXY=
+
+Name: assets/effect_burn.eff
+SHA1-Digest: ehBrv273ATQvsw5qsEf/t+pZanM=
+
+Name: assets/effect_destroy.eff
+SHA1-Digest: 8WOtzw1K8iSdZ4QA9qpRb2dI1fk=
+
+Name: assets/effect_fire.eff
+SHA1-Digest: LPdLtCG3mwsSiTbZ0usOofQYgBg=
+
+Name: assets/effect_freeze.eff
+SHA1-Digest: HHl5h1UEncLEhMhvJwmuonJf2dQ=
+
+Name: assets/effect_ftrack.eff
+SHA1-Digest: Oc1XctK6Dnzt/XL7/fmkDdLVaYQ=
+
+Name: assets/effect_heal.eff
+SHA1-Digest: 4gIejJR/KsT6o688NR1nuPT/lCo=
+
+Name: assets/effect_mud.eff
+SHA1-Digest: VNOIAgytq9MBrHFlHOijE4uellc=
+
+Name: assets/effect_stone.eff
+SHA1-Digest: YiJHyCOee/RzgYqIs99DB+OPxMA=
+
+Name: assets/effect_wooddust.eff
+SHA1-Digest: U220mNBSGbHoMCvFccfyMF55xEE=
+
+Name: assets/endbg.png
+SHA1-Digest: W6YYdiWCAUWKMaSbkvuCujMyEXo=
+
+Name: assets/endtext.png
+SHA1-Digest: xq9eVhHf/3s6MN07GV3YdJVyPjc=
+
+Name: assets/exit_button.png
+SHA1-Digest: KStDuky+F/aEA+riC5BQPjILzAQ=
+
+Name: assets/exit_button.xml
+SHA1-Digest: kS/soz6bfD1NSCoargRqGCL3W5k=
+
+Name: assets/flag_defeat.png
+SHA1-Digest: y3d1b+MB5j/TfTlQ/C8DpI9/low=
+
+Name: assets/flag_victory.png
+SHA1-Digest: KohKG5kNuK6Xn4aCM5mDor4qs/U=
+
+Name: assets/flydef.xml
+SHA1-Digest: 66/tx62FfpthyTQnS+pZvTWtZJ0=
+
+Name: assets/font1_cn_hd.fnt
+SHA1-Digest: xmeFpD1Kogm68GLvcgQ8fXaK57k=
+
+Name: assets/font1_cn_hd.png
+SHA1-Digest: Oyb804rHg3dQGzxExfVXF9kpz4c=
+
+Name: assets/font1_en_hd.fnt
+SHA1-Digest: aszfhI/QSe4z2w1i5S8Y84in5zE=
+
+Name: assets/font1_en_hd.png
+SHA1-Digest: 7pK7oSqOEdDal/okZPKT2tGs8RM=
+
+Name: assets/font1_ja_hd.fnt
+SHA1-Digest: 7WeBLcKQpDr8A6ypUSuOqEaEJ2Y=
+
+Name: assets/font1_ja_hd.png
+SHA1-Digest: kz0B4iqqITnEknn7I9z4kW0cctg=
+
+Name: assets/font1_tw_hd.fnt
+SHA1-Digest: LA9fnQqzy12Agr0JCal5V9OGvf4=
+
+Name: assets/font1_tw_hd.png
+SHA1-Digest: S2vfogbYPMy8D4mrWHnk+8b2rC8=
+
+Name: assets/font2_cn_hd.fnt
+SHA1-Digest: klEXsra8Urx3D0GxmI6hJXvp04M=
+
+Name: assets/font2_cn_hd.png
+SHA1-Digest: HAwPbUnoCLJ6FRLKkHHzKFcrguo=
+
+Name: assets/font2_en_hd.fnt
+SHA1-Digest: l01NQVVpCKgc1uaLuRlA+ZLjdPg=
+
+Name: assets/font2_en_hd.png
+SHA1-Digest: ts0n3C26klydGnbV+rozia6kCTE=
+
+Name: assets/font2_ja_hd.fnt
+SHA1-Digest: hwJ56gQTq65g1Eg+qKd+umtyv8E=
+
+Name: assets/font2_ja_hd.png
+SHA1-Digest: X8h7Dvl+j6EYuYPf1ggNYIw1rUQ=
+
+Name: assets/font2_tw_hd.fnt
+SHA1-Digest: gbBrCV8Mt+Y+UZRK6/KvlvkP/No=
+
+Name: assets/font2_tw_hd.png
+SHA1-Digest: E2MpN2O+/q8ycTJZwP87xQ+Wypw=
+
+Name: assets/font3_cn_hd.fnt
+SHA1-Digest: DUg+eZFQ5dc370qhb7BlrLQD2nQ=
+
+Name: assets/font3_cn_hd.png
+SHA1-Digest: RfnADVe6KuJ7ZJ/5OtQs56auEBc=
+
+Name: assets/font3_en_hd.fnt
+SHA1-Digest: ImVdlySuNQh7k8wuFMErO5nm9PM=
+
+Name: assets/font3_en_hd.png
+SHA1-Digest: tJ8sRHCrNbyjnrlK0qrfSSzn+rE=
+
+Name: assets/font3_ja_hd.fnt
+SHA1-Digest: jEIT1PRT/YMHgmvwS6FiqocE9/w=
+
+Name: assets/font3_ja_hd.png
+SHA1-Digest: IbG1KzRKXcs1nGH98KQrIqOur+E=
+
+Name: assets/font3_tw_hd.fnt
+SHA1-Digest: QA6cM2P4pll3RSCg2zmlKSAy76o=
+
+Name: assets/font3_tw_hd.png
+SHA1-Digest: 3GN2hGC16NlnYGIrziCyTYJjm6I=
+
+Name: assets/font4_cn_hd.fnt
+SHA1-Digest: fSyxonnrrKkNS1wyo4BBRdceKKg=
+
+Name: assets/font4_cn_hd.png
+SHA1-Digest: rBVoYCQ0Ln5GmmhO9E12o9Kk4yg=
+
+Name: assets/font4_en_hd.fnt
+SHA1-Digest: paC5qRZ3tFXZ0wCdYTOMa+7/5tQ=
+
+Name: assets/font4_en_hd.png
+SHA1-Digest: JMjv0QWwr/sPaXiIbIgAcF01fEI=
+
+Name: assets/font4_ja_hd.fnt
+SHA1-Digest: y8uG2LUH+M6TT0x6XOpFObQ8nAc=
+
+Name: assets/font4_ja_hd.png
+SHA1-Digest: u2j3CbuYt6jt1BJ9L51MLC1gPnQ=
+
+Name: assets/font4_tw_hd.fnt
+SHA1-Digest: pX9dl8ZdwqfKs7C/gVP/zX4YIZc=
+
+Name: assets/font4_tw_hd.png
+SHA1-Digest: bvUL7/ZpWQQwHqpW/gisM7Y0CKA=
+
+Name: assets/font5_cn_hd.fnt
+SHA1-Digest: 5oZHZpojmKRTcChMhUXs+DQ5tqw=
+
+Name: assets/font5_cn_hd.png
+SHA1-Digest: fL2MLwc3bkPUDKRKnxvCsKqM2WU=
+
+Name: assets/font5_en_hd.fnt
+SHA1-Digest: JBngZ6El0ogwey3qdeJdiQfISqw=
+
+Name: assets/font5_en_hd.png
+SHA1-Digest: XcCp5zvRYz25QIKXltcuVxWg+CA=
+
+Name: assets/font5_ja_hd.fnt
+SHA1-Digest: wFCW94ojMJT6PWXqHlSgSfPq2to=
+
+Name: assets/font5_ja_hd.png
+SHA1-Digest: SBC0wO30yr74we1hrI4Ctogaf6g=
+
+Name: assets/font5_tw_hd.fnt
+SHA1-Digest: sKrZJr648xV6Z4+YRhlZPTBNIDI=
+
+Name: assets/font5_tw_hd.png
+SHA1-Digest: WYV6n5z7NnZOSAIztfKXy+ZUUbU=
+
+Name: assets/font6_cn_hd.fnt
+SHA1-Digest: QaEltIU0CuPMJ4YPsVcxVUGgCV8=
+
+Name: assets/font6_cn_hd.png
+SHA1-Digest: eIy7A9e11cHJ9DevUf4INRKOKIQ=
+
+Name: assets/font6_en_hd.fnt
+SHA1-Digest: zuaylPU9QHRxN542Ute+Le/iOpk=
+
+Name: assets/font6_en_hd.png
+SHA1-Digest: YWD11y93lLlGiPH1DXlGf98d1HI=
+
+Name: assets/font6_ja_hd.fnt
+SHA1-Digest: qvxI0hbnFfQL3ZHjNOx40eivfjQ=
+
+Name: assets/font6_ja_hd.png
+SHA1-Digest: XoZA4wELgG2pXMrTYOh6bnAq1Vw=
+
+Name: assets/font6_tw_hd.fnt
+SHA1-Digest: TYnTgIDGM1dQfw29XA/SJwKGgfc=
+
+Name: assets/font6_tw_hd.png
+SHA1-Digest: UHQ2an0/C6yPoydRl3ByjNVDpEI=
+
+Name: assets/fortress.png
+SHA1-Digest: qGwcKyzn7HeoCwKfZZntLDebzbY=
+
+Name: assets/fortress.xml
+SHA1-Digest: +l4pkBM2ernz8BJfN1QRATnnIVE=
+
+Name: assets/fps.fnt
+SHA1-Digest: Tv2+F0SbCcpiG4RCFJi+fIb3Z6o=
+
+Name: assets/fps.png
+SHA1-Digest: Bbjyw+bQCEy3YwfeJMnQPLe2UJ8=
+
+Name: assets/fu.txt
+SHA1-Digest: 57MGacNs5bQn51reg0a64Y1Jvv0=
+
+Name: assets/gatedef.xml
+SHA1-Digest: 7Huy9jlJznIng4cXpXUItJ6l+Pc=
+
+Name: assets/glory.png
+SHA1-Digest: /tSgBsK+L9b0xRV5GOR6b6mc8hE=
+
+Name: assets/glory_cn.txt
+SHA1-Digest: 0kITCbZu0MWAPOgd/zI2t9K6vEY=
+
+Name: assets/glory_en.txt
+SHA1-Digest: OswnG0qqqY5QiHBMcKdj3GJoYkI=
+
+Name: assets/glory_ja.txt
+SHA1-Digest: wkWiLKx6TI1kVkjvvE0hzBz5m2U=
+
+Name: assets/glory_tw.txt
+SHA1-Digest: /PUKALuuISWESD00i3VHGJlGxxA=
+
+Name: assets/hammer.bin
+SHA1-Digest: zjptEL2/hYrmexrzwtKHpvjB7Qg=
+
+Name: assets/hammer.png
+SHA1-Digest: 6sP+9oXyOrYOhRdx11MkrQBnydE=
+
+Name: assets/hammer.xml
+SHA1-Digest: NVBEAAZwduwjkuVBQFyTNHHbZWg=
+
+Name: assets/hammer_e.bin
+SHA1-Digest: VS2YyiIoD+th0ynfR+xiefr6flM=
+
+Name: assets/hammer_e.png
+SHA1-Digest: ysfVz54TLSX7Zf1XRHsz7Ikbqvc=
+
+Name: assets/hammer_e.xml
+SHA1-Digest: Xlk3dym2XI1gLjodf1U5d24rDck=
+
+Name: assets/helpbg.png
+SHA1-Digest: MyCe5FF6/5SiWUZa6rE83vvb/R8=
+
+Name: assets/helpbg.xml
+SHA1-Digest: sNqlbAAWT0J/rpG80s1eLIVmbGE=
+
+Name: assets/ja.lproj/InfoPlist.strings
+SHA1-Digest: NBmXjEFTz/VK2cGHogA3VMi/+3M=
+
+Name: assets/ja.lproj/Localizable.strings
+SHA1-Digest: rjNpNPNs/uTJe72C9+M1sId0zmU=
+
+Name: assets/ja.lproj/Localizable.strings.bak
+SHA1-Digest: x1b40DL4zHU7w5qoEa5FDu6G6Dk=
+
+Name: assets/knight_1.bin
+SHA1-Digest: QSBfA3MA8r16iOwW3eEQfdBw22Q=
+
+Name: assets/knight_1.png
+SHA1-Digest: DvKM1/5jHzXWV+nAP0pYPSuYNck=
+
+Name: assets/knight_1.xml
+SHA1-Digest: ZBkDcgJ7L/4ovsYpO8mXlY15uIM=
+
+Name: assets/knight_1e.bin
+SHA1-Digest: M7gO5fN3OqZhlHgi+4+1+3vv0Y8=
+
+Name: assets/knight_1e.png
+SHA1-Digest: yf3SNntX9/pXNvNovMkX8oXUZ7w=
+
+Name: assets/knight_1e.xml
+SHA1-Digest: 3PCXSW5LNraBuS3ZILeu/0iCNhs=
+
+Name: assets/knight_2.bin
+SHA1-Digest: w1BP70k5p6fESOCwXi0JweozI8I=
+
+Name: assets/knight_2.png
+SHA1-Digest: QSxjOzOLR7bS1MAHhH4FNvlsK4Q=
+
+Name: assets/knight_2.xml
+SHA1-Digest: 1enhNhq0o7p1tCL0o7fraXBkR8M=
+
+Name: assets/knight_2e.bin
+SHA1-Digest: yoCmgRO9cNl4gwOaObqhCfuRtg8=
+
+Name: assets/knight_2e.png
+SHA1-Digest: dZHJ+iFuo15t/1lEeihmosDs+U8=
+
+Name: assets/knight_2e.xml
+SHA1-Digest: MQDj44DyajzJYTNzeaJAJNajpCc=
+
+Name: assets/letterbox.png
+SHA1-Digest: ZeTiLleYzo6Vx6y1mMlSZm7tisU=
+
+Name: assets/level01.xml
+SHA1-Digest: kd7VKdp+VA9ltrdV3qbUpDGuRIc=
+
+Name: assets/level02.xml
+SHA1-Digest: 1ELZwtTCq8iZNvg/aPFMsvJ/Gxg=
+
+Name: assets/level03.xml
+SHA1-Digest: guTNC+VbtIiwMZcRY05Klwfmiwk=
+
+Name: assets/level04.xml
+SHA1-Digest: wQNNkrmnU0qScW1IekteOE/SBCs=
+
+Name: assets/level05.xml
+SHA1-Digest: R/WYMvcmH/e6zkBtxC6Au1DLwAA=
+
+Name: assets/level06.xml
+SHA1-Digest: RarBnwGVWa44Z7trvXUQ3CWQQGw=
+
+Name: assets/level07.xml
+SHA1-Digest: /q2mubxZRevOK919nEiNShTMuko=
+
+Name: assets/level08.xml
+SHA1-Digest: w+NWSRyFhIzVJUeVKr7/GWPmwcs=
+
+Name: assets/level09.xml
+SHA1-Digest: t3xM3Bf/n7un4hJExilelUIyIgU=
+
+Name: assets/level10.xml
+SHA1-Digest: EoDNKTrgO3ctsFlf4rwI52t4M1E=
+
+Name: assets/level11.xml
+SHA1-Digest: WdERcp6K6I28zrEI8pFYrEmDhts=
+
+Name: assets/level12.xml
+SHA1-Digest: jdxolhJgXMfsUVVxy+C4iOBgMw4=
+
+Name: assets/level13.xml
+SHA1-Digest: f30KVrhcCD8jmcGnZyGJBO1EGjk=
+
+Name: assets/level14.xml
+SHA1-Digest: nvDc7MJBE6zm8FwXRD7m9lh2ndw=
+
+Name: assets/loading.png
+SHA1-Digest: FeP2lDqlHpWA1AOaWg9Jwg/J18o=
+
+Name: assets/logo_hd.png
+SHA1-Digest: UNXfpXsdDi6c3kS/SKLN6bwmEOk=
+
+Name: assets/magicdef.xml
+SHA1-Digest: 0wA9/jKpn1sd57+yh8A2nrUf89M=
+
+Name: assets/mainbg-568h.png
+SHA1-Digest: VO5gTtOZ0UYm01i6e/dYNzkLJ2A=
+
+Name: assets/mainbg.png
+SHA1-Digest: LH861x7isXuOFspdLVD1HYscRpg=
+
+Name: assets/map01.map
+SHA1-Digest: vpvngnOhsnmrSdFgTsOnpAQd2NY=
+
+Name: assets/map01.xml
+SHA1-Digest: Gk7NwYtsDpk1Tlu4fiuOly6kL90=
+
+Name: assets/map02.map
+SHA1-Digest: d63Y+wjNz8Daa3J1XbRY4nu7y+E=
+
+Name: assets/map02.xml
+SHA1-Digest: 2kkBZDSAJHNxYhtiICZKh858Mv4=
+
+Name: assets/map03.map
+SHA1-Digest: oSNtoBpmfVbhl1fOv2LgUENBJLg=
+
+Name: assets/map03.xml
+SHA1-Digest: EVudMqJur7/YH1N5K/679Peqy78=
+
+Name: assets/map04.map
+SHA1-Digest: DLzXob2UHN/enPMxxylq5mwr25s=
+
+Name: assets/map04.xml
+SHA1-Digest: gHGcl/oV/ah8gEzlfoOeYPFZ1WE=
+
+Name: assets/map05.map
+SHA1-Digest: S1CwOthsLvDtg12cqVtU0RaQtHg=
+
+Name: assets/map05.xml
+SHA1-Digest: vAwG0cZ1is4fzU+nBk58OV1wAt4=
+
+Name: assets/map06.map
+SHA1-Digest: gFsELftepme+Ct2aKlzC+umbGmk=
+
+Name: assets/map06.xml
+SHA1-Digest: 1DoEIVEb0q0N2LdZctJOVPFVkTg=
+
+Name: assets/map07.map
+SHA1-Digest: XNDKoX/P441vMDtLuwd/Xki0Hkc=
+
+Name: assets/map07.xml
+SHA1-Digest: BOGcRvxaOTGvZHNObm+LW9O7soA=
+
+Name: assets/map08.map
+SHA1-Digest: 9g2dc4z2vncY34kI1lsNmPQm/1w=
+
+Name: assets/map08.xml
+SHA1-Digest: QpE7Lcu4CBFMwzWthg6tYvE+uYY=
+
+Name: assets/map09.map
+SHA1-Digest: WfY7QegwmMuPxZO1syiB3jgW5gc=
+
+Name: assets/map09.xml
+SHA1-Digest: Sv9m7OpS0g9exmcfDxY1tQUMsMM=
+
+Name: assets/map10.map
+SHA1-Digest: dBkA1g0Oytqc3fJhWSoU0fKxgZo=
+
+Name: assets/map10.xml
+SHA1-Digest: 6z7RT7dwRSWczzbi15MSmlAk0J4=
+
+Name: assets/map11.map
+SHA1-Digest: 4hoDOy0Erqk1lenuRxS1C945ozY=
+
+Name: assets/map11.xml
+SHA1-Digest: RaswVNVTQ7BtFBFwj1bbwMbLQlg=
+
+Name: assets/map12.map
+SHA1-Digest: MYoO1jJxNSxYA8mmF7J5qIri7Ao=
+
+Name: assets/map12.xml
+SHA1-Digest: BKAf8HCmISEOf8+GdoJqejWQClU=
+
+Name: assets/map13.map
+SHA1-Digest: CE2KZ/Wy03WQieeZ6/CeEmYFXIU=
+
+Name: assets/map13.xml
+SHA1-Digest: MYG49hPUd2IJVcZFiW57fStHocc=
+
+Name: assets/map14.map
+SHA1-Digest: 2fvH5VLEjQCLUW5vhQHz++qserk=
+
+Name: assets/map14.xml
+SHA1-Digest: YoNzTWvycYsym6j80t9JXCgd1nk=
+
+Name: assets/map_sample.xml
+SHA1-Digest: ooUlYmIqhY/yVlgKrkyqNdsEmpg=
+
+Name: assets/motiondef.xml
+SHA1-Digest: 17GVk4mWdORfvqUKsgg9Q+XgZIM=
+
+Name: assets/mui_cn_hd.png
+SHA1-Digest: migQ0Kfgv0cjftSM8zwythnFDDo=
+
+Name: assets/mui_cn_hd.xml
+SHA1-Digest: zfMMTByd1izSDE050ArDbsVKlP4=
+
+Name: assets/mui_en.png
+SHA1-Digest: WV+FWiyyTrTu/TUQ/sGVj3L6nGU=
+
+Name: assets/mui_en_hd.xml
+SHA1-Digest: DsoEqR7jqKFGLTZYi4+DdU333k0=
+
+Name: assets/mui_ja.png
+SHA1-Digest: yQNo1sg1cFDQlfehLsq8ju3FY+o=
+
+Name: assets/mui_ja_hd.xml
+SHA1-Digest: pO4JXLh5NrNSsyS5V7x+V5E3H7g=
+
+Name: assets/mui_tw.png
+SHA1-Digest: gUaSLIvjdzMNMCsu48RRztvOYNY=
+
+Name: assets/mui_tw_hd.xml
+SHA1-Digest: +WD2Xv1Y64n0PARHnOixFQ+aoJo=
+
+Name: assets/obj.png
+SHA1-Digest: v0WGgLAE3qw2eSWN2M7HYD3jpMo=
+
+Name: assets/obj.xml
+SHA1-Digest: s8ldjnmo88iVcY1X0Fk/Y3N1L1k=
+
+Name: assets/optionsbg-568h.png
+SHA1-Digest: LZUEUdwp+su+K5LlzWVS7rVFNeY=
+
+Name: assets/optionsbg.png
+SHA1-Digest: yiIsLV99tTty1gGpQmZf+SylLGo=
+
+Name: assets/ourking.bin
+SHA1-Digest: 6f9KDfXseVEkfYOResqBomTHjFE=
+
+Name: assets/ourking.png
+SHA1-Digest: 8a0Rnjc4/kH1ZKFU3AzwdPk+9Xg=
+
+Name: assets/ourking.xml
+SHA1-Digest: hbqXI3u0ITXRMt7WemAIvgp2VrE=
+
+Name: assets/resultbg-568h.png
+SHA1-Digest: VjPLCUIcx8vhZsLXRntCBox5HGU=
+
+Name: assets/resultbg.png
+SHA1-Digest: WugO+uOM+wGOYbNIBfa5y79rFEk=
+
+Name: assets/royalguard.bin
+SHA1-Digest: 7g3liSFwaI8bDNnD08AzzW8vUk8=
+
+Name: assets/royalguard.png
+SHA1-Digest: wjPT5O5Y7KzuCLy/Uup7qvky7vQ=
+
+Name: assets/royalguard.xml
+SHA1-Digest: CcrG+Z5PPYB7xYnFAxZ4BB/y04I=
+
+Name: assets/royalguard_a.bin
+SHA1-Digest: wl20ltGZ68hLAYS+ANXER8MS+iw=
+
+Name: assets/royalguard_a.png
+SHA1-Digest: WlMoX6OfCb1Ca+UAPI6dgpXaxT8=
+
+Name: assets/royalguard_a.xml
+SHA1-Digest: EnoOqJdyYWEuPJHzmplMY2jYiOI=
+
+Name: assets/royalguard_e.bin
+SHA1-Digest: Do05iAB2mzbLF4DefHd0fklLrNw=
+
+Name: assets/royalguard_e.png
+SHA1-Digest: ytmUpMrtdn4b5VH5jR/vyIU/ubc=
+
+Name: assets/royalguard_e.xml
+SHA1-Digest: AsS5jq+0tdMRgDTqPfjZog4Vh6U=
+
+Name: assets/savage_1e.bin
+SHA1-Digest: O1qd6KlVzpjNzKH7sM5h8d8YGAA=
+
+Name: assets/savage_1e.png
+SHA1-Digest: vO189IkH7ZV+lrnqkO9p4xRbvZM=
+
+Name: assets/savage_1e.xml
+SHA1-Digest: eSJCltuDVXTGtDRQ2dGYw0hq7/4=
+
+Name: assets/savage_2e.bin
+SHA1-Digest: Pl++t6mIY+k1E07k90Jcn9mqxW0=
+
+Name: assets/savage_2e.png
+SHA1-Digest: aW/jg0iPicG6mGn2RuZga52UgNs=
+
+Name: assets/savage_2e.xml
+SHA1-Digest: pA/XNHw0V6mqznL0zSbr4pRI/vs=
+
+Name: assets/se_arrow.wav
+SHA1-Digest: 6CPD+5XUpwyLUWX8WBaHQQAnSWE=
+
+Name: assets/se_arrow_d.wav
+SHA1-Digest: HWZ3ap4oMHP/rzxSlT6dkT54GpM=
+
+Name: assets/se_ax.wav
+SHA1-Digest: uly7w9fqt4y3ewYn8LBIZc9Ny6o=
+
+Name: assets/se_axe_d.wav
+SHA1-Digest: EComyt45rF1ZvlBeElt0T9gAlsA=
+
+Name: assets/se_btn.wav
+SHA1-Digest: aARskE5/DN3LvpxpmDardMF2prM=
+
+Name: assets/se_build.wav
+SHA1-Digest: Nwc5Vl6QJvMmOaAy1UGGMFmy2jY=
+
+Name: assets/se_burning.wav
+SHA1-Digest: kwfj3QS/IPOOp+b7TOBYH+rrZe4=
+
+Name: assets/se_death1.wav
+SHA1-Digest: zZtIyb/TgZyEli7G8+JvdIlImnI=
+
+Name: assets/se_death2.wav
+SHA1-Digest: ix3p0Doi3nfki2VxVvTCHRtQeWY=
+
+Name: assets/se_death3.wav
+SHA1-Digest: ohithiR9Jcx24FosdX3DWkTcKrM=
+
+Name: assets/se_death4.wav
+SHA1-Digest: sTfWotfqCXpP+e5h+pszZzaYMV0=
+
+Name: assets/se_destroy.wav
+SHA1-Digest: lLRKsJdRDOvp9zXATO59ZvHwYws=
+
+Name: assets/se_draft.wav
+SHA1-Digest: 7w2ySblpieWbWyp5FD3cewWRb4A=
+
+Name: assets/se_fire.wav
+SHA1-Digest: VMMxetcuyNS2mUD1gS1RzpQALuw=
+
+Name: assets/se_fireshoot.wav
+SHA1-Digest: hYzn5N40TQR65DA53kXcD9L9vPA=
+
+Name: assets/se_heal.wav
+SHA1-Digest: 2Kr8gEW4O1ps6B7Q4ieC90SzEh8=
+
+Name: assets/se_horn.wav
+SHA1-Digest: JApB8dqLjdmRrhnLbgI7ZxN4svE=
+
+Name: assets/se_ice.wav
+SHA1-Digest: ooa29u87uia8VT3S55J8Ej+VKgk=
+
+Name: assets/se_ram.wav
+SHA1-Digest: 5QTS7ANs0i8k3v0zXo52D7YINvE=
+
+Name: assets/se_repair.wav
+SHA1-Digest: NvpAhL1hQ5VJmfmHLTjLE0IlP9o=
+
+Name: assets/se_selunit.wav
+SHA1-Digest: msfhixSHSEEg2sCXgo84CiIZXds=
+
+Name: assets/se_spear.wav
+SHA1-Digest: NSyd1gkT7y7+9tN8bR6Vteo5Ol4=
+
+Name: assets/se_spear_d.wav
+SHA1-Digest: y6W8hpAcuF467cbt4cMfjCbRbZw=
+
+Name: assets/se_startburn.wav
+SHA1-Digest: hGhg1MeQupcwfPctWSVJoTPA0D4=
+
+Name: assets/se_stoneshoot.wav
+SHA1-Digest: zyhj0/Y70bP71QFdHzlZJLudrjc=
+
+Name: assets/se_sword.wav
+SHA1-Digest: hYGIlFocS9EQ4fspEdwSkKNxtu0=
+
+Name: assets/se_sword_d.wav
+SHA1-Digest: tcJfwszv5h1DpysV3zlHAv7Twws=
+
+Name: assets/se_upgrade.wav
+SHA1-Digest: syRzFgW1cI6KPaJ8GkJGZVJjveQ=
+
+Name: assets/se_wrong.wav
+SHA1-Digest: ct2zPxJ25qAFiAhmq2EyxBkAquw=
+
+Name: assets/shadow.png
+SHA1-Digest: tcOmDqf3CrbCSPnnE+/c2XDsrTM=
+
+Name: assets/shadow.xml
+SHA1-Digest: CrqzUCy/AvsZ1dQrXxfqSjwPW5E=
+
+Name: assets/slave_a.bin
+SHA1-Digest: zfJylWOQXzBOiKLsl+qXzx2Jujk=
+
+Name: assets/slave_a.png
+SHA1-Digest: IdddZ/v7pGgQUB5G0zGFXrgm+I0=
+
+Name: assets/slave_a.xml
+SHA1-Digest: lopmtBXiR3IRT9/+cKk9wTDGt8w=
+
+Name: assets/spearman_1.bin
+SHA1-Digest: y7L+uMUMmNcJ92CWQul4OuJPt6A=
+
+Name: assets/spearman_1.png
+SHA1-Digest: SJl7xI4vrOcUPFAT3a2h6EVprHE=
+
+Name: assets/spearman_1.xml
+SHA1-Digest: c6stKa+cZtAiqAdHDFbkhkwDSwU=
+
+Name: assets/spearman_1a.bin
+SHA1-Digest: vqf1wXjoSoi3MIY23pqVR4+qesw=
+
+Name: assets/spearman_1a.png
+SHA1-Digest: GuaFA3mU1NLYBS8GcBHGo87Euto=
+
+Name: assets/spearman_1a.xml
+SHA1-Digest: /1TIM0GaqjOZ8wwcM7Vj/UVELx4=
+
+Name: assets/spearman_1e.bin
+SHA1-Digest: aPCp/Lc0N+QPawoCQx4bYEnn12o=
+
+Name: assets/spearman_1e.png
+SHA1-Digest: uBRDnAbuV6vR2X0n19xVuhaLOjk=
+
+Name: assets/spearman_1e.xml
+SHA1-Digest: SZ/Y6QwTe+/Sw+4N8TTlrXVqfw0=
+
+Name: assets/spearman_2.bin
+SHA1-Digest: p2XVwPUDNk8nIrlVxeszqDLfdHc=
+
+Name: assets/spearman_2.png
+SHA1-Digest: TIqiameFaG66IWIYR+wlZ5LnnmM=
+
+Name: assets/spearman_2.xml
+SHA1-Digest: PpiFZs/QRSED1PAJO/wgO306ndI=
+
+Name: assets/spearman_2e.bin
+SHA1-Digest: WSf2TwyeW3Ehatw1LWlE1B+D/nI=
+
+Name: assets/spearman_2e.png
+SHA1-Digest: TsJ7sUmCR873l1GpDPL1uK2w5VE=
+
+Name: assets/spearman_2e.xml
+SHA1-Digest: kN1UP7eawz8BGudQxynsw1ClGE8=
+
+Name: assets/spearman_3.bin
+SHA1-Digest: FWODoU/esl3X8bSZvZH7ly3jgZE=
+
+Name: assets/spearman_3.png
+SHA1-Digest: 3+J9vqXl0L31AIaNo687nAwgYgY=
+
+Name: assets/spearman_3.xml
+SHA1-Digest: NboSFOnPJJeOf9OaVFl3h5hsd6Y=
+
+Name: assets/spearman_3e.bin
+SHA1-Digest: 7ahnr2LjjR+Wtk8TPUDFPEG4+90=
+
+Name: assets/spearman_3e.png
+SHA1-Digest: gwadw6dH5CuY6i2nTRyGn/HN6rk=
+
+Name: assets/spearman_3e.xml
+SHA1-Digest: n5/Yydp6KdXV1/GKB9b6eYt7P0g=
+
+Name: assets/story01_cn.txt
+SHA1-Digest: xjvTdgYowsBT63w7F2BkNgIYRDw=
+
+Name: assets/story01_en.txt
+SHA1-Digest: V9bdCkCIu3kzSRg8I/PO1WY9stg=
+
+Name: assets/story01_ja.txt
+SHA1-Digest: J5eyq+tWy6yzITAhXn4ABQUJ/Rs=
+
+Name: assets/story01_tw.txt
+SHA1-Digest: qIF/gVHE1hwnjNxDIf1etOniX+s=
+
+Name: assets/story02_cn.txt
+SHA1-Digest: jGqHYTzM9d+4syQ5uqOotnNRpVM=
+
+Name: assets/story02_en.txt
+SHA1-Digest: yeWHpD/02N3uPFYJkuPg0pjlZZY=
+
+Name: assets/story02_ja.txt
+SHA1-Digest: XiuqYxvZGML4bfZptI7Tciuwfiw=
+
+Name: assets/story02_tw.txt
+SHA1-Digest: 3SYHbtmXiA2x825KlqQBVhih/yA=
+
+Name: assets/story03_cn.txt
+SHA1-Digest: EoaPohyDz8CTW+92nptjqE5Qt/8=
+
+Name: assets/story03_en.txt
+SHA1-Digest: 8qQxuWsVctsdpjs5EZ1hmh2joRw=
+
+Name: assets/story03_ja.txt
+SHA1-Digest: DpE3P9Vsxy9xBAA+7czEjWe7+TY=
+
+Name: assets/story03_tw.txt
+SHA1-Digest: eSjOIt3jt80HbrbqNqLR0rpPFIc=
+
+Name: assets/story04_cn.txt
+SHA1-Digest: RlX81bZb6Fni4SesP4GQfy7ma98=
+
+Name: assets/story04_en.txt
+SHA1-Digest: jbdzpOmcKzgpsjWKsEW2Yg53SP0=
+
+Name: assets/story04_ja.txt
+SHA1-Digest: ckjG56bL2xlbgLBo1xbS+lnCdlI=
+
+Name: assets/story04_tw.txt
+SHA1-Digest: nOsaFPojk/g8OhEmcspvN9kbVdw=
+
+Name: assets/story05_cn.txt
+SHA1-Digest: SZqbgZXwYzJ+3RiuGuPhe0T/3XU=
+
+Name: assets/story05_en.txt
+SHA1-Digest: U/4aDBhNSk2Wn28aChxBjUIVcZc=
+
+Name: assets/story05_ja.txt
+SHA1-Digest: QCH6GJL6WRoaBKKtjOvXbX3C8jU=
+
+Name: assets/story05_tw.txt
+SHA1-Digest: 79LgJ+OLhIgwU2PxC+jjnoQZFEY=
+
+Name: assets/story06_cn.txt
+SHA1-Digest: tvPdZTkNAxEg97Hr2a/a8aY7zS4=
+
+Name: assets/story06_en.txt
+SHA1-Digest: KoV9VwBRINZ/ln9dPkvhIY10RXI=
+
+Name: assets/story06_ja.txt
+SHA1-Digest: WeMxmD0pIC0fLwKvuikFgqqeX4w=
+
+Name: assets/story06_tw.txt
+SHA1-Digest: 1ZTvYXfQnEVwtyjSFdAtsjCGksQ=
+
+Name: assets/story07_cn.txt
+SHA1-Digest: 4C2vsq/S09+TuU0Y/2SW0JSl3vg=
+
+Name: assets/story07_en.txt
+SHA1-Digest: 9chvkF3LglJtwy4HtpYilG+bbn4=
+
+Name: assets/story07_ja.txt
+SHA1-Digest: n2Di3dS1LqS5SoMqu7elb24nSFs=
+
+Name: assets/story07_tw.txt
+SHA1-Digest: QmKsYWwbHbf7blxN1KF3IJlXuhE=
+
+Name: assets/story08_cn.txt
+SHA1-Digest: dEipWbHCfespocvkIdhDCdfefDI=
+
+Name: assets/story08_en.txt
+SHA1-Digest: /yvd/wvVMZrHzAkesboFjvXK8Z0=
+
+Name: assets/story08_ja.txt
+SHA1-Digest: iHbxhirvUzUIJZ89FS+ZYrCBNKM=
+
+Name: assets/story08_tw.txt
+SHA1-Digest: ymnKMq7aRZ32PeP/vZjMGDJDOG8=
+
+Name: assets/story09_cn.txt
+SHA1-Digest: NxQtlvgSDO5MjsoPHJ/KccYe+CI=
+
+Name: assets/story09_en.txt
+SHA1-Digest: /sT0LBkbyc1SoyYBq3Js5WtPyW8=
+
+Name: assets/story09_ja.txt
+SHA1-Digest: YJnhHi7xKjm4oPpCLXoAE6TmxtM=
+
+Name: assets/story09_tw.txt
+SHA1-Digest: enRo4aJLdRkMLLruGXsyZK4Jgvs=
+
+Name: assets/story10_cn.txt
+SHA1-Digest: v8esgTOZZ/Lwc1ASZe9Q3z+lios=
+
+Name: assets/story10_en.txt
+SHA1-Digest: r3A4pZtY49gwwTawtD/AL5P73sI=
+
+Name: assets/story10_ja.txt
+SHA1-Digest: YKTNlDFeG1tZoAm9znc21Pn1QTQ=
+
+Name: assets/story10_tw.txt
+SHA1-Digest: tCFvKwefdLUAgHo39Pw1FgQEnII=
+
+Name: assets/story_01.png
+SHA1-Digest: DFzL2A9E7qzB/tUghFjToToMHQQ=
+
+Name: assets/story_02.png
+SHA1-Digest: t3Tp39Iv6zfcEnTyfmFaIiOVnn8=
+
+Name: assets/story_03.png
+SHA1-Digest: EV0/ZtZHx3w9xQRaK8WHK1HKx0Y=
+
+Name: assets/story_04.png
+SHA1-Digest: PNSWaZKsXjSTkBpzok1GUzwH8Ss=
+
+Name: assets/story_05.png
+SHA1-Digest: uwxRojWVzBPjOjAmweE+SnBjseM=
+
+Name: assets/story_06.png
+SHA1-Digest: Txse0wWyRW3Wa3sDok+zpmYzD+c=
+
+Name: assets/story_07.png
+SHA1-Digest: Y52IEkGkES3D2vaDpKS4/piwjXg=
+
+Name: assets/story_08.png
+SHA1-Digest: tg5PC9MqlzypD5ru33nO3spDkD8=
+
+Name: assets/story_09.png
+SHA1-Digest: B1yv78zVuBLN+qvMBsxWWzyNgLs=
+
+Name: assets/story_10.png
+SHA1-Digest: puS3SPqv0cpeKgOuFP2D2o5qD50=
+
+Name: assets/storydef.xml
+SHA1-Digest: 1vbPwF78iCBEAWCMgJBgl7k9M2Q=
+
+Name: assets/stringtable_cn.xml
+SHA1-Digest: RRDwTXcvnKoVzsns27Y1pj34IVU=
+
+Name: assets/stringtable_en.xml
+SHA1-Digest: YuZr+WWtdbH0cXeRNR1ClNIpjqk=
+
+Name: assets/stringtable_ja.xml
+SHA1-Digest: ho5AaGz+ONzAvqfhEBj2KnFkpmg=
+
+Name: assets/stringtable_tw.xml
+SHA1-Digest: bN/wYel1EoLYBx0I3lhLp2qZSy8=
+
+Name: assets/swordsman_1.bin
+SHA1-Digest: MqHSYR5X6zK1V8mc4x04CJ0DUYk=
+
+Name: assets/swordsman_1.png
+SHA1-Digest: YjJIPqgkrKK1HXzARMGS8jzjlbk=
+
+Name: assets/swordsman_1.xml
+SHA1-Digest: Vu51CM7cLKKsFrnj5jQcw9SurFM=
+
+Name: assets/swordsman_1a.bin
+SHA1-Digest: sJtGtmVsmK2TS5gQlpWpiVFbdmA=
+
+Name: assets/swordsman_1a.png
+SHA1-Digest: yuwO7qPZxSXrq91U/I4jW2Zym0I=
+
+Name: assets/swordsman_1a.xml
+SHA1-Digest: Jj1tYIUJLdH66TyX7d/dz0+UoDc=
+
+Name: assets/swordsman_1e.bin
+SHA1-Digest: aLV6RAbQd4pxxL2qWiGDa++LO5o=
+
+Name: assets/swordsman_1e.png
+SHA1-Digest: eRzV83hafgO+NaTAB35ByTaawXQ=
+
+Name: assets/swordsman_1e.xml
+SHA1-Digest: xO5pRKCJBJoFlBHKPjpH4jioQzI=
+
+Name: assets/swordsman_2.bin
+SHA1-Digest: pXHnIlM82pDpT3EPNIvJjVtW9K8=
+
+Name: assets/swordsman_2.png
+SHA1-Digest: ji+otG2+F8QM+6aS2yBIxgSzXNs=
+
+Name: assets/swordsman_2.xml
+SHA1-Digest: SiQdNcItagPkofhE7yuFLKjByOk=
+
+Name: assets/swordsman_2e.bin
+SHA1-Digest: UzNUBcUokankjQBV3ia0/WtD0qk=
+
+Name: assets/swordsman_2e.png
+SHA1-Digest: 5LjELANkzMZUQDRUT2BOYZJLDRk=
+
+Name: assets/swordsman_2e.xml
+SHA1-Digest: bG6wdQTVHn1hS1Y3YqdB/4swVSI=
+
+Name: assets/swordsman_3.bin
+SHA1-Digest: X2E8JbDH6Yzqt7RpNvPGmjULhS8=
+
+Name: assets/swordsman_3.png
+SHA1-Digest: Sxzumoq1kEtNCo/t1LYwYurH5RA=
+
+Name: assets/swordsman_3.xml
+SHA1-Digest: UG0YkQZMS09LF2lkngP6exPOQ4s=
+
+Name: assets/swordsman_3e.bin
+SHA1-Digest: TFCsWlziYZA9pR7VGqxpYQ5jI0I=
+
+Name: assets/swordsman_3e.png
+SHA1-Digest: t4UTf3FVurvz58qS4rRAY9/O+W0=
+
+Name: assets/swordsman_3e.xml
+SHA1-Digest: jJ1Wh/rqL4Ved2HCli9F8FoEz6c=
+
+Name: assets/tacticslevel_1cn.png
+SHA1-Digest: RXnZei/MzamFqINra4RfSF4faHI=
+
+Name: assets/tacticslevel_1en.png
+SHA1-Digest: Sd8HXFivG7iXdx5qwFnKIBUUETc=
+
+Name: assets/tacticslevel_1ja.png
+SHA1-Digest: A+eN8mLrhKRJR5uXl/rBGN8t7V4=
+
+Name: assets/tacticslevel_1tw.png
+SHA1-Digest: deWczW1jQehnaWLqMIzSHKYJhiM=
+
+Name: assets/tacticslevel_2cn.png
+SHA1-Digest: onV2wBhGfV7Zqi7HF8DJiBZ4gno=
+
+Name: assets/tacticslevel_2en.png
+SHA1-Digest: dvTOH7rnGxx/gwv5Z0fZekUP/us=
+
+Name: assets/tacticslevel_2ja.png
+SHA1-Digest: 8PVSTpQqvknYPaOPJj9EvKC7UYU=
+
+Name: assets/tacticslevel_2tw.png
+SHA1-Digest: GGFpG65OOObJ3nPx2KYIQ/ca5ZA=
+
+Name: assets/tacticslevel_3cn.png
+SHA1-Digest: J5SKkejQpN1rI8Vp4gKqqisaxOQ=
+
+Name: assets/tacticslevel_3en.png
+SHA1-Digest: mEOxRwn6Qs7vsCw2aTIxct60Q2s=
+
+Name: assets/tacticslevel_3ja.png
+SHA1-Digest: Emn06tNiL1xnOpHtaLacJKpMzI4=
+
+Name: assets/tacticslevel_3tw.png
+SHA1-Digest: 3rhIb5wTi2G+URSNkOjs/a03oec=
+
+Name: assets/tacticslevel_4cn.png
+SHA1-Digest: s6xVjRB/rimIIKFMpYLbv0vE8D4=
+
+Name: assets/tacticslevel_4en.png
+SHA1-Digest: WVR5+8hPZe6yGNX/qM68CWUJDw4=
+
+Name: assets/tacticslevel_4ja.png
+SHA1-Digest: T4mzEdZL2nL6gbkqi5SOiIOiqxU=
+
+Name: assets/tacticslevel_4tw.png
+SHA1-Digest: uNq81cMdOIx2zAi2NHqVXQBOj8c=
+
+Name: assets/tacticslevel_cn.png
+SHA1-Digest: lmJwftBY28Ks94/TK+3cxYf5Eyk=
+
+Name: assets/tacticslevel_en.png
+SHA1-Digest: 4aYleDsRznk4gHMfeKduv+hdQwQ=
+
+Name: assets/tacticslevel_ja.png
+SHA1-Digest: Rz2qJe1Dt4P38vnZT6ceQfqoFWg=
+
+Name: assets/tacticslevel_tw.png
+SHA1-Digest: qbBfMeqpjOHYJViCvXlHHDytkcs=
+
+Name: assets/title.png
+SHA1-Digest: IF8iUF7I3oUTOPf71v4Uv+HLVzY=
+
+Name: assets/title.xml
+SHA1-Digest: 2zQfqRJ7zWjhW4LBGN7qhwAvGF8=
+
+Name: assets/title_hd.png
+SHA1-Digest: HvyZgZ6oqCfraxenvWZxjGgtPR0=
+
+Name: assets/title_hd.xml
+SHA1-Digest: DVcLGwJi+mBZdcGH+IEHFq6Vlxg=
+
+Name: assets/towerdef.xml
+SHA1-Digest: jfubYMkR5Fr53SFOhK1/rSOnSCQ=
+
+Name: assets/trebuchet_1.bin
+SHA1-Digest: 4dcLbcCJiGVvLWX9nTUQqlF5wnU=
+
+Name: assets/trebuchet_1.png
+SHA1-Digest: OQ+Gg1eHy5DjwKiYPAJuYLhd/Xk=
+
+Name: assets/trebuchet_1.xml
+SHA1-Digest: TZs+6f0vRRVO36Wwt/imOSaOWt8=
+
+Name: assets/trebuchet_2.bin
+SHA1-Digest: v204Ac7usi0bRtV1ItLdgVvPv9M=
+
+Name: assets/trebuchet_2.png
+SHA1-Digest: +o7yJuS5HxpCGCZ00zJesyCwJc4=
+
+Name: assets/trebuchet_2.xml
+SHA1-Digest: 8B90oujKrVmvbWvkFkCKquOsMHQ=
+
+Name: assets/ui.png
+SHA1-Digest: l3HF2YwS1GqNuqWUc0tXH7s4jlY=
+
+Name: assets/ui.xml
+SHA1-Digest: cnGqcE7d41vVqdC4d/qmQt3Om5w=
+
+Name: assets/ui2.png
+SHA1-Digest: 89vCbz614dktQQnEG/WdVpPXrhI=
+
+Name: assets/ui2.xml
+SHA1-Digest: Jtu9ZeMZC9Td4NyEMw98jXEfWNA=
+
+Name: assets/ui_hd.png
+SHA1-Digest: 1c4cESSZTyqo5jUuo0rrjhDG+V8=
+
+Name: assets/ui_hd.xml
+SHA1-Digest: n6C7QmlEaSKwiE1w5gJBbpFpagQ=
+
+Name: assets/uinum.png
+SHA1-Digest: 0t+EbBntKXOVwHRpFb6YaUrYhqA=
+
+Name: assets/uinum.xml
+SHA1-Digest: KdVfruZluyaRM9JszJS3cUEKNI0=
+
+Name: assets/uinum_hd.png
+SHA1-Digest: Io965BhsH732bm5QkqV/TjVpveM=
+
+Name: assets/uinum_hd.xml
+SHA1-Digest: o+OqIw0AtfBn9YW3wdtB6HnKquA=
+
+Name: assets/uioptions.png
+SHA1-Digest: QsHr24HomKCU7ufOxQV8neq1aj8=
+
+Name: assets/uioptions.xml
+SHA1-Digest: 96XKfU63hFE+78CIOdGxY/CxipM=
+
+Name: assets/unitdef.xml
+SHA1-Digest: KpWgjZodRzBJzTxUw7lCoX+uwoA=
+
+Name: assets/unlock.png
+SHA1-Digest: 70Z9S2YnLI+6iow1qS2O65yzH6Q=
+
+Name: assets/upgrade_back1.png
+SHA1-Digest: HHFcZ/qia8HmEeNenfXdoLLQqgg=
+
+Name: assets/upgrade_back2.png
+SHA1-Digest: uvbu1bzmme3YZb+/ALSSs5Af/Yk=
+
+Name: assets/upgrade_back3.png
+SHA1-Digest: v6QRkxgBbF/RMhPR+i8+5G9FJ8I=
+
+Name: assets/upgradebg-568h.png
+SHA1-Digest: mLGzZQ40Wd1qQ8nRK6aSz6rQk0Q=
+
+Name: assets/upgradebg.png
+SHA1-Digest: P+CLX/DRIsy7/xj8ebdrk/gkqvE=
+
+Name: assets/upgradedef.xml
+SHA1-Digest: BfzAvmnHmIF1R4a1sEd8YeUJUFc=
+
+Name: assets/zh_CN.lproj/InfoPlist.strings
+SHA1-Digest: +ARn+1EBcJE0uuostM0bz0Vx0fA=
+
+Name: assets/zh_CN.lproj/Localizable.strings
+SHA1-Digest: bfA4Usxp2YV5PI4xWAZSl8n3fJc=
+
+Name: assets/zh_TW.lproj/InfoPlist.strings
+SHA1-Digest: RQyteagh2MxnyZ7QYKYnMvGOixM=
+
+Name: assets/zh_TW.lproj/Localizable.strings
+SHA1-Digest: jyiLTgHePbCoMD8qs3BMNZhM+RY=
+
+Name: assets/zh_TW.lproj/Localizable.strings.bak
+SHA1-Digest: J52YuIrBeGXquMdjxeGmT5OH3NA=
+
+Name: billing.properties
+SHA1-Digest: YTcPUn+T58OeDa0q2WxWvJiqrws=
+
+Name: classes.dex
+SHA1-Digest: ZcthyB4IGOqO1VGtXbqi6uLI+5I=
+
+Name: javax/annotation/CheckForNull.java
+SHA1-Digest: LWn4KzHY3um4N633+gYAeQ2RYvE=
+
+Name: javax/annotation/CheckForSigned.java
+SHA1-Digest: Dpjy+K585RK5JneLg/1JS9Dal6E=
+
+Name: javax/annotation/CheckReturnValue.java
+SHA1-Digest: Wa1g/kqbSks+zdMwoVNDBLLUa00=
+
+Name: javax/annotation/Detainted.java
+SHA1-Digest: DM3yqh6Ax7WHNqZcH9Ls7EqCm00=
+
+Name: javax/annotation/MatchesPattern.java
+SHA1-Digest: aKpvm1vsxLdCyf/OsEx7pb5ah/c=
+
+Name: javax/annotation/Nonnegative.java
+SHA1-Digest: J1gpoMuBpWaOxr8ZODs10emJCks=
+
+Name: javax/annotation/Nonnull.java
+SHA1-Digest: kR3/GO1jqKKda+1g5zFijJlYHJg=
+
+Name: javax/annotation/Nullable.java
+SHA1-Digest: FZvozKtQE3iepeny3jdzvvKtaZg=
+
+Name: javax/annotation/OverridingMethodsMustInvokeSuper.java
+SHA1-Digest: RD/5gEYCZyIB7/8zLAaM080wUhQ=
+
+Name: javax/annotation/ParametersAreNonnullByDefault.java
+SHA1-Digest: UqCqb6SAbtXxFT7NiQEUn+o3iIc=
+
+Name: javax/annotation/ParametersAreNullableByDefault.java
+SHA1-Digest: VGK06sV94UqjQn/BnP4L2eshtAs=
+
+Name: javax/annotation/PropertyKey.java
+SHA1-Digest: W+tguwlUBDVg/ihq9H1KYt5TTnA=
+
+Name: javax/annotation/RegEx.java
+SHA1-Digest: sWdX7miTiHWn7HZ4D0Kxq9RS7Do=
+
+Name: javax/annotation/Signed.java
+SHA1-Digest: 0qcJz0qZBE0cDZdCuLVpBk/1Jmw=
+
+Name: javax/annotation/Syntax.java
+SHA1-Digest: FCBp1PMcZf+dR+dR8svMay9tTSE=
+
+Name: javax/annotation/Tainted.java
+SHA1-Digest: ZsekM5PQ/7Q64I0hFude5J/7IL0=
+
+Name: javax/annotation/Untainted.java
+SHA1-Digest: MiNeCY2Mt6V3T32V2IyVkcRo6+A=
+
+Name: javax/annotation/WillClose.java
+SHA1-Digest: ULatEfxBG7hpSZumzN9Bcp0MqrM=
+
+Name: javax/annotation/WillCloseWhenClosed.java
+SHA1-Digest: 8Am3ZGCK5qAdO8d3roumYpmPvEY=
+
+Name: javax/annotation/WillNotClose.java
+SHA1-Digest: kMXFtXy/TUNjjQERCDKgT06KQsA=
+
+Name: javax/annotation/concurrent/GuardedBy.java
+SHA1-Digest: YT8Y7v2MJpQXxjROIyVzKbVYoj0=
+
+Name: javax/annotation/concurrent/Immutable.java
+SHA1-Digest: zmxB+o+M+RGofs4tPYmP20OP8vo=
+
+Name: javax/annotation/concurrent/NotThreadSafe.java
+SHA1-Digest: kLBEk+q0peatDFPq/mPQ1buYwtM=
+
+Name: javax/annotation/concurrent/ThreadSafe.java
+SHA1-Digest: GGatf2mWWS2VQgnhNoRvhK9PLU8=
+
+Name: javax/annotation/meta/Exclusive.java
+SHA1-Digest: dRI8OzCMQ5HCD7+ym7MGkQWGA88=
+
+Name: javax/annotation/meta/Exhaustive.java
+SHA1-Digest: JmHNhPt/1hrXw2lvnIcEtWEc6pk=
+
+Name: javax/annotation/meta/TypeQualifier.java
+SHA1-Digest: 2JhWi0TJreL2G630O4EaJAMmDxs=
+
+Name: javax/annotation/meta/TypeQualifierDefault.java
+SHA1-Digest: SjastLEz7ewcEB0XIZdB3tmhf+Q=
+
+Name: javax/annotation/meta/TypeQualifierNickname.java
+SHA1-Digest: dm0VjWYywZ5E1mnbnrn2Sderlrs=
+
+Name: javax/annotation/meta/TypeQualifierValidator.java
+SHA1-Digest: yT4v1p3YpY6R6gpumkgxKfaELLQ=
+
+Name: javax/annotation/meta/When.java
+SHA1-Digest: /xOOpyafNxy431VHKRTeFP3Pxd8=
+
+Name: lib/arm64-v8a/libfortress-under-siege.so
+SHA1-Digest: yWYAeOeLi0iQ96nrHQwO94M5s1s=
+
+Name: lib/armeabi-v7a/libfortress-under-siege.so
+SHA1-Digest: 6nTob/Dz75aYoZXh37I4AJWjpvM=
+
+Name: lib/armeabi/libfortress-under-siege.so
+SHA1-Digest: 93OALb5o4fizhvXapXkwuEA6Xf4=
+
+Name: lib/x86/libfortress-under-siege.so
+SHA1-Digest: TOZOGI30cfm32b65GeP9l8tAwd4=
+
+Name: lib/x86_64/libfortress-under-siege.so
+SHA1-Digest: odlbj0Kx8QDH7Jmrm/t9TKS7Tq0=
+
+Name: res/anim/abc_fade_in.xml
+SHA1-Digest: 5S5xj8/vR5FgWjfKY+I5I1tVXkU=
+
+Name: res/anim/abc_fade_out.xml
+SHA1-Digest: SLa9wb+Yz9NC5RLkywoRBeP03RQ=
+
+Name: res/anim/abc_grow_fade_in_from_bottom.xml
+SHA1-Digest: LPtQ3BaCbM4ZKwFnIeUBM0xBrnA=
+
+Name: res/anim/abc_popup_enter.xml
+SHA1-Digest: JOli+tlG9L+a7EUGF0gb8gzisaU=
+
+Name: res/anim/abc_popup_exit.xml
+SHA1-Digest: vZcdLcpgfU7+WWP5lyOyrf/o2Mo=
+
+Name: res/anim/abc_shrink_fade_out_from_bottom.xml
+SHA1-Digest: 9N1kh5yrnHHr7mRKBkl63BcljvE=
+
+Name: res/anim/abc_slide_in_bottom.xml
+SHA1-Digest: 9mrxZ0Dde/HdRLQy8JrHYd7VT/w=
+
+Name: res/anim/abc_slide_in_top.xml
+SHA1-Digest: /x3AbPnQbB3t69dVgY37+tz+m+c=
+
+Name: res/anim/abc_slide_out_bottom.xml
+SHA1-Digest: pLc6/o40DA67wLYmi1PAflE0RM4=
+
+Name: res/anim/abc_slide_out_top.xml
+SHA1-Digest: DeBZdUhcf4jwXxVGfnivrtcbPbk=
+
+Name: res/anim/abc_tooltip_enter.xml
+SHA1-Digest: KFHx+v/4Q4AhOflhBOvlRiRHs1M=
+
+Name: res/anim/abc_tooltip_exit.xml
+SHA1-Digest: VHyLNNysqGLxe7UVPEIAk1JG1PM=
+
+Name: res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml
+SHA1-Digest: w6vtqbmi2d9FzOb0m+tjtfqRU1k=
+
+Name: res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml
+SHA1-Digest: NlGlTpGpBEPGITH9v5hAiUl6zk8=
+
+Name: res/anim/btn_checkbox_to_checked_icon_null_animation.xml
+SHA1-Digest: zLVhXvO8C9+HarjaC8gRGCImr70=
+
+Name: res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xm
+ l
+SHA1-Digest: Cf6eRijw4OOBuQbBGuYivkgLUXM=
+
+Name: res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.x
+ ml
+SHA1-Digest: 4P2XH7Y0bOzBUOpetZxJW72ndhs=
+
+Name: res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml
+SHA1-Digest: nshs1sHlH6+RHRnyNbKlMgCdoJA=
+
+Name: res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml
+SHA1-Digest: TjHgLoC7ZoWZX4TJprReRDVY+Lo=
+
+Name: res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml
+SHA1-Digest: 7sGKOHRYwSF828Kq68VvMX7scyA=
+
+Name: res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml
+SHA1-Digest: wpS0mBItaP2q85dbyyyde8mmVXY=
+
+Name: res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml
+SHA1-Digest: J1Adba8UJGSfyFosvLcHhMdT3CE=
+
+Name: res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml
+SHA1-Digest: c4hKoh6y5DNB3DHgGmoUCzNCnms=
+
+Name: res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml
+SHA1-Digest: TZSKGIAOkvFq+WTS9dP6WKUN8HA=
+
+Name: res/color-v21/abc_btn_colored_borderless_text_material.xml
+SHA1-Digest: ySj9RMPObxv27BdwgwXP8aw+Gr0=
+
+Name: res/color-v23/abc_btn_colored_borderless_text_material.xml
+SHA1-Digest: /mZYyEFQBQop3nfgbeklsz1jMew=
+
+Name: res/color-v23/abc_btn_colored_text_material.xml
+SHA1-Digest: Na3z1X258TLt5kkwCGG/G6po7O4=
+
+Name: res/color-v23/abc_color_highlight_material.xml
+SHA1-Digest: hPxLuJQbpiCXMflEY/pzlk6JpQ4=
+
+Name: res/color-v23/abc_tint_btn_checkable.xml
+SHA1-Digest: 4zEObTZj6a/6S9ikpW/v52cUcMw=
+
+Name: res/color-v23/abc_tint_default.xml
+SHA1-Digest: 86BRdqC8dTF2UaCQ0Px3FOnmRDk=
+
+Name: res/color-v23/abc_tint_edittext.xml
+SHA1-Digest: O7e9051Qpa8MLCtmf1YkdM2AF/A=
+
+Name: res/color-v23/abc_tint_seek_thumb.xml
+SHA1-Digest: nIaBspAsgXbu36lQ4wWyaUzrL6Q=
+
+Name: res/color-v23/abc_tint_spinner.xml
+SHA1-Digest: O7e9051Qpa8MLCtmf1YkdM2AF/A=
+
+Name: res/color-v23/abc_tint_switch_track.xml
+SHA1-Digest: YQ5klXzCJHd71hPaVPKqJD5k7rQ=
+
+Name: res/color/abc_background_cache_hint_selector_material_dark.xml
+SHA1-Digest: uhFQNrqMP8i4IXDyJaVbrMLzmVw=
+
+Name: res/color/abc_background_cache_hint_selector_material_light.xml
+SHA1-Digest: wpBnCqHdoZOLTrx1+An8bhWmII0=
+
+Name: res/color/abc_btn_colored_borderless_text_material.xml
+SHA1-Digest: WEtK04uklKR4ix26VMco8J+yDzg=
+
+Name: res/color/abc_btn_colored_text_material.xml
+SHA1-Digest: T6bVrU8vdZfGXuxoniMzLORwyo0=
+
+Name: res/color/abc_hint_foreground_material_dark.xml
+SHA1-Digest: ONIbTiIe2OJoTfaakPC0L5RCe0E=
+
+Name: res/color/abc_hint_foreground_material_light.xml
+SHA1-Digest: 9qZriILGvPqjMatTn/ncAbHy4tU=
+
+Name: res/color/abc_primary_text_disable_only_material_dark.xml
+SHA1-Digest: P2LZujOdThvnrANrTZiu6GyHBsU=
+
+Name: res/color/abc_primary_text_disable_only_material_light.xml
+SHA1-Digest: jVK2W3k1TdAshLidBLTBgdKiLxY=
+
+Name: res/color/abc_primary_text_material_dark.xml
+SHA1-Digest: ITC1vtZbd91I4E0L0JYAo5R3ZPA=
+
+Name: res/color/abc_primary_text_material_light.xml
+SHA1-Digest: Utm/3Mz9O6ZotrwtuBial/ZystU=
+
+Name: res/color/abc_search_url_text.xml
+SHA1-Digest: e7q0uh/E73WC4jDxT4dIpHaRLrk=
+
+Name: res/color/abc_secondary_text_material_dark.xml
+SHA1-Digest: 1DW4eTsNjy36DMRtBBLh8LiJPRk=
+
+Name: res/color/abc_secondary_text_material_light.xml
+SHA1-Digest: Ca2oK0oRou30q93t6zWGFOecW3Y=
+
+Name: res/color/abc_tint_btn_checkable.xml
+SHA1-Digest: 6Zd035NsJ8OfHWUYkewg+ZZwOXs=
+
+Name: res/color/abc_tint_default.xml
+SHA1-Digest: PBPmxElOL+ypmt3hL+Fo0uQNWf4=
+
+Name: res/color/abc_tint_edittext.xml
+SHA1-Digest: jn8gOVhN5hccqBXyPdY36VW4mMA=
+
+Name: res/color/abc_tint_seek_thumb.xml
+SHA1-Digest: fgI4Nt1pVAv5ByEpWXfqQkHGTRk=
+
+Name: res/color/abc_tint_spinner.xml
+SHA1-Digest: jn8gOVhN5hccqBXyPdY36VW4mMA=
+
+Name: res/color/abc_tint_switch_track.xml
+SHA1-Digest: Sci6UWYnFjItKZXuP5huC7IH2qg=
+
+Name: res/color/switch_thumb_material_dark.xml
+SHA1-Digest: c6AFM8VCwCsW0riQDXIqIIKq8VY=
+
+Name: res/color/switch_thumb_material_light.xml
+SHA1-Digest: I1r+Y5ZqqMOqwQAqUGwFxwSYqY8=
+
+Name: res/drawable-ldrtl-xxhdpi-v17/abc_ic_menu_copy_mtrl_am_alpha.png
+SHA1-Digest: la0mp3gGb9aMVTgTvEHl9fEgHSE=
+
+Name: res/drawable-ldrtl-xxhdpi-v17/abc_ic_menu_cut_mtrl_alpha.png
+SHA1-Digest: 36wC/l9OkZGeDIMJl1HYFjXp4u4=
+
+Name: res/drawable-ldrtl-xxhdpi-v17/abc_spinner_mtrl_am_alpha.9.png
+SHA1-Digest: LRWlMCeV4/Lq+wNklDndVFmtRHU=
+
+Name: res/drawable-v21/abc_action_bar_item_background_material.xml
+SHA1-Digest: 76WkzQZ+uANP7xIObsPWXCc9eD8=
+
+Name: res/drawable-v21/abc_btn_colored_material.xml
+SHA1-Digest: 7YsnsNwpnj0y4kI/9tjYpEGFsZs=
+
+Name: res/drawable-v21/abc_dialog_material_background.xml
+SHA1-Digest: 4T6RbzjkdjNHTu1POTicKH39kwI=
+
+Name: res/drawable-v21/abc_edit_text_material.xml
+SHA1-Digest: c8Ejg9iORRJSUNMDnuVgl8odPEk=
+
+Name: res/drawable-v21/abc_list_divider_material.xml
+SHA1-Digest: 7pOHOTd2EWAT2fBmhTkP4xj+g7U=
+
+Name: res/drawable-v21/abc_ratingbar_indicator_material.xml
+SHA1-Digest: SIaBTe5TknSVBwrH6b6guVJozAI=
+
+Name: res/drawable-v21/abc_ratingbar_material.xml
+SHA1-Digest: jGBsIn9KB7fD1MC7ALEfsv9CkzY=
+
+Name: res/drawable-v21/abc_ratingbar_small_material.xml
+SHA1-Digest: 7v8SkhjLAPb8ypGk+Kzzp5pPPd0=
+
+Name: res/drawable-v21/notification_action_background.xml
+SHA1-Digest: X4eZe7+1QadgB/LkbTcPfBbbLV8=
+
+Name: res/drawable-v23/abc_control_background_material.xml
+SHA1-Digest: 6d4Szj/Bba24+/csdXlGr4t/4hI=
+
+Name: res/drawable-watch-v20/abc_dialog_material_background.xml
+SHA1-Digest: hY+uvTVt215v95lqdwJwINIftQY=
+
+Name: res/drawable-xhdpi/notification_bg_low_normal.9.png
+SHA1-Digest: dnObiFrk1DvtR5VGgJWQwE6oNeo=
+
+Name: res/drawable-xhdpi/notification_bg_low_pressed.9.png
+SHA1-Digest: 9MYmMKRnfwttaoRGc1WDg0jzgyY=
+
+Name: res/drawable-xhdpi/notification_bg_normal.9.png
+SHA1-Digest: URz3Lz/tIjMAtXfNHimWcDQLTtQ=
+
+Name: res/drawable-xhdpi/notification_bg_normal_pressed.9.png
+SHA1-Digest: iJFesSsAAmE1zFB9XbiCZW1cKKU=
+
+Name: res/drawable-xhdpi/notify_panel_notification_icon_bg.png
+SHA1-Digest: cuJ+cwlm5QO6frAFAjbS9w6zhJ4=
+
+Name: res/drawable-xxhdpi/abc_ab_share_pack_mtrl_alpha.9.png
+SHA1-Digest: 07+MMsIKk8a3BObx9eEkeKwYSSk=
+
+Name: res/drawable-xxhdpi/abc_btn_check_to_on_mtrl_000.png
+SHA1-Digest: xvH3+9y8HNviCPbOoz9lepKEFzA=
+
+Name: res/drawable-xxhdpi/abc_btn_check_to_on_mtrl_015.png
+SHA1-Digest: 9H9KaQnMz6/cQ//b13EiYOSlavM=
+
+Name: res/drawable-xxhdpi/abc_btn_radio_to_on_mtrl_000.png
+SHA1-Digest: 1Ui+F76JKWCGL6W0jcmi9XdxmJU=
+
+Name: res/drawable-xxhdpi/abc_btn_radio_to_on_mtrl_015.png
+SHA1-Digest: SBEYcM7QRDZwT5WiXDnt0BBXOsg=
+
+Name: res/drawable-xxhdpi/abc_btn_switch_to_on_mtrl_00001.9.png
+SHA1-Digest: NRcHxLdsX/Th2xTrioD1KYFYeK8=
+
+Name: res/drawable-xxhdpi/abc_btn_switch_to_on_mtrl_00012.9.png
+SHA1-Digest: kBG1gtv3r0AKtRMQRJeeGdtStSk=
+
+Name: res/drawable-xxhdpi/abc_cab_background_top_mtrl_alpha.9.png
+SHA1-Digest: QqPpbBwEr9nywoEL/OHp+2+gZ1Q=
+
+Name: res/drawable-xxhdpi/abc_ic_commit_search_api_mtrl_alpha.png
+SHA1-Digest: sitGlrxh0i/sA/j9OIOfu+ovotA=
+
+Name: res/drawable-xxhdpi/abc_ic_menu_copy_mtrl_am_alpha.png
+SHA1-Digest: LNLXvmySKOfF2Lp1gubWDFlQbbs=
+
+Name: res/drawable-xxhdpi/abc_ic_menu_cut_mtrl_alpha.png
+SHA1-Digest: 1pW9dciiErH5/1CobcWOB5eiymM=
+
+Name: res/drawable-xxhdpi/abc_ic_menu_paste_mtrl_am_alpha.png
+SHA1-Digest: Z2s/VaXsO8QlR8UdBIRVN3Eshc0=
+
+Name: res/drawable-xxhdpi/abc_ic_menu_selectall_mtrl_alpha.png
+SHA1-Digest: immG58Mn+jJpWq3F2CTYfdXTMzw=
+
+Name: res/drawable-xxhdpi/abc_ic_menu_share_mtrl_alpha.png
+SHA1-Digest: fxBcFBzow7JR0uBZ+mssvFuku9I=
+
+Name: res/drawable-xxhdpi/abc_ic_star_black_16dp.png
+SHA1-Digest: TnhZoMoFP0WZ5LAuQsFxNCmLjoI=
+
+Name: res/drawable-xxhdpi/abc_ic_star_black_36dp.png
+SHA1-Digest: rB+NghVyOANUI2YjJaOG6NGuPfE=
+
+Name: res/drawable-xxhdpi/abc_ic_star_black_48dp.png
+SHA1-Digest: qD2rSpTDKYbHqQcK0Y0u6l8S2vg=
+
+Name: res/drawable-xxhdpi/abc_ic_star_half_black_16dp.png
+SHA1-Digest: XWFKBQbHNFDN4EvD+/bGkwMMO48=
+
+Name: res/drawable-xxhdpi/abc_ic_star_half_black_36dp.png
+SHA1-Digest: x4uhEofK76crzXsenEFuLL5XoSk=
+
+Name: res/drawable-xxhdpi/abc_ic_star_half_black_48dp.png
+SHA1-Digest: vEJLmUKnbTQx7SdNZzIcFHWiueg=
+
+Name: res/drawable-xxhdpi/abc_list_divider_mtrl_alpha.9.png
+SHA1-Digest: tC6uw2w2e+vYOuhd45mTIYRtoKE=
+
+Name: res/drawable-xxhdpi/abc_list_focused_holo.9.png
+SHA1-Digest: KyOSnBWFmhHA2yrwxctYbpGXlwU=
+
+Name: res/drawable-xxhdpi/abc_list_longpressed_holo.9.png
+SHA1-Digest: VJa6PrhxyIRS2huzDuIN1KH+I2c=
+
+Name: res/drawable-xxhdpi/abc_list_pressed_holo_dark.9.png
+SHA1-Digest: VPmKAqmLJ6ke7a8XellbYKiIBh8=
+
+Name: res/drawable-xxhdpi/abc_list_pressed_holo_light.9.png
+SHA1-Digest: I2JJHnuKjt9jtF8C76fBatEScaE=
+
+Name: res/drawable-xxhdpi/abc_list_selector_disabled_holo_dark.9.png
+SHA1-Digest: vq3AaVX19jU0c0v1npZsAQOh+CI=
+
+Name: res/drawable-xxhdpi/abc_list_selector_disabled_holo_light.9.png
+SHA1-Digest: iN/uNjBfhVbAIr76ujTy7rKk9Iw=
+
+Name: res/drawable-xxhdpi/abc_menu_hardkey_panel_mtrl_mult.9.png
+SHA1-Digest: skS85L2i/nsbpPjlK2qIseY3VNo=
+
+Name: res/drawable-xxhdpi/abc_popup_background_mtrl_mult.9.png
+SHA1-Digest: qQpaYoGWL908h/WoyV81hrJSp9E=
+
+Name: res/drawable-xxhdpi/abc_scrubber_control_off_mtrl_alpha.png
+SHA1-Digest: Zcm8IHP2RP8jh6SjMBmR3Hrh1Pk=
+
+Name: res/drawable-xxhdpi/abc_scrubber_control_to_pressed_mtrl_000.png
+SHA1-Digest: wER9a8JhXugdvgLGSc+ao35227U=
+
+Name: res/drawable-xxhdpi/abc_scrubber_control_to_pressed_mtrl_005.png
+SHA1-Digest: uGSjtXNG1/NqmrhFrpnN+cLdEHs=
+
+Name: res/drawable-xxhdpi/abc_scrubber_primary_mtrl_alpha.9.png
+SHA1-Digest: AEtucgE23w85/isDYqNTWlxruFg=
+
+Name: res/drawable-xxhdpi/abc_scrubber_track_mtrl_alpha.9.png
+SHA1-Digest: mXQuXT+E6ctyqZNbnaBtZKfg0ZU=
+
+Name: res/drawable-xxhdpi/abc_spinner_mtrl_am_alpha.9.png
+SHA1-Digest: kKM7t2gcUV2hJsYu4H6GhDJ44Ww=
+
+Name: res/drawable-xxhdpi/abc_switch_track_mtrl_alpha.9.png
+SHA1-Digest: IgT0lCbG3uY9vQQnsJCrHog+mlg=
+
+Name: res/drawable-xxhdpi/abc_tab_indicator_mtrl_alpha.9.png
+SHA1-Digest: K3ucg8inS6QEpdWRjFnNMV6IIbo=
+
+Name: res/drawable-xxhdpi/abc_text_select_handle_left_mtrl_dark.png
+SHA1-Digest: kURPQHJw9rRZIJOyIH7Xb/YnWY4=
+
+Name: res/drawable-xxhdpi/abc_text_select_handle_left_mtrl_light.png
+SHA1-Digest: Vcpm+wrwznnFPz7Fj+ObnkoUBMU=
+
+Name: res/drawable-xxhdpi/abc_text_select_handle_middle_mtrl_dark.png
+SHA1-Digest: YQVXegdUPGvpPHvsEO9EtpBXV0g=
+
+Name: res/drawable-xxhdpi/abc_text_select_handle_middle_mtrl_light.png
+SHA1-Digest: vt3HbHGk8VA9dOqoXHwkSMEW3Rk=
+
+Name: res/drawable-xxhdpi/abc_text_select_handle_right_mtrl_dark.png
+SHA1-Digest: Y+g9Juu0+yITOfq0vSaoAZYmZ8o=
+
+Name: res/drawable-xxhdpi/abc_text_select_handle_right_mtrl_light.png
+SHA1-Digest: PfIR1E4CQu8D3NItlRHOJHMCpjk=
+
+Name: res/drawable-xxhdpi/abc_textfield_activated_mtrl_alpha.9.png
+SHA1-Digest: TLfjxp5bknlrmh6zJTSYD2AfmTo=
+
+Name: res/drawable-xxhdpi/abc_textfield_default_mtrl_alpha.9.png
+SHA1-Digest: p9584WImSwr0082/N/zkcvVq7yo=
+
+Name: res/drawable-xxhdpi/abc_textfield_search_activated_mtrl_alpha.9.
+ png
+SHA1-Digest: Ay1qOaJ2aLiCf8NAaujbkp0H1cQ=
+
+Name: res/drawable-xxhdpi/abc_textfield_search_default_mtrl_alpha.9.pn
+ g
+SHA1-Digest: bHADGZ86aGisr0oBfZBoU7RHX/g=
+
+Name: res/drawable/abc_btn_borderless_material.xml
+SHA1-Digest: rG+D3bjRZahpqRBzRIhrN8hkIT0=
+
+Name: res/drawable/abc_btn_check_material.xml
+SHA1-Digest: Fuiyex8hwdSvR6BhUWCcQPy7uno=
+
+Name: res/drawable/abc_btn_check_material_anim.xml
+SHA1-Digest: XprI6yf6rXEg9gt8XkiQCw2UY2Y=
+
+Name: res/drawable/abc_btn_colored_material.xml
+SHA1-Digest: BlvuNJicC9FbFtrF/5OkSIBs0gQ=
+
+Name: res/drawable/abc_btn_default_mtrl_shape.xml
+SHA1-Digest: 0kRD1rtrUUItf/SVed0rjx3BtRA=
+
+Name: res/drawable/abc_btn_radio_material.xml
+SHA1-Digest: CWa15KwDQGcp+Bq47VHRPraugMY=
+
+Name: res/drawable/abc_btn_radio_material_anim.xml
+SHA1-Digest: w1WDF9drBqPMmy68ZLReqDwkJhQ=
+
+Name: res/drawable/abc_cab_background_internal_bg.xml
+SHA1-Digest: hY+uvTVt215v95lqdwJwINIftQY=
+
+Name: res/drawable/abc_cab_background_top_material.xml
+SHA1-Digest: JL+TuCPNdNRHRihRFYzxYilugGE=
+
+Name: res/drawable/abc_dialog_material_background.xml
+SHA1-Digest: UMIi9IN/vJ3STyd4NLFRUaq948I=
+
+Name: res/drawable/abc_edit_text_material.xml
+SHA1-Digest: huGvQGccFveMpFzihBDKXEDUX2U=
+
+Name: res/drawable/abc_ic_ab_back_material.xml
+SHA1-Digest: JEitlVdQVa0n75OCwWgyMir4w+A=
+
+Name: res/drawable/abc_ic_arrow_drop_right_black_24dp.xml
+SHA1-Digest: WHSc7OpKJHVZcsfcFqYSTn8HfZU=
+
+Name: res/drawable/abc_ic_clear_material.xml
+SHA1-Digest: bGvBuPag/SxaoS8iYubLiMb837Y=
+
+Name: res/drawable/abc_ic_go_search_api_material.xml
+SHA1-Digest: hSiXE+SaiBY9/tKzFLB5rSzW4TI=
+
+Name: res/drawable/abc_ic_menu_overflow_material.xml
+SHA1-Digest: iPUVAas1QbrfzAzm0U39DWGtcWA=
+
+Name: res/drawable/abc_ic_search_api_material.xml
+SHA1-Digest: OGQuE2dVOFvH5rcykoFcvX6YoOE=
+
+Name: res/drawable/abc_ic_voice_search_api_material.xml
+SHA1-Digest: ctb8aqY3pwkjyxhuVMKRFF5/ZYs=
+
+Name: res/drawable/abc_item_background_holo_dark.xml
+SHA1-Digest: eeoU6pfIMj+gIOEXDvocl3rNg2U=
+
+Name: res/drawable/abc_item_background_holo_light.xml
+SHA1-Digest: 1jzFgokah4O4PUddVxDE7ag8rfs=
+
+Name: res/drawable/abc_list_divider_material.xml
+SHA1-Digest: 1jrcqx9l45wGAz44VUqTukSK/8c=
+
+Name: res/drawable/abc_list_selector_background_transition_holo_dark.x
+ ml
+SHA1-Digest: Qj37+BAuUmcNWg3V3yLpl3FXjJo=
+
+Name: res/drawable/abc_list_selector_background_transition_holo_light.
+ xml
+SHA1-Digest: +qvyWm9k2nNGEMQdV8Tz7mPK3yM=
+
+Name: res/drawable/abc_list_selector_holo_dark.xml
+SHA1-Digest: 8w7p0NrqqBZT1AWNUCn8cHiUDYc=
+
+Name: res/drawable/abc_list_selector_holo_light.xml
+SHA1-Digest: KLNXZmt4VQUy+fnnHboMCwJRVwQ=
+
+Name: res/drawable/abc_ratingbar_indicator_material.xml
+SHA1-Digest: rMMxSYY6eQoKhzpbS8vpBLXUS04=
+
+Name: res/drawable/abc_ratingbar_material.xml
+SHA1-Digest: d2CX4+fX/bKFe0MJIgZEbGAWR14=
+
+Name: res/drawable/abc_ratingbar_small_material.xml
+SHA1-Digest: Yq/lDv0PbRXHDPMVZcS6n0uu8/Y=
+
+Name: res/drawable/abc_seekbar_thumb_material.xml
+SHA1-Digest: VGQBApbgSC8hEP3Q0TRf+V0AnhA=
+
+Name: res/drawable/abc_seekbar_tick_mark_material.xml
+SHA1-Digest: hLm0ohOdJyDnSJBGIs20JLcehE8=
+
+Name: res/drawable/abc_seekbar_track_material.xml
+SHA1-Digest: OfdI93sBolx5PcYyZrvrexwYYmQ=
+
+Name: res/drawable/abc_spinner_textfield_background_material.xml
+SHA1-Digest: GYhH3gaYihKPssziXHD4745tZFk=
+
+Name: res/drawable/abc_switch_thumb_material.xml
+SHA1-Digest: EGkcHfCmpebn7VGXdntP7HJ+vm4=
+
+Name: res/drawable/abc_tab_indicator_material.xml
+SHA1-Digest: yEK+lcmEc39RdG2DSGy46Vaulrw=
+
+Name: res/drawable/abc_text_cursor_material.xml
+SHA1-Digest: Jnox44yRLuWswZJ4qg39s2rcbKE=
+
+Name: res/drawable/abc_textfield_search_material.xml
+SHA1-Digest: 8bE/lzXpROF4+6PDhUkwb1/LKZc=
+
+Name: res/drawable/abc_vector_test.xml
+SHA1-Digest: +wPtXDnGTRkwqzxGW5gP5UoXf7Y=
+
+Name: res/drawable/btn_checkbox_checked_mtrl.xml
+SHA1-Digest: w0lj0yMFtfVzvu1leyGv4CG2Q1M=
+
+Name: res/drawable/btn_checkbox_checked_to_unchecked_mtrl_animation.xm
+ l
+SHA1-Digest: 47ydo56BugLDk6gS7FCiFd8rAY4=
+
+Name: res/drawable/btn_checkbox_unchecked_mtrl.xml
+SHA1-Digest: Q1fUMVYZNi009Mje5Z5OsBLOmDc=
+
+Name: res/drawable/btn_checkbox_unchecked_to_checked_mtrl_animation.xm
+ l
+SHA1-Digest: Osd4rzRl9T7tHIFXNCqtsNUJbcc=
+
+Name: res/drawable/btn_radio_off_mtrl.xml
+SHA1-Digest: q83QEXg1YmyIpdvvGKh3XYhaJVs=
+
+Name: res/drawable/btn_radio_off_to_on_mtrl_animation.xml
+SHA1-Digest: bm5adTTss+WX9eNrrfOvN5crfvQ=
+
+Name: res/drawable/btn_radio_on_mtrl.xml
+SHA1-Digest: i6TgrQvLDxpyROJ/LdrkreDR1kU=
+
+Name: res/drawable/btn_radio_on_to_off_mtrl_animation.xml
+SHA1-Digest: qhbuyLGcQH2cymJ9Rfa7+KLJNwM=
+
+Name: res/drawable/notification_bg.xml
+SHA1-Digest: 1RBEqzcVjGnVbvD+Lp/rPmiLwKU=
+
+Name: res/drawable/notification_bg_low.xml
+SHA1-Digest: Edu9R6ZPH1PdhO4LzV3jWhlW0h4=
+
+Name: res/drawable/notification_icon_background.xml
+SHA1-Digest: KiJnBwoYwcAhJC9v/q9Pfjq/rvY=
+
+Name: res/drawable/notification_tile_bg.xml
+SHA1-Digest: 4C9AQUS05iL4MNIQp+zDgdbhLHY=
+
+Name: res/drawable/tooltip_frame_dark.xml
+SHA1-Digest: tA1+sOFbfDkQfrrahZZKHEczUhE=
+
+Name: res/drawable/tooltip_frame_light.xml
+SHA1-Digest: wQwYsvyb2tl19SCk5587mHFVKpE=
+
+Name: res/interpolator/btn_checkbox_checked_mtrl_animation_interpolato
+ r_0.xml
+SHA1-Digest: TIaUI33J5k7Eujsie9u6423oc+w=
+
+Name: res/interpolator/btn_checkbox_checked_mtrl_animation_interpolato
+ r_1.xml
+SHA1-Digest: AoEEaFvD4HzJKVziI1IEogYtB6M=
+
+Name: res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpola
+ tor_0.xml
+SHA1-Digest: TIaUI33J5k7Eujsie9u6423oc+w=
+
+Name: res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpola
+ tor_1.xml
+SHA1-Digest: AoEEaFvD4HzJKVziI1IEogYtB6M=
+
+Name: res/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.
+ xml
+SHA1-Digest: LSBN/+//H6rcu9Xkg+L8GUnaZe8=
+
+Name: res/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.x
+ ml
+SHA1-Digest: LSBN/+//H6rcu9Xkg+L8GUnaZe8=
+
+Name: res/interpolator/fast_out_slow_in.xml
+SHA1-Digest: hiu0GVrEYtCrcUQRrhE1bhAtmOQ=
+
+Name: res/layout-v16/notification_template_custom_big.xml
+SHA1-Digest: 3HnQddTkQmjX+2eNh5Sr/CrST4k=
+
+Name: res/layout-v17/abc_action_mode_close_item_material.xml
+SHA1-Digest: 3Ky/iD/VO0HObTlQIH0QX5UBADU=
+
+Name: res/layout-v17/abc_alert_dialog_button_bar_material.xml
+SHA1-Digest: RoqvZNLY0TwO1p+xFoz8+9jcdLE=
+
+Name: res/layout-v17/abc_alert_dialog_title_material.xml
+SHA1-Digest: L4MsMnwngvD0Xu8ISNwckX4CXvM=
+
+Name: res/layout-v17/abc_dialog_title_material.xml
+SHA1-Digest: huwXJsOLzB6PWpPffMnYDh2Qxj8=
+
+Name: res/layout-v17/abc_popup_menu_header_item_layout.xml
+SHA1-Digest: qFdKslPF3iTF4Ib+TocEhJSz5+U=
+
+Name: res/layout-v17/abc_search_view.xml
+SHA1-Digest: ni4AwVWvL7C1aeTMJlJcnVno184=
+
+Name: res/layout-v17/abc_select_dialog_material.xml
+SHA1-Digest: SjZbXCUJo9swL/ZZigFCtzxxZaA=
+
+Name: res/layout-v17/abc_tooltip.xml
+SHA1-Digest: pk34S/b9MW1NSQeFWW3OnnnIS18=
+
+Name: res/layout-v17/notification_action.xml
+SHA1-Digest: Bf8UNtnEC/JDcA9SVN8SExr220k=
+
+Name: res/layout-v17/notification_action_tombstone.xml
+SHA1-Digest: movzgxoUz/8+JnLR6ZaUFCAYd88=
+
+Name: res/layout-v17/notification_template_custom_big.xml
+SHA1-Digest: bAiUysWha7hMLtx5tNV9E3dq7h0=
+
+Name: res/layout-v17/select_dialog_multichoice_material.xml
+SHA1-Digest: kkU+1XRP9BOfD9gNAVEHbr4o5II=
+
+Name: res/layout-v17/select_dialog_singlechoice_material.xml
+SHA1-Digest: 2fbtLS+JXyJxMLdigFWmHtn917w=
+
+Name: res/layout-v21/abc_screen_toolbar.xml
+SHA1-Digest: 8+RK4wRatoNlyDYhDxmpDOWcsJM=
+
+Name: res/layout-v21/notification_action.xml
+SHA1-Digest: 0O5xyLTDmSVdIpZtmSbAoh2HyEc=
+
+Name: res/layout-v21/notification_action_tombstone.xml
+SHA1-Digest: kuCblatUYdbT4jBafRnNohg0Ezg=
+
+Name: res/layout-v21/notification_template_custom_big.xml
+SHA1-Digest: tEw5+QPU0brrHVqFBV/GLL4Zg0w=
+
+Name: res/layout-v21/notification_template_icon_group.xml
+SHA1-Digest: VAdC6JP7u0eHTXEXJddBHbHPSho=
+
+Name: res/layout-v22/abc_alert_dialog_button_bar_material.xml
+SHA1-Digest: 0IbFqWLn4E6+rEP7oHlolxA8OQE=
+
+Name: res/layout-v26/abc_screen_toolbar.xml
+SHA1-Digest: sv44P6bffUFizfXpRneMM+NcJFM=
+
+Name: res/layout-watch-v20/abc_alert_dialog_button_bar_material.xml
+SHA1-Digest: Pm5UYA3OiAXSmvbshm/ZawAKP6w=
+
+Name: res/layout-watch-v20/abc_alert_dialog_title_material.xml
+SHA1-Digest: srbYD67We3/gTKI46qPqsywQFoY=
+
+Name: res/layout/abc_action_bar_title_item.xml
+SHA1-Digest: ktZ7ReSBXtxBGwa0iwYB9WqYzd8=
+
+Name: res/layout/abc_action_bar_up_container.xml
+SHA1-Digest: FSzusjSfyy8W0RVjInbEFvBbJkU=
+
+Name: res/layout/abc_action_menu_item_layout.xml
+SHA1-Digest: nXlSSG14lGsMyaSJWe8I1kR/B60=
+
+Name: res/layout/abc_action_menu_layout.xml
+SHA1-Digest: 5bzvfE+/j5UhxNbSuRAS7zCTVzA=
+
+Name: res/layout/abc_action_mode_bar.xml
+SHA1-Digest: IKZ4SeyBJraZhZyWfg876Oj+dIg=
+
+Name: res/layout/abc_action_mode_close_item_material.xml
+SHA1-Digest: 3RgM7+je9jTq30aUuCNnBdDuX20=
+
+Name: res/layout/abc_activity_chooser_view.xml
+SHA1-Digest: 18vmSMa/7y6Q1Rzr6YVKZlrnV9s=
+
+Name: res/layout/abc_activity_chooser_view_list_item.xml
+SHA1-Digest: cCqH6YGFGsCNfr1m1qJ0Y7g+Y2Y=
+
+Name: res/layout/abc_alert_dialog_button_bar_material.xml
+SHA1-Digest: BPzU5sx+pFSuWdaP8YhsshGILEk=
+
+Name: res/layout/abc_alert_dialog_material.xml
+SHA1-Digest: BcaqkHGM336uQN4O4VerbpPsEDQ=
+
+Name: res/layout/abc_alert_dialog_title_material.xml
+SHA1-Digest: RqO5FVfPjFK9pB1hIK8hxGilPxU=
+
+Name: res/layout/abc_cascading_menu_item_layout.xml
+SHA1-Digest: ZvMOhUU6TR7e+kItJWaKNjzVWSA=
+
+Name: res/layout/abc_dialog_title_material.xml
+SHA1-Digest: uWgSnWeovJn6WIlaSC8PKe4FtNM=
+
+Name: res/layout/abc_expanded_menu_layout.xml
+SHA1-Digest: tgGMcsEuY1PLC4CPdy0iLL513KE=
+
+Name: res/layout/abc_list_menu_item_checkbox.xml
+SHA1-Digest: l8tII3RWbxv0ZxFZsvprfQWxSB4=
+
+Name: res/layout/abc_list_menu_item_icon.xml
+SHA1-Digest: yQCo8WSiK6kazC8df6nAsQdXXYw=
+
+Name: res/layout/abc_list_menu_item_layout.xml
+SHA1-Digest: PKAxpNK6Z8X/BmRZ/u0kVUYbOfU=
+
+Name: res/layout/abc_list_menu_item_radio.xml
+SHA1-Digest: Puj8fMMv5quzFlpwE8SK/gnuqK0=
+
+Name: res/layout/abc_popup_menu_header_item_layout.xml
+SHA1-Digest: i4lnK0kQ4/KFqJ+txxyVtw5Fi8A=
+
+Name: res/layout/abc_popup_menu_item_layout.xml
+SHA1-Digest: 2ybNkyWe1999g2E7D7jDP0NlvFI=
+
+Name: res/layout/abc_screen_content_include.xml
+SHA1-Digest: LFJqefR6jqJbZ1ZSwMt00tOOqX0=
+
+Name: res/layout/abc_screen_simple.xml
+SHA1-Digest: 0vloI1SJhVpBP9fVjVk7r0bl+tw=
+
+Name: res/layout/abc_screen_simple_overlay_action_mode.xml
+SHA1-Digest: Hq/HN6UyREYZJlrnH1md3hMEmro=
+
+Name: res/layout/abc_screen_toolbar.xml
+SHA1-Digest: Sb+N/rsOcgBryRxcUhlAJXIhH0s=
+
+Name: res/layout/abc_search_dropdown_item_icons_2line.xml
+SHA1-Digest: poODzj6AxOGPywVx+QTWKMZvYQM=
+
+Name: res/layout/abc_search_view.xml
+SHA1-Digest: ThJeH/lc4GVL98uMOMG/uIjaf4U=
+
+Name: res/layout/abc_select_dialog_material.xml
+SHA1-Digest: JNiKFEwh7WUQho/vjKqdoKyuFKo=
+
+Name: res/layout/abc_tooltip.xml
+SHA1-Digest: eMGtwnWsKNqxj8IxG3fqjueh/PY=
+
+Name: res/layout/custom_dialog.xml
+SHA1-Digest: MLyJKgkhXsQVOtJ936kuIlGGpkE=
+
+Name: res/layout/loading_dialog.xml
+SHA1-Digest: 8sMprX7Wb3nqJH/MihU6xdzyWoY=
+
+Name: res/layout/main.xml
+SHA1-Digest: MZ3ncVRjXznMjzYOyXoMqCzpU3Y=
+
+Name: res/layout/notification_action.xml
+SHA1-Digest: 8fdC31zauw/jqci2mIHhXVO7vhY=
+
+Name: res/layout/notification_action_tombstone.xml
+SHA1-Digest: H9IU6/eDlB6c+6cGmtUO7LGJSTY=
+
+Name: res/layout/notification_template_custom_big.xml
+SHA1-Digest: 61NG+38DUNslO5m82H7J+aQshuc=
+
+Name: res/layout/notification_template_icon_group.xml
+SHA1-Digest: q0cB+pCP4mtSV+UQyjh8WsqMRlo=
+
+Name: res/layout/notification_template_part_chronometer.xml
+SHA1-Digest: kSeR7tujVsz7EylcP0eZxTbvei0=
+
+Name: res/layout/notification_template_part_time.xml
+SHA1-Digest: CBIcksYvHd751oewzuAYI028RK8=
+
+Name: res/layout/select_dialog_item_material.xml
+SHA1-Digest: Ug17L9VsVl+iYrkLf95a+v3vpQI=
+
+Name: res/layout/select_dialog_multichoice_material.xml
+SHA1-Digest: NMUr9+gXQcpPDijeC5mOhVSv89U=
+
+Name: res/layout/select_dialog_singlechoice_material.xml
+SHA1-Digest: KD8WLw91ZOSxNkjwJOv4A2s+Hb8=
+
+Name: res/layout/support_simple_spinner_dropdown_item.xml
+SHA1-Digest: aPcFoc/Zs58R/yuQvj0YX2zN1Qw=
+
+Name: res/mipmap-hdpi/icon.png
+SHA1-Digest: sCT72tH/1FfjTGdUrU+IzmidsnI=
+
+Name: res/mipmap-hdpi/icon_round.png
+SHA1-Digest: rtMH7x8pDX7RRBBKAAMR9wN3gJ0=
+
+Name: res/mipmap-mdpi/icon.png
+SHA1-Digest: 9BO5eN7GKE5Yj+VF4MWl6O3JWVw=
+
+Name: res/mipmap-mdpi/icon_round.png
+SHA1-Digest: 4mTtl2KwVOnVKBfRJYffh5n8dPw=
+
+Name: res/mipmap-xhdpi/icon.png
+SHA1-Digest: NuW+GLzhlTiSuvhAwTAFfShOytw=
+
+Name: res/mipmap-xhdpi/icon_round.png
+SHA1-Digest: oV0Q5dPE9PoBYvdhKRRKqNsAHJU=
+
+Name: res/mipmap-xxhdpi/icon.png
+SHA1-Digest: pV+/QtSajeTqcBPaZ7CFvIYhE6w=
+
+Name: res/mipmap-xxhdpi/icon_round.png
+SHA1-Digest: WTjMfKzi8Fzft5m4/YVqYyB8oJY=
+
+Name: res/mipmap-xxxhdpi/icon.png
+SHA1-Digest: 2rBLkRhDf3pZzP02NrRMeh7iaWw=
+
+Name: res/mipmap-xxxhdpi/icon_round.png
+SHA1-Digest: lzbFJMnpNIckQh6W3DvQmZ/yVnE=
+
+Name: res/raw/sub.srt
+SHA1-Digest: 4kDxr1Wc7Y6osMkdZ2U1oh1QMaM=
+
+Name: res/xml/splits0.xml
+SHA1-Digest: cSlf8Bmdr20aJvJ5+5gCsnvDtjQ=
+
+Name: resources.arsc
+SHA1-Digest: yGhTbdzA0Y/R7RK70KdLmi37JdQ=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

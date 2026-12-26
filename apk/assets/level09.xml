@@ -1,0 +1,464 @@
+﻿<level mode="normal" goldrate="0.4" map="9"  award="900">
+
+<wave>
+	
+	
+	<group time="5">
+			<unit name="bugler" gx="-1" gy="23"/>
+			
+			<unit name="bugler" gx="-1" gy="33"/>
+	   
+	</group>		
+	
+	<dialog dialog="3" head="0"/>
+	
+	<group time="10">
+
+      <unit name="Paladin E" gx="-1" gy="16" lv="1"/>	
+  		<unit name="RoyalGuard E" gx="-3" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="17" lv="3"/>
+  		<unit name="Axeman E" gx="-5" gy="15" lv="2"/>
+	    <unit name="Axeman E" gx="-5" gy="17" lv="3"/>
+      <unit name="Axeman E" gx="-7" gy="15" lv="3"/>
+  	  <unit name="Axeman E" gx="-7" gy="17" lv="3"/> 
+ 
+
+	    <unit name="Knight E" gx="-1" gy="40" lv="1"/>
+			<unit name="RoyalGuard E" gx="-3" gy="39" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="41" lv="3"/>
+  	  <unit name="Swordman E" gx="-5" gy="39" lv="2"/> 
+      <unit name="Swordman E" gx="-5" gy="41" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="39" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="41" lv="3"/> 
+
+  	
+	
+	</group>	
+	
+<group time="50">
+
+      <unit name="Paladin E" gx="-1" gy="16" lv="2"/>	
+  		<unit name="RoyalGuard E" gx="-3" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="17" lv="3"/>
+  		<unit name="Axeman E" gx="-5" gy="15" lv="2"/>
+	    <unit name="Axeman E" gx="-5" gy="17" lv="3"/>
+      <unit name="Axeman E" gx="-7" gy="15" lv="3"/>
+  	  <unit name="Axeman E" gx="-7" gy="17" lv="3"/> 
+ 
+
+	    <unit name="Knight E" gx="-1" gy="40" lv="1"/>
+			<unit name="RoyalGuard E" gx="-3" gy="39" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="41" lv="2"/>
+  	  <unit name="Swordman E" gx="-5" gy="39" lv="2"/> 
+      <unit name="Swordman E" gx="-5" gy="41" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="39" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="41" lv="3"/> 
+
+  	
+	
+	</group>	
+
+
+<group time="90">
+	    
+	     <unit name="Paladin E" gx="-1" gy="16" lv="1"/>	
+  		<unit name="RoyalGuard E" gx="-3" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="17" lv="2"/>
+  		<unit name="Axeman E" gx="-5" gy="15" lv="2"/>
+	    <unit name="Axeman E" gx="-5" gy="17" lv="3"/>
+      <unit name="Axeman E" gx="-7" gy="15" lv="3"/>
+  	  <unit name="Axeman E" gx="-7" gy="17" lv="3"/> 
+ 
+
+	    <unit name="Paladin E" gx="-1" gy="40" lv="1"/>
+			<unit name="Knight E" gx="-3" gy="39" lv="1"/>
+	    <unit name="Knight E" gx="-3" gy="41" lv="1"/>
+  	  <unit name="Swordman E" gx="-5" gy="39" lv="2"/> 
+      <unit name="Swordman E" gx="-5" gy="41" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="39" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="41" lv="3"/> 
+  	  
+</group>	
+			
+<group time="130">
+	    
+	    <unit name="Paladin E" gx="-1" gy="16" lv="1"/>	
+  		<unit name="RoyalGuard E" gx="-3" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="17" lv="2"/>
+  		<unit name="Axeman E" gx="-5" gy="15" lv="2"/>
+	    <unit name="Axeman E" gx="-5" gy="17" lv="3"/>
+      <unit name="Axeman E" gx="-7" gy="15" lv="3"/>
+  	  <unit name="Axeman E" gx="-7" gy="17" lv="3"/> 
+
+
+	    <unit name="Paladin E" gx="-1" gy="40" lv="2"/>
+			<unit name="Knight E" gx="-3" gy="39" lv="1"/>
+	    <unit name="Knight E" gx="-3" gy="41" lv="1"/>
+  	  <unit name="Swordman E" gx="-5" gy="39" lv="2"/> 
+      <unit name="Swordman E" gx="-5" gy="41" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="39" lv="2"/> 
+  	  <unit name="Swordman E" gx="-7" gy="41" lv="3"/> 
+  	  
+</group>	
+</wave>		
+
+<wave>
+			<group time="5">
+			<unit name="bugler" gx="-1" gy="23"/>
+			<unit name="bugler" gx="-1" gy="33"/>
+	    </group>	
+	    <dialog dialog="11" head="5"/>
+		  <group time="10">
+
+      <unit name="Cavalryman E" gx="-1" gy="15" lv="3"/>
+      <unit name="Cavalryman E" gx="-1" gy="17" lv="3"/>
+      <unit name="Horseman E" gx="-4" gy="15" lv="3"/>
+			<unit name="Horseman E" gx="-4" gy="17" lv="3"/>
+  		<unit name="Horseman E" gx="-7" gy="15" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="17" lv="3"/>
+	    <unit name="Horseman E" gx="-10" gy="15" lv="2"/>
+	    <unit name="Horseman E" gx="-10" gy="17" lv="3"/>
+	    
+  	   
+		  <unit name="Cavalryman E" gx="-1" gy="39" lv="3"/>
+      <unit name="Cavalryman E" gx="-1" gy="41" lv="3"/>
+      <unit name="Horseman E" gx="-4" gy="39" lv="3"/>
+			<unit name="Horseman E" gx="-4" gy="41" lv="3"/>
+      <unit name="Horseman E" gx="-7" gy="39" lv="3"/>
+  	  <unit name="Horseman E" gx="-7" gy="41" lv="3"/> 
+			<unit name="Horseman E" gx="-10" gy="39" lv="3"/>
+  	  <unit name="Horseman E" gx="-10" gy="41" lv="3"/> 
+  	  
+			<unit name="Catapult" gx="-11" gy="14" lv="2"/>
+			
+     	<unit name="Catapult" gx="-11" gy="17" lv="2"/>
+     	
+     	<unit name="Catapult" gx="-11" gy="38" lv="2"/>
+     	
+    	<unit name="Catapult" gx="-11" gy="41" lv="2"/>
+     	
+					   
+		  </group>
+		
+		  <group time="60">
+    	
+		
+		  <unit name="Crossbowman E" gx="-1" gy="15" lv="3"/>
+      <unit name="Crossbowman E" gx="-1" gy="17" lv="3"/>
+      <unit name="Crossbowman E" gx="-3" gy="15" lv="3"/>
+			<unit name="Crossbowman E" gx="-3" gy="17" lv="3"/>
+  		<unit name="MasterArcher E" gx="-5" gy="15" lv="2"/>
+	    <unit name="MasterArcher E" gx="-5" gy="17" lv="3"/>
+      <unit name="MasterArcher E" gx="-7" gy="15" lv="3"/>
+  	  <unit name="MasterArcher E" gx="-7" gy="17" lv="3"/> 
+      <unit name="MasterArcher E" gx="-9" gy="15" lv="3"/>
+  	  <unit name="MasterArcher E" gx="-9" gy="17" lv="3"/> 
+  	   
+		  <unit name="Crossbowman E" gx="-1" gy="39" lv="3"/>
+      <unit name="Crossbowman E" gx="-1" gy="41" lv="3"/>
+      <unit name="Crossbowman E" gx="-3" gy="39" lv="3"/>
+			<unit name="Crossbowman E" gx="-3" gy="41" lv="3"/>
+  		<unit name="MasterArcher E" gx="-5" gy="39" lv="2"/>
+	    <unit name="MasterArcher E" gx="-5" gy="41" lv="3"/>
+      <unit name="MasterArcher E" gx="-7" gy="39" lv="3"/>
+  	  <unit name="MasterArcher E" gx="-7" gy="41" lv="3"/> 
+  	  <unit name="MasterArcher E" gx="-9" gy="39" lv="3"/>
+  	  <unit name="MasterArcher E" gx="-9" gy="41" lv="3"/> 
+			
+			<unit name="Battering Ram" gx="-11" gy="14" lv="2"/>
+     	<unit name="Battering Ram" gx="-11" gy="17" lv="2"/>
+     	<unit name="Battering Ram" gx="-11" gy="38" lv="2"/>
+    	<unit name="Battering Ram" gx="-11" gy="41" lv="2"/>
+			
+	  </group>
+			
+ <group time="120">
+	 	
+	    <unit name="Cavalryman E" gx="-1" gy="15" lv="3"/>
+      <unit name="Cavalryman E" gx="-1" gy="17" lv="3"/>
+      <unit name="Horseman E" gx="-4" gy="15" lv="3"/>
+			<unit name="Horseman E" gx="-4" gy="17" lv="3"/>
+  		<unit name="Horseman E" gx="-7" gy="15" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="17" lv="3"/>
+     	<unit name="Horseman E" gx="-10" gy="15" lv="2"/>
+	    <unit name="Horseman E" gx="-10" gy="17" lv="3"/>
+      
+  	   
+		  <unit name="Cavalryman E" gx="-1" gy="39" lv="3"/>
+      <unit name="Cavalryman E" gx="-1" gy="41" lv="3"/>
+      <unit name="Horseman E" gx="-4" gy="39" lv="3"/>
+			<unit name="Horseman E" gx="-4" gy="41" lv="3"/>
+  		<unit name="Horseman E" gx="-7" gy="39" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="41" lv="3"/>
+      <unit name="Horseman E" gx="-10" gy="39" lv="2"/>
+	    <unit name="Horseman E" gx="-10" gy="41" lv="3"/>
+			
+ </group>
+		
+</wave>
+				
+				
+<wave>
+
+
+<group time="5">
+			<unit name="bugler" gx="-1" gy="23"/>
+			<unit name="bugler" gx="-1" gy="33"/>
+ </group>	
+	<dialog dialog="17" head="2"/>
+<group time="10">
+
+	   	<unit name="RoyalGuard E" gx="-1" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-1" gy="17" lv="2"/>
+      <unit name="Paladin E" gx="-3" gy="16" lv="2"/>	
+  		<unit name="RoyalGuard E" gx="-5" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-5" gy="17" lv="2"/>
+
+ 
+     	<unit name="Knight E" gx="-4" gy="39" lv="1"/>
+	    <unit name="Knight E" gx="-4" gy="41" lv="1"/>
+	    <unit name="Paladin E" gx="-6" gy="40" lv="2"/>
+			<unit name="RoyalGuard E" gx="-8" gy="39" lv="1"/>
+	    <unit name="RoyalGuard E" gx="-8" gy="41" lv="1"/>
+  	 
+
+	</group>	
+	
+<group time="60">
+
+      <unit name="RoyalGuard E" gx="-1" gy="15" lv="1"/>
+	    <unit name="RoyalGuard E" gx="-1" gy="17" lv="1"/>
+      <unit name="Paladin E" gx="-3" gy="16" lv="2"/>	
+  		<unit name="RoyalGuard E" gx="-5" gy="15" lv="1"/>
+	    <unit name="RoyalGuard E" gx="-5" gy="17" lv="1"/>
+
+ 
+     	<unit name="Knight E" gx="-4" gy="39" lv="1"/>
+	    <unit name="Knight E" gx="-4" gy="41" lv="1"/>
+	    <unit name="Paladin E" gx="-6" gy="40" lv="2"/>
+			<unit name="RoyalGuard E" gx="-8" gy="39" lv="1"/>
+	    <unit name="RoyalGuard E" gx="-8" gy="41" lv="1"/>
+
+  	
+	
+	</group>	
+
+
+<group time="110">
+	    
+	    <unit name="RoyalGuard E" gx="-1" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-1" gy="17" lv="2"/>
+      <unit name="Paladin E" gx="-3" gy="16" lv="2"/>	
+  		<unit name="RoyalGuard E" gx="-5" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-5" gy="17" lv="2"/>
+
+ 
+     	<unit name="Knight E" gx="-4" gy="39" lv="1"/>
+	    <unit name="Knight E" gx="-4" gy="41" lv="1"/>
+	    <unit name="Paladin E" gx="-6" gy="40" lv="2"/>
+			<unit name="RoyalGuard E" gx="-8" gy="39" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-8" gy="41" lv="2"/>
+  	  
+</group>	
+			
+<group time="160">
+	    
+	    <unit name="RoyalGuard E" gx="-1" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-1" gy="17" lv="2"/>
+      <unit name="Paladin E" gx="-3" gy="16" lv="2"/>	
+  		<unit name="RoyalGuard E" gx="-5" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-5" gy="17" lv="2"/>
+
+ 
+     	<unit name="Knight E" gx="-4" gy="39" lv="1"/>
+	    <unit name="Knight E" gx="-4" gy="41" lv="1"/>
+	    <unit name="Paladin E" gx="-6" gy="40" lv="2"/>
+			<unit name="RoyalGuard E" gx="-8" gy="39" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-8" gy="41" lv="2"/>
+  	  
+</group>	
+
+
+</wave>
+
+		
+		<wave>
+		
+	
+		<group time="5">
+			<unit name="bugler" gx="-1" gy="23"/>
+			<unit name="bugler" gx="-1" gy="33"/>
+	    </group>	
+	    
+	    <dialog dialog="14" head="5"/>
+	    
+		  <group time="10">
+
+      <unit name="Paladin E" gx="-1" gy="16" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="15" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="17" lv="3"/>
+			<unit name="Cavalryman E" gx="-5" gy="15" lv="3"/>
+  		<unit name="Cavalryman E" gx="-5" gy="17" lv="2"/>
+  		<unit name="Horseman E" gx="-7" gy="15" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="17" lv="3"/>
+	    
+  	   
+		  <unit name="Paladin E" gx="-1" gy="40" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="39" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="41" lv="3"/>
+			<unit name="Cavalryman E" gx="-5" gy="39" lv="3"/>
+  		<unit name="Cavalryman E" gx="-5" gy="41" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="39" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="41" lv="3"/>
+			
+			<unit name="Catapult" gx="-9" gy="14" lv="2"/>
+			
+     	<unit name="Catapult" gx="-9" gy="17" lv="2"/>
+     	
+     	<unit name="Catapult" gx="-9" gy="38" lv="2"/>
+     	
+    	<unit name="Catapult" gx="-9" gy="41" lv="2"/>
+     	
+					   
+		  </group>
+		
+		  <group time="60">
+    	
+		
+		  <unit name="Paladin E" gx="-1" gy="16" lv="3"/>
+      <unit name="Crossbowman E" gx="-3" gy="15" lv="3"/>
+			<unit name="Crossbowman E" gx="-3" gy="17" lv="3"/>
+  		<unit name="Crossbowman E" gx="-5" gy="15" lv="2"/>
+	    <unit name="Crossbowman E" gx="-5" gy="17" lv="3"/>
+ 			<unit name="Crossbowman E" gx="-7" gy="15" lv="3"/>
+  	  <unit name="Crossbowman E" gx="-7" gy="17" lv="3"/>      
+  	   
+		  <unit name="Paladin E" gx="-1" gy="40" lv="3"/>
+      <unit name="Crossbowman E" gx="-3" gy="39" lv="3"/>
+			<unit name="Crossbowman E" gx="-3" gy="41" lv="3"/>
+  		<unit name="Crossbowman E" gx="-5" gy="39" lv="2"/>
+	    <unit name="Crossbowman E" gx="-5" gy="41" lv="3"/>
+      <unit name="Crossbowman E" gx="-7" gy="39" lv="3"/>
+  	  <unit name="Crossbowman E" gx="-7" gy="41" lv="3"/> 
+  	
+			<unit name="Battering Ram" gx="-9" gy="14" lv="2"/>
+     	<unit name="Battering Ram" gx="-9" gy="17" lv="2"/>
+     	<unit name="Battering Ram" gx="-9" gy="38" lv="2"/>
+    	<unit name="Battering Ram" gx="-9" gy="41" lv="2"/>
+			
+	  </group>
+			
+ <group time="120">
+	 	
+	    <unit name="Paladin E" gx="-1" gy="16" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="15" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="17" lv="3"/>
+			<unit name="Cavalryman E" gx="-5" gy="15" lv="3"/>
+  		<unit name="Cavalryman E" gx="-5" gy="17" lv="2"/>
+ 			<unit name="Horseman E" gx="-7" gy="15" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="17" lv="3"/>
+  		
+  	   
+		  <unit name="Paladin E" gx="-1" gy="40" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="39" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="41" lv="3"/>
+			<unit name="Cavalryman E" gx="-5" gy="39" lv="3"/>
+  		<unit name="Cavalryman E" gx="-5" gy="41" lv="2"/>
+			<unit name="Horseman E" gx="-7" gy="39" lv="2"/>
+	    <unit name="Horseman E" gx="-7" gy="41" lv="3"/>
+ </group>
+
+
+</wave>
+		
+		
+		
+<wave>
+  <group time="5">
+  	
+ 	</group>
+ 	
+  <dialog dialog="7" head="2"/>
+   
+  <group time="10">
+
+ 		  <unit name="Paladin E" gx="-1" gy="16" lv="3"/>  	
+	    <unit name="RoyalGuard E" gx="-3" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="17" lv="3"/>
+			<unit name="RoyalGuard E" gx="-5" gy="15" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-5" gy="17" lv="3"/>
+     
+     
+     	<unit name="Paladin E" gx="-1" gy="40" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="39" lv="3"/>
+	    <unit name="RoyalGuard E" gx="-3" gy="41" lv="3"/>
+			<unit name="RoyalGuard E" gx="-5" gy="39" lv="2"/>
+	    <unit name="RoyalGuard E" gx="-5" gy="41" lv="3"/>
+     
+  </group>
+  
+
+  
+  <group time="50">
+ 	
+ 	  
+ 	    <unit name="Cavalryman E" gx="-1" gy="15" lv="3"/>
+      <unit name="Cavalryman E" gx="-1" gy="17" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="15" lv="3"/>
+      <unit name="Cavalryman E" gx="-3" gy="17" lv="3"/>
+			<unit name="Cavalryman E" gx="-5" gy="15" lv="3"/>
+  		<unit name="Cavalryman E" gx="-5" gy="17" lv="2"/>
+ 	  
+ 	  
+ 	    <unit name="Crossbowman E" gx="-1" gy="39" lv="3"/>
+			<unit name="Crossbowman E" gx="-1" gy="41" lv="3"/>
+      <unit name="Crossbowman E" gx="-3" gy="39" lv="3"/>
+			<unit name="Crossbowman E" gx="-3" gy="41" lv="3"/>
+  		<unit name="Crossbowman E" gx="-5" gy="39" lv="2"/>
+	    <unit name="Crossbowman E" gx="-5" gy="41" lv="3"/>
+      <unit name="Crossbowman E" gx="-7" gy="39" lv="3"/>
+  	  <unit name="Crossbowman E" gx="-7" gy="41" lv="3"/> 
+ 	  
+  </group>
+
+<dialog dialog="9" head="5"/>  
+
+<group time="100">
+
+ 		    	
+	    <unit name="Boss5" gx="-1" gy="16" lv="3"/>  	
+	    <unit name="Cavalryman E" gx="-4" gy="15" lv="2"/>
+	    <unit name="Cavalryman E" gx="-4" gy="17" lv="3"/>
+			<unit name="Cavalryman E" gx="-7" gy="15" lv="2"/>
+	    <unit name="Cavalryman E" gx="-7" gy="17" lv="3"/>
+	    <unit name="Cavalryman E" gx="-10" gy="15" lv="2"/>
+	    <unit name="Cavalryman E" gx="-10" gy="17" lv="3"/>
+	    <unit name="Cavalryman E" gx="-13" gy="15" lv="2"/>
+	    <unit name="Cavalryman E" gx="-13" gy="17" lv="3"/>
+     
+     
+     	<unit name="Boss2" gx="-1" gy="40" lv="3"/>
+	    <unit name="Crossbowman E" gx="-3" gy="39" lv="3"/>
+	    <unit name="Crossbowman E" gx="-3" gy="41" lv="3"/>
+			<unit name="Crossbowman E" gx="-5" gy="39" lv="2"/>
+	    <unit name="Crossbowman E" gx="-5" gy="41" lv="3"/>
+	    <unit name="Crossbowman E" gx="-7" gy="39" lv="3"/>
+  	  <unit name="Crossbowman E" gx="-7" gy="41" lv="3"/> 
+	    <unit name="Crossbowman E" gx="-9" gy="39" lv="3"/>
+  	  <unit name="Crossbowman E" gx="-9" gy="41" lv="3"/> 
+  	  <unit name="Crossbowman E" gx="-11" gy="39" lv="3"/>
+  	  <unit name="Crossbowman E" gx="-11" gy="41" lv="3"/> 
+		 
+</group>
+  
+<group time="150">
+  
+   <unit name="Paladin E" gx="-1" gy="16" lv="3"/>  	
+   <unit name="Paladin E" gx="-1" gy="40" lv="2"/>
+ </group>
+ 
+  <dialog dialog="4" head="0"/>
+  
+ </wave>
+ 
+</level>

@@ -1,0 +1,606 @@
+﻿<level mode="normal" goldrate="0.95" map="2"  award="200">
+				
+  <wave>
+
+	<group time="5">
+			<unit name="bugler" gx="-3" gy="18"/>
+	</group>
+	
+	<dialog dialog="19" head="0"/>	
+	
+	<group time="10">
+		 
+		  <unit name="Soldier E" gx="-2" gy="12"/> 
+	  	<unit name="Soldier E" gx="-2" gy="13"/>
+	  	
+			<unit name="Peasant E" gx="-4" gy="11"/>
+			<unit name="Peasant E" gx="-4" gy="12"/>
+			<unit name="Peasant E" gx="-4" gy="13"/>
+			<unit name="Peasant E" gx="-4" gy="14"/>
+				
+			<unit name="Peasant E" gx="-6" gy="11"/>
+			<unit name="Peasant E" gx="-6" gy="12"/>
+			<unit name="Peasant E" gx="-6" gy="13"/>
+			<unit name="Peasant E" gx="-6" gy="14"/>	
+					
+			<unit name="Peasant E" gx="-8" gy="11"/>
+			<unit name="Peasant E" gx="-8" gy="12"/>
+			<unit name="Peasant E" gx="-8" gy="13"/>
+			<unit name="Peasant E" gx="-8" gy="14"/>		
+			
+		  <unit name="Soldier E" gx="-2" gy="38"/> 
+	  	<unit name="Soldier E" gx="-2" gy="39"/>
+	  	
+			<unit name="Peasant E" gx="-4" gy="37"/>
+			<unit name="Peasant E" gx="-4" gy="38"/>
+			<unit name="Peasant E" gx="-4" gy="39"/>
+			<unit name="Peasant E" gx="-4" gy="40"/>
+			
+			<unit name="Peasant E" gx="-6" gy="37"/>
+			<unit name="Peasant E" gx="-6" gy="38"/>
+			<unit name="Peasant E" gx="-6" gy="39"/>
+			<unit name="Peasant E" gx="-6" gy="40"/>	
+			
+		  <unit name="Peasant E" gx="-8" gy="37"/>
+			<unit name="Peasant E" gx="-8" gy="38"/>
+			<unit name="Peasant E" gx="-8" gy="39"/>
+			<unit name="Peasant E" gx="-8" gy="40"/>	
+					
+</group>
+		
+		<group time="30">
+		
+			<unit name="Pikeman E" gx="-2" gy="24"/>
+			<unit name="Pikeman E" gx="-2" gy="25"/>	
+					
+			<unit name="Spearman E" gx="-4" gy="23"/>
+			<unit name="Spearman E" gx="-4" gy="24"/>
+			<unit name="Spearman E" gx="-4" gy="25"/>
+			<unit name="Spearman E" gx="-4" gy="26"/>
+
+			<unit name="Spearman E" gx="-6" gy="23"/>
+			<unit name="Spearman E" gx="-6" gy="24"/>
+			<unit name="Spearman E" gx="-6" gy="25"/>
+			<unit name="Spearman E" gx="-6" gy="26"/>
+					
+			<unit name="Spearman E" gx="-8" gy="23"/>
+			<unit name="Spearman E" gx="-8" gy="24"/>
+			<unit name="Spearman E" gx="-8" gy="25"/>
+			<unit name="Spearman E" gx="-8" gy="26"/>
+		</group>		
+			
+	
+	<group time="40">
+			<unit name="Archer E" gx="-4" gy="16"/>
+			<unit name="Archer E" gx="-4" gy="18"/>
+			<unit name="Archer E" gx="-4" gy="20"/>
+			<unit name="Archer E" gx="-4" gy="22"/>
+		
+			<unit name="Archer E" gx="-4" gy="28"/>
+			<unit name="Archer E" gx="-4" gy="30"/>
+			<unit name="Archer E" gx="-4" gy="32"/>
+			<unit name="Archer E" gx="-4" gy="34"/>
+	</group>
+
+	<group time="85">
+		 
+		  <unit name="Soldier E" gx="-2" gy="12"/> 
+			<unit name="Peasant E" gx="-3" gy="11"/>
+			<unit name="Peasant E" gx="-3" gy="13"/>
+	
+			<unit name="Peasant E" gx="-5" gy="11"/>
+			<unit name="Peasant E" gx="-5" gy="13"/>
+		
+			<unit name="Peasant E" gx="-7" gy="11"/>
+			<unit name="Peasant E" gx="-7" gy="13"/>
+			
+			<unit name="Peasant E" gx="-9" gy="11"/>
+			<unit name="Peasant E" gx="-9" gy="13"/>
+		
+			<unit name="Peasant E" gx="-11" gy="11"/>
+			<unit name="Peasant E" gx="-11" gy="13"/>
+	
+					
+			<unit name="Peasant E" gx="-13" gy="11"/>
+			<unit name="Peasant E" gx="-13" gy="13"/>
+			
+		  <unit name="Soldier E" gx="-2" gy="38"/> 
+	  	
+	  	
+			<unit name="Peasant E" gx="-3" gy="37"/>
+			<unit name="Peasant E" gx="-3" gy="39"/>
+
+			
+			<unit name="Peasant E" gx="-5" gy="37"/>
+			<unit name="Peasant E" gx="-5" gy="39"/>
+
+			<unit name="Peasant E" gx="-7" gy="37"/>
+			<unit name="Peasant E" gx="-7" gy="39"/>
+
+			<unit name="Peasant E" gx="-9" gy="37"/>
+			<unit name="Peasant E" gx="-9" gy="39"/>	
+		
+			<unit name="Peasant E" gx="-11" gy="37"/>
+			<unit name="Peasant E" gx="-11" gy="39"/>	
+			
+		  <unit name="Peasant E" gx="-13" gy="37"/>
+			<unit name="Peasant E" gx="-13" gy="39"/>
+					
+		</group>				
+
+</wave>
+
+		
+		<wave>
+		
+		<group time="5">
+			<unit name="bugler" gx="-3" gy="28"/>
+		</group>
+		
+		<dialog dialog="1" head="0"/>
+		
+		<group time="10">
+			<unit name="Soldier E" gx="-3" gy="23"/>
+			<unit name="Soldier E" gx="-2" gy="24" lv="2"/>
+			<unit name="Soldier E" gx="-3" gy="25"/>
+			
+		  <unit name="Peasant E" gx="-4" gy="22" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="26" />
+			<unit name="Peasant E" gx="-5" gy="27" />
+			<unit name="Peasant E" gx="-5" gy="21" lv="2"/>
+			
+			<unit name="Pikeman E" gx="-5" gy="23" lv="2"/>
+			<unit name="Pikeman E" gx="-5" gy="25" lv="2"/>			
+			<unit name="Spearman E" gx="-7" gy="23" />
+			<unit name="Spearman E" gx="-7" gy="25" lv="2"/>
+			<unit name="Spearman E" gx="-9" gy="23" />
+			<unit name="Spearman E" gx="-9" gy="25" lv="2"/>	
+			
+			<unit name="Spearman E" gx="-11" gy="23"/>
+			<unit name="Spearman E" gx="-11" gy="25"/>
+		</group>
+		
+		<group time="40">
+			
+			<unit name="Viking" gx="-4" gy="11" lv="2"/>
+			<unit name="Viking" gx="-3" gy="12"/>
+			<unit name="Viking" gx="-2" gy="13" lv="2"/>
+			<unit name="Viking" gx="-3" gy="14"/>
+			<unit name="Viking" gx="-4" gy="15" lv="2"/>
+						
+			<unit name="Viking" gx="-7" gy="11" lv="2"/>
+			<unit name="Viking" gx="-6" gy="12"/>
+			<unit name="Viking" gx="-5" gy="13" lv="2"/>
+			<unit name="Viking" gx="-6" gy="14"/>
+			<unit name="Viking" gx="-7" gy="15" lv="2"/>
+	</group>
+		
+	<group time="60">
+		  <unit name="Viking" gx="-4" gy="38" lv="2"/>
+			<unit name="Viking" gx="-3" gy="39"/>
+			<unit name="Viking" gx="-2" gy="40" lv="2"/>
+			<unit name="Viking" gx="-3" gy="41"/>
+			<unit name="Viking" gx="-4" gy="42" lv="2"/>
+						
+			<unit name="Viking" gx="-7" gy="38" lv="2"/>
+			<unit name="Viking" gx="-6" gy="39"/>
+			<unit name="Viking" gx="-5" gy="40" lv="2"/>
+			<unit name="Viking" gx="-6" gy="41"/>
+			<unit name="Viking" gx="-7" gy="42" lv="2"/>
+
+		</group>
+		
+		
+	  <group time="90">
+	  	<unit name="Archer E" gx="-4" gy="22" lv="2"/>
+		  <unit name="Archer E" gx="-4" gy="23"/>
+			<unit name="Archer E" gx="-4" gy="24" lv="2"/>
+			<unit name="Archer E" gx="-4" gy="25"/>
+		
+			<unit name="Archer E" gx="-6" gy="22"/>
+			<unit name="Archer E" gx="-6" gy="23" lv="2"/>
+			<unit name="Archer E" gx="-6" gy="24"/>
+			<unit name="Archer E" gx="-6" gy="25" lv="2"/>
+
+	    <unit name="Soldier E" gx="-3" gy="11"/>
+			<unit name="Soldier E" gx="-2" gy="12" lv="2"/>
+			<unit name="Soldier E" gx="-3" gy="13"/>
+			
+		  <unit name="Peasant E" gx="-3" gy="12" />
+			<unit name="Peasant E" gx="-4" gy="12" lv="2"/>
+			<unit name="Peasant E" gx="-5" gy="12"/>
+			<unit name="Peasant E" gx="-6" gy="12" lv="2"/>
+
+      <unit name="Soldier E" gx="-3" gy="39"/>
+			<unit name="Soldier E" gx="-2" gy="40" lv="2"/>
+			<unit name="Soldier E" gx="-3" gy="41"/>
+			
+		  <unit name="Peasant E" gx="-3" gy="40" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="40"/>
+			<unit name="Peasant E" gx="-5" gy="40" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="40"/>
+
+		</group>
+		
+		</wave>
+		
+		
+		
+		<wave>
+		
+	
+	
+		
+		<group time="5">
+			<unit name="bugler" gx="-3" gy="20"/>
+		</group>
+		
+		<dialog dialog="2" head="0"/>
+		<group time="15">
+	
+			<unit name="Spearman E" gx="-2" gy="10"/>
+			<unit name="Spearman E" gx="-2" gy="11" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="12"/>	
+			
+			<unit name="Peasant E" gx="-4" gy="13"/>
+			<unit name="Peasant E" gx="-4" gy="14" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="15"/>		
+					
+					
+			<unit name="Spearman E" gx="-2" gy="16"/>
+			<unit name="Spearman E" gx="-2" gy="17" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="18"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="19"/>
+			<unit name="Peasant E" gx="-4" gy="20" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="21"/>
+			
+			<unit name="Spearman E" gx="-2" gy="22"/>
+			<unit name="Spearman E" gx="-2" gy="23" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="24"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="25"/>
+			<unit name="Peasant E" gx="-4" gy="26" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="27"/>		
+			
+			<unit name="Spearman E" gx="-2" gy="28"/>
+			<unit name="Spearman E" gx="-2" gy="29" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="30"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="31"/>
+			<unit name="Peasant E" gx="-4" gy="32" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="33"/>	
+			
+			<unit name="Spearman E" gx="-2" gy="34"/>
+			<unit name="Spearman E" gx="-2" gy="35" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="36"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="37"/>
+			<unit name="Peasant E" gx="-4" gy="38" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="39"/>		
+		</group>
+		
+		
+		<group time="60">
+		  <unit name="Spearman E" gx="-2" gy="10" lv="2"/>
+			<unit name="Pikeman E" gx="-1" gy="11" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="12" lv="2"/>	
+			
+			<unit name="Peasant E" gx="-4" gy="13" lv="2"/>
+			<unit name="Soldier E" gx="-3" gy="14" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="15" lv="2"/>		
+					
+					
+			<unit name="Spearman E" gx="-2" gy="16" lv="2"/>
+			<unit name="Pikeman E" gx="-1" gy="17" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="18" lv="2"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="19" lv="2"/>
+			<unit name="Soldier E" gx="-3" gy="20" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="21" lv="2"/>
+			
+			<unit name="Spearman E" gx="-2" gy="22" lv="3"/>
+			<unit name="Pikeman E" gx="-1" gy="23" lv="3"/>
+			<unit name="Spearman E" gx="-2" gy="24" lv="3"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="25" lv="2"/>
+			<unit name="Soldier E" gx="-3" gy="26" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="27" lv="2"/>		
+			
+			<unit name="Spearman E" gx="-2" gy="28" lv="2"/>
+			<unit name="Pikeman E" gx="-1" gy="29" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="30" lv="2"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="31" lv="3"/>
+			<unit name="Soldier E" gx="-3" gy="32" lv="3"/>
+			<unit name="Peasant E" gx="-4" gy="33" lv="3"/>	
+
+			<unit name="Spearman E" gx="-2" gy="34" lv="2"/>
+			<unit name="Pikeman E" gx="-1" gy="35" lv="2"/>
+			<unit name="Spearman E" gx="-2" gy="36" lv="2"/>		
+			
+			<unit name="Peasant E" gx="-4" gy="37" lv="2"/>
+			<unit name="Soldier E" gx="-3" gy="38" lv="2"/>
+			<unit name="Peasant E" gx="-4" gy="39" lv="2"/>	
+		
+	</group>
+	
+	
+		</wave>
+	
+ <wave>	
+   
+   <group time="5">
+			<unit name="bugler" gx="-3" gy="25"/>
+	 </group>
+	 
+		<dialog dialog="3" head="0"/>   
+		
+   <group time="10">
+      <unit name="Soldier E" gx="-5" gy="13" lv="2"/> 
+      
+      <unit name="Peasant E" gx="-2" gy="12" lv="2"/> 
+	  	<unit name="Peasant E" gx="-2" gy="14" lv="2"/>
+	  		  	
+			<unit name="Peasant E" gx="-4" gy="10" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="10" lv="2"/>
+
+      <unit name="Peasant E" gx="-4" gy="16" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="16" lv="2"/>
+			
+			<unit name="Peasant E" gx="-8" gy="12" lv="2"/>
+			<unit name="Peasant E" gx="-8" gy="14" lv="2"/>
+	</group>	
+			
+	<group time="20">
+		
+      <unit name="Soldier E" gx="-5" gy="23" lv="2"/> 
+      
+      <unit name="Peasant E" gx="-2" gy="22"/> 
+	  	<unit name="Peasant E" gx="-2" gy="24" lv="2"/>
+	  		  	
+			<unit name="Peasant E" gx="-4" gy="20"/>
+			<unit name="Peasant E" gx="-6" gy="20" lv="2"/>
+
+      <unit name="Peasant E" gx="-4" gy="26"/>
+			<unit name="Peasant E" gx="-6" gy="26"/>
+			
+			<unit name="Peasant E" gx="-8" gy="22"/>
+			<unit name="Peasant E" gx="-8" gy="24"/>
+	</group>	
+	
+	
+	<group time="30">
+      <unit name="Soldier E" gx="-5" gy="33" lv="2"/> 
+      
+      <unit name="Peasant E" gx="-2" gy="32" lv="2"/> 
+	  	<unit name="Peasant E" gx="-2" gy="34" lv="2"/>
+	  		  	
+			<unit name="Peasant E" gx="-4" gy="30" lv="4"/>
+			<unit name="Peasant E" gx="-6" gy="30" lv="3"/>
+
+      <unit name="Peasant E" gx="-4" gy="36" lv="4"/>
+			<unit name="Peasant E" gx="-6" gy="36" lv="2"/>
+			
+			<unit name="Peasant E" gx="-8" gy="32" lv="2"/>
+			<unit name="Peasant E" gx="-8" gy="34" lv="2"/>
+	</group>	
+		
+	
+	<group time="40">
+      <unit name="Pikeman E" gx="-5" gy="18" lv="4"/> 
+      
+      <unit name="Spearman E" gx="-2" gy="17"/> 
+	  	<unit name="Spearman E" gx="-2" gy="19" lv="3"/>
+	  		  	
+			<unit name="Spearman E" gx="-4" gy="15"/>
+			<unit name="Spearman E" gx="-6" gy="15" lv="3"/>
+
+      <unit name="Spearman E" gx="-4" gy="21"/>
+			<unit name="Spearman E" gx="-6" gy="21" lv="3"/>
+			
+			<unit name="Spearman E" gx="-8" gy="17"/>
+			<unit name="Spearman E" gx="-8" gy="19"/>
+			
+	</group>	
+	
+
+	<group time="50">
+      <unit name="Pikeman E" gx="-5" gy="28" lv="2"/> 
+      
+      <unit name="Spearman E" gx="-2" gy="27" lv="2"/> 
+	  	<unit name="Spearman E" gx="-2" gy="29" lv="4"/>
+	  		  	
+			<unit name="Spearman E" gx="-4" gy="25" lv="2"/>
+			<unit name="Spearman E" gx="-6" gy="25" lv="3"/>
+
+      <unit name="Spearman E" gx="-4" gy="31" lv="2"/>
+			<unit name="Spearman E" gx="-6" gy="31" lv="3"/>
+			
+			<unit name="Spearman E" gx="-8" gy="27" lv="2"/>
+			<unit name="Spearman E" gx="-8" gy="29" lv="2"/>
+			
+	</group>	
+	
+
+	<group time="60">
+      <unit name="Pikeman E" gx="-5" gy="38" lv="2"/> 
+      
+      <unit name="Spearman E" gx="-2" gy="37" lv="2"/> 
+	  	<unit name="Spearman E" gx="-2" gy="39" lv="3"/>
+	  		  	
+			<unit name="Spearman E" gx="-4" gy="35" lv="2"/>
+			<unit name="Spearman E" gx="-6" gy="35" lv="3"/>
+
+      <unit name="Spearman E" gx="-4" gy="41" lv="4"/>
+			<unit name="Spearman E" gx="-6" gy="41" lv="2"/>
+			
+			<unit name="Spearman E" gx="-8" gy="37" lv="2"/>
+			<unit name="Spearman E" gx="-8" gy="39" lv="2"/>
+			
+	</group>	
+	
+	
+	
+	   <group time="70">
+      <unit name="Soldier E" gx="-5" gy="13" lv="4"/> 
+      
+      <unit name="Peasant E" gx="-2" gy="12" lv="3"/> 
+	  	<unit name="Peasant E" gx="-2" gy="14" lv="2"/>
+	  		  	
+			<unit name="Peasant E" gx="-4" gy="10" lv="3"/>
+			<unit name="Peasant E" gx="-6" gy="10"  lv="2"/>
+
+      <unit name="Peasant E" gx="-4" gy="16" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="16" lv="2"/>
+			
+			<unit name="Peasant E" gx="-8" gy="12" lv="2"/>
+			<unit name="Peasant E" gx="-8" gy="14"/>
+	</group>	
+			
+	<group time="80">
+		
+      <unit name="Soldier E" gx="-5" gy="23" lv="3"/> 
+      
+      <unit name="Peasant E" gx="-2" gy="22" lv="2"/> 
+	  	<unit name="Peasant E" gx="-2" gy="24" lv="2"/>
+	  		  	
+			<unit name="Peasant E" gx="-4" gy="20" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="20" lv="2"/>
+
+      <unit name="Peasant E" gx="-4" gy="26" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="26" lv="2"/>
+			
+			<unit name="Peasant E" gx="-8" gy="22"/>
+			<unit name="Peasant E" gx="-8" gy="24"/>
+	</group>	
+	
+	
+	<group time="90">
+      <unit name="Soldier E" gx="-5" gy="33" lv="3"/> 
+      
+      <unit name="Peasant E" gx="-2" gy="32" lv="2"/> 
+	  	<unit name="Peasant E" gx="-2" gy="34" lv="3"/>
+	  		  	
+			<unit name="Peasant E" gx="-4" gy="30" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="30" lv="3"/>
+
+      <unit name="Peasant E" gx="-4" gy="36" lv="2"/>
+			<unit name="Peasant E" gx="-6" gy="36" lv="2"/>
+			
+			<unit name="Peasant E" gx="-8" gy="32" lv="2"/>
+			<unit name="Peasant E" gx="-8" gy="34" lv="2"/>
+	</group>	
+		
+	
+ </wave>
+ 
+ 
+ <wave>
+ 	
+ 	<group time="5">
+ 
+ 	</group>	
+ 	<dialog dialog="2" head="0"/>
+ 	
+<group time="10">
+ 			
+ 		 <unit name="Peasant E" gx="-4" gy="23"/> 
+ 		 <unit name="Peasant E" gx="-4" gy="24" lv="2"/> 
+  	 <unit name="Soldier E" gx="-2" gy="25" lv="3"/> 
+  	 <unit name="Peasant E" gx="-4" gy="26" lv="2"/> 
+  	 <unit name="Peasant E" gx="-4" gy="27"/> 
+  	 
+  
+		 <unit name="Archer E" gx="-15" gy="13" lv="2"/>
+		 <unit name="Archer E" gx="-15" gy="15" lv="3"/>
+		 <unit name="Archer E" gx="-15" gy="17" lv="3"/>
+		 <unit name="Archer E" gx="-15" gy="19"/>
+		
+		 <unit name="Archer E" gx="-15" gy="31"/>
+		 <unit name="Archer E" gx="-15" gy="33" lv="2"/>
+		 <unit name="Archer E" gx="-15" gy="35" lv="2"/>
+		 <unit name="Archer E" gx="-15" gy="37"/>
+	
+ 	
+</group>	 
+
+<group time="25">
+	
+		 <unit name="Peasant E" gx="-1" gy="21" lv="2"/> 
+ 	   <unit name="Peasant E" gx="-1" gy="22" lv="4"/> 
+ 	   <unit name="Peasant E" gx="-1" gy="23" lv="2"/> 
+  	 <unit name="Peasant E" gx="-1" gy="24" lv="2"/> 
+  	 
+  	 <unit name="Peasant E" gx="-1" gy="26" lv="3"/> 
+ 	   <unit name="Peasant E" gx="-1" gy="27" lv="1"/> 
+ 	   <unit name="Peasant E" gx="-1" gy="28" lv="2"/> 
+  	 <unit name="Peasant E" gx="-1" gy="29" lv="2"/> 
+  	 
+ 	   <unit name="Soldier E" gx="-2" gy="20" lv="2"/> 
+ 	   <unit name="Soldier E" gx="-2" gy="21" lv="2"/> 
+ 	   <unit name="Soldier E" gx="-4" gy="22" lv="2"/> 
+  	 <unit name="Soldier E" gx="-4" gy="23" lv="2"/> 
+  	 <unit name="Soldier E" gx="-6" gy="23" lv="3"/> 
+  	 <unit name="Soldier E" gx="-6" gy="24" lv="4"/> 
+  	 <unit name="Swordman E" gx="-8" gy="25" lv="5"/> 
+  	 <unit name="Soldier E" gx="-6" gy="26" lv="4"/> 
+  	 <unit name="Soldier E" gx="-6" gy="27" lv="3"/> 
+  	 <unit name="Soldier E" gx="-4" gy="27" lv="2"/> 
+ 	   <unit name="Soldier E" gx="-4" gy="28" lv="2"/> 
+ 	   <unit name="Soldier E" gx="-2" gy="29" lv="2"/> 
+  	 <unit name="Soldier E" gx="-2" gy="30" lv="2"/> 
+  	 
+</group>	
+ 
+ <group time="55">
+ 			
+ 		 <unit name="Spearman E" gx="-4" gy="23"/> 
+ 		 <unit name="Spearman E" gx="-4" gy="24"/> 
+  	 <unit name="Pikeman E" gx="-2" gy="25" lv="2"/> 
+  	 <unit name="Spearman E" gx="-4" gy="26"/> 
+  	 <unit name="Spearman E" gx="-4" gy="27"/> 
+  	 
+ 	   <unit name="Archer E" gx="-8" gy="17"/>
+		 <unit name="Archer E" gx="-8" gy="18" lv="2"/>
+		 <unit name="Archer E" gx="-8" gy="19"/>
+		 <unit name="Archer E" gx="-8" gy="20" lv="2"/>
+		
+		 <unit name="Archer E" gx="-8" gy="30" lv="2"/>
+		 <unit name="Archer E" gx="-8" gy="31"/>
+		 <unit name="Archer E" gx="-8" gy="32" lv="2"/>
+		 <unit name="Archer E" gx="-8" gy="33"/>
+</group>	 
+
+
+
+<group time="65">
+	   <unit name="Spearman E" gx="-8" gy="20"/> 
+ 	   <unit name="Spearman E" gx="-8" gy="21"/> 
+ 	   <unit name="Spearman E" gx="-8" gy="22"/> 
+  	 <unit name="Spearman E" gx="-8" gy="23" lv="2"/> 
+ 	 
+ 	   <unit name="Pikeman E" gx="-6" gy="21" lv="2"/> 
+ 	   <unit name="Pikeman E" gx="-6" gy="22" lv="2"/> 
+  	 <unit name="Pikeman E" gx="-6" gy="23" lv="2"/> 
+  	 <unit name="Pikeman E" gx="-4" gy="23" lv="3"/> 
+  	 <unit name="Pikeman E" gx="-4" gy="24" lv="4"/> 
+  	 <unit name="Axeman E" gx="-2" gy="25" lv="5"/> 
+  	 <unit name="Pikeman E" gx="-4" gy="26" lv="4"/> 
+  	 <unit name="Pikeman E" gx="-4" gy="27" lv="3"/> 
+  	 <unit name="Pikeman E"  gx="-6" gy="27" lv="2"/> 
+ 	   <unit name="Pikeman E" gx="-6" gy="28" lv="2"/> 
+ 	   <unit name="Pikeman E" gx="-6" gy="29" lv="2"/> 
+  	
+  	 <unit name="Spearman E" gx="-8" gy="27" lv="2"/> 
+ 	   <unit name="Spearman E" gx="-8" gy="28"/> 
+ 	   <unit name="Spearman E" gx="-8" gy="29"/> 
+  	 <unit name="Spearman E" gx="-8" gy="30"/> 
+  	 
+</group>	
+ 
+  <dialog dialog="4" head="0"/>
+  	
+ 	 </wave>
+ 
+</level>

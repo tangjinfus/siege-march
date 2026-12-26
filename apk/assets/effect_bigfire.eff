@@ -1,0 +1,46 @@
+<effect name="bigfire">
+	<emitter name="cloud" life="1.0">
+		<param name="settings" mode="cont" type="area" width="10" height="10"/>
+		<param name="image" file="cloud2.png" blend="alpha" width="32" height="32"/>
+		<param name="life" min="0.11" max="0.13"/>
+		<param name="angle" min="0.0" max="360.0"/>
+		<param name="rotangle" type="random" min="0.0" max="360.0"/>
+		<param name="speed" min="30.0" max="30.0"/>
+		<param name="gravity" min="0.0" max="0.0"/>
+		<param name="scale" min="0.7" max="0.8"/>
+		<param name="rotspeed" min="0.4" max="1.0"/>
+		<param name="r" min="255" max="255"/>
+		<param name="g" min="255" max="255"/>
+		<param name="b" min="255" max="255"/>
+		<param name="a" min="255" max="255"/>	
+		<param name="timetrack">
+			<track time="0.0" quantity="70.0"/>
+		</param>
+		<param name="lifetrack">
+			<track life="0.0" speed="1.0" gravity="0.0" scale="2.0" rotspeed="1.0" r="0.5" g="0.5" b="0.5" a="0.4"/>
+			<track life="1.0" speed="1.0" gravity="0.0" scale="0.2" rotspeed="1.0" r="1.5" g="0.5" b="0.5" a="0.0"/>
+		</param>
+	</emitter>
+	<emitter name="cloud" life="1.0">
+		<param name="settings" mode="cont" type="area" width="10" height="10"/>
+		<param name="image" file="particle1.png" blend="add" width="32" height="32"/>
+		<param name="life" min="0.13" max="0.2"/>
+		<param name="angle" min="0.0" max="360.0"/>
+		<param name="rotangle" type="random" min="0.0" max="360.0"/>
+		<param name="speed" min="20.0" max="25.0"/>
+		<param name="gravity" min="0.0" max="0.0"/>
+		<param name="scale" min="0.4" max="0.6"/>
+		<param name="rotspeed" min="0.4" max="1.0"/>
+		<param name="r" min="255" max="255"/>
+		<param name="g" min="255" max="255"/>
+		<param name="b" min="255" max="255"/>
+		<param name="a" min="255" max="255"/>	
+		<param name="timetrack">
+			<track time="0.0" quantity="100.0"/>
+		</param>
+		<param name="lifetrack">
+			<track life="0.0" speed="1.0" gravity="0.0" scale="3.2" rotspeed="1.0" r="0.70" g="0.42" b="0.2" a="0.8"/>
+			<track life="1.0" speed="1.0" gravity="0.0" scale="0.2" rotspeed="1.0" r="0.35" g="0.21" b="0.1" a="0.3"/>
+		</param>
+	</emitter>
+</effect>

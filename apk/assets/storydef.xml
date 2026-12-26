@@ -1,0 +1,16 @@
+<Story>
+	<Level id="1" image="story_01.png" w="337" h="192"/>
+	<Level id="2" image="story_02.png" w="311" h="207"/>
+	<Level id="3" image="story_03.png" w="313" h="208"/>
+	<Level id="4" image="story_04.png" w="169" h="225"/>
+	<Level id="5" image="story_05.png" w="234" h="218"/>
+	<Level id="6" image="story_06.png" w="284" h="212"/>
+	<Level id="7" image="story_07.png" w="316" h="210"/>
+	<Level id="8" image="story_08.png" w="174" h="223"/>
+	<Level id="9" image="story_09.png" w="329" h="206"/>
+	<Level id="10" image="story_10.png" w="264" h="222"/>
+	<Level id="11" image="glory.png" w="246" h="231"/>
+	<Level id="12" image="crusader_01.png" w="305" h="207"/>
+	<Level id="13" image="crusader_02.png" w="239" h="234"/>
+	<Level id="14" image="crusader_03.png" w="297" h="219"/>
+</Story>

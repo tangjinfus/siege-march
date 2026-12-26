@@ -1,0 +1,17 @@
+<Texture name="mui_tw.png" />
+<Images>
+    <Image name="button_crusader.png" x="249" y="84" w="158" h="40" refx="-1" refy="0" />
+    <Image name="button_crusader_lock.png" x="131" y="131" w="159" h="40" refx="-1" refy="0" />
+    <Image name="button_crusader_press.png" x="1" y="335" w="206" h="87" refx="24" refy="26" />
+    <Image name="button_glorymode.png" x="119" y="90" w="129" h="40" refx="0" refy="0" />
+    <Image name="button_glorymode_lock.png" x="1" y="165" w="129" h="40" refx="0" refy="0" />
+    <Image name="button_glorymode_press.png" x="291" y="125" w="177" h="87" refx="26" refy="26" />
+    <Image name="button_help.png" x="1" y="124" w="69" h="40" refx="-1" refy="0" />
+    <Image name="button_help_press.png" x="1" y="36" w="117" h="87" refx="25" refy="26" />
+    <Image name="button_moregames.png" x="1" y="1" w="106" h="34" refx="0" refy="-1" />
+    <Image name="button_moregames_press.png" x="237" y="1" w="153" h="82" refx="25" refy="25" />
+    <Image name="button_options_m.png" x="131" y="172" w="69" h="40" refx="-1" refy="0" />
+    <Image name="button_options_m_press.png" x="119" y="1" w="117" h="88" refx="25" refy="26" />
+    <Image name="button_storymode.png" x="1" y="206" w="129" h="40" refx="-1" refy="-1" />
+    <Image name="button_storymode_press.png" x="1" y="247" w="177" h="87" refx="25" refy="25" />
+</Images>
