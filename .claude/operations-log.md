@@ -317,3 +317,52 @@
 - 未重复造轮子：未新增任何 .so 代码洞或重定位逻辑，无需改 patch_arm64.py/verify_reloc_sim.py。
 - 写入范围：`tools/gen_upgradedef.py`、`tools/build_apk.py`、`.gitignore`、`.gitattributes`、
   `build/xml/upgradedef.xml`、`dist/`、`.claude/`、`.cache/`；无项目外写入。
+
+## 本轮操作 - 尸体持久化与箭矢燃烧（2026-12-27 10:00 ~ 12:00）
+1. 只读调查结论：
+   - `CUnit::OnDead` 0x727c8 的 w2=(timer>2.0) 与死亡动画无关，不阻断会每帧重复结算金币；
+     结算尾部 0x72898/0x7295c 原为 `b ChangeState(0x4000)` 直接移除尸体。
+   - `CUnit::Update` 0x73854 `bl OnDead`（0x7385c 原字 0x97FF319D）是每帧死亡状态入口。
+   - `ChangeState` 0x2000 分支 0x717ac `str s0,[x19,#0x36c]`（0xBD036E60）清零死亡计时。
+   - `CFlyObject::Update` 0x7c610 `ldr w3,[x19,#0x7c]`（0xB9407E63）是箭矢落点判定入口；
+     原生沥青点燃路径 0x7c6f4 调 PlaySE(0x15/0x16) + `CPitch::Burn`（effect_burn.eff @0x103fa8）。
+   - `CUnit+0x444` 全二进制无 CUnit 引用，用作燃烧计时字段；`[0x2f0]` 为单位特效槽，
+     由 `CUnit::Update` 0x7373c 每帧 Update+IsLive 回收、`CUnit::Render` 0x70a6c 渲染。
+2. 实施方案（`src/auto_hook.s` 追加 4 个函数 + 5 个补丁点，CAVE2 用至 0x80BD4）：
+   - `corpse_update`：0x7385c 替代 `bl OnDead`，按 `[0x444]` 状态机控制燃烧倒计时与保留。
+   - `corpse_dead_tail`：0x72898/0x7295c 替代 `b ChangeState(0x4000)`，保留尸体并写 -1.0f 哨兵。
+   - `corpse_init`：0x717ac 清零 `[0x36c]` 与 `[0x444]`。
+   - `corpse_arrow_hook`：0x7c610 替代 `ldr w3,[x19,#0x7c]`，无活敌时点燃同格尸体并走 0x7c560。
+3. 构建与静态校验：
+   - clang 交叉汇编 `.tools/auto_hook.o` .text 0xb34；`patch_arm64.py` 通过（auto_hook 717 条指令、
+     外部分支 15、adrp 页 3；hook 384 条）；`verify_reloc_sim.py` 通过（cave1 384、cave2 717）。
+   - `.so` sha256 `6dc6d9f794a07583a2badb9d53314ce0fa5cbd8f7cdba655aee458433f2e320d`。
+   - APK 48,796,635 字节 sha256 `6494f3d0c8b0fb2d41b35c998a70d451b6a4605dba7b8e4409796efc80fbebae`，
+     `adb install -r` 成功。
+4. 实机验证（平板 HA1F1T81，第 1 关 96x60 大地图）：
+   - 第 2/3 天战斗自动索敌接战、Victory 专家/大师正常进入下一天；混战后多具敌方尸体
+     （持斧维京人等）持续可见不消失（`verify43_16.png`→`verify43_18.png` 间隔 4 秒以上）。
+   - 第 4 天部署批量放置 81 名弓箭手（竖阵，97→16/1001 显示，金币 9897060→98950580），
+     开战后弓手齐射，Victory 专家 +186。
+   - 第 5 天弓手齐射 + 近战接战，`verify43_d5_5/6/7/8` 可见箭矢飞行与敌方尸体，
+     Victory 专家 +386；全程 pid 6195 存活，`logcat -b crash` 无新增。
+   - 金币只结算一次：第 5 天从 98950766 递增至 98951152（+386），未见重复结算。
+5. 已知行为与限制（记入上下文摘要）：尸体留在 cell+0x10 链表使 flags 0x80 置位，
+   尸体格暂不能放兵/建筑，燃烧消失后恢复；无死亡动画单位保持原版直接移除。
+
+## 编码前检查 - 尸体持久化与箭矢燃烧
+- 已查阅上下文摘要：`.claude/context-summary-尸体与燃烧.md`
+- 复用组件：`ecEffectManager::Instance`/`CreateEffect`/`FireAt`、`ecEffect::~ecEffect` D1、
+  `operator delete`、`CSoundRes::PlaySE`、`CUnit::ChangeState`/`OnDead`。
+- 命名/风格：沿用 `ext_<VA>` 外部符号、本地标签 `.cah_*`/`.cu_*`/`.cdt_*`、中文注释。
+- 不重复造轮子：复用原生 `[0x2f0]` 特效槽与 `CUnit::Update` 回收逻辑，未新增特效管理代码。
+
+## 编码后声明 - 尸体持久化与箭矢燃烧
+- 复用：尸体保留复用原 `OnDead` 结算与 `ChangeState(0x2000)` 死亡动画；燃烧特效复用
+  `effect_burn.eff` 与原生 `[0x2f0]` 槽；箭矢命中复用原生 0x7c560 清理路径。
+- 遵循约定：全部外部分支为无条件 `b`/`bl`，条件分支仅跳本地标签；无字面量绝对地址；
+  auto .text 全量反汇编校验通过。
+- 对比相似实现：`SetAddState` 0x72adc 的 `CreateEffect → [0x2f0] → FireAt` 路径与
+  `CPitch::Burn` 0x665d0 的 `effect_burn.eff` 路径均被直接复用。
+- 写入范围：`src/auto_hook.s`、`tools/patch_arm64.py`、`tools/verify_reloc_sim.py`、
+  `.tools/auto_hook.o`、`build/`、`dist/`、`.claude/`、`.cache/`；无项目外写入。

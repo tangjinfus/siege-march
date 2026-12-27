@@ -23,7 +23,7 @@ CAVE = 0x132870
 CAVE_CODE_END = 0x132E70   # circle_blocks 起始：其后为静态数据
 CAVE_TEXT_END = 0x132EE0   # hook .text 总长 0x670
 CAVE2 = 0x800A0
-CAVE2_END = 0x809CC
+CAVE2_END = 0x80BD4   # auto_hook.o .text 总长 0xb34（含尸体与箭矢钩子）
 BASE = 0x7A00000000
 
 
@@ -62,7 +62,9 @@ def main():
                     assert orig in (0x3B7E0, 0x3D610, 0x3DEE0, 0x3EA00, 0x3E2B0, 0x3B750,
                                     0x3D1C0, 0x3C5C0, 0x3D480, 0x3CCA0, 0x3E830, 0x3B5F0,
                                     0x3C900, 0x3C080, 0x40370, 0x3E280, 0x4A224, 0x3C9C0,
-                                    0x3B920, 0x3F770, 0x3E060, 0x3BD20), (name, hex(ins.address), hex(orig))
+                                    0x3B920, 0x3F770, 0x3E060, 0x3BD20,
+                                    0x3FED0, 0x3D440, 0x40080, 0x3B4E0, 0x3FDA0, 0x3E300,
+                                    0x3AFE0, 0x3E5F0, 0x7C560), (name, hex(ins.address), hex(orig))
                     n_ext_branch += 1
             elif ins.mnemonic == "adrp":
                 rd = w & 0x1F
@@ -103,7 +105,8 @@ def main():
                     addr = page + disp
                 orig = addr - BASE
                 assert orig in (0x149EA8, 0x17ADC0, 0x17ADC4, 0x149990, 0x17AB80, 0x149000,
-                                0x1497A8, 0x149770, 0x17ADC8, 0x499B4), (name, hex(ins.address), hex(orig))
+                                0x1497A8, 0x149770, 0x17ADC8, 0x499B4, 0x103FA8, 0x149918), (
+                    name, hex(ins.address), hex(orig))
                 if orig == 0x499B4:
                     # 返回地址常量：adrp+add 与相邻 cmp 配合，并非常规数据访问
                     assert nxt.mnemonic == "add", (name, hex(ins.address), nxt.mnemonic)

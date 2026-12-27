@@ -77,6 +77,16 @@ PATCH_TABLE2_STR2 = 0x78A8C       # -> nop
 # 锁只在 state 0x10 分支清除，带锁且 state==1 时原逻辑 ChangeState(1) 同状态空操作，
 # 导致单位攻击一次后永久不再调用 auto_hook / UnitMainCore。改为无条件 b 0x72ce0。
 PATCH_AI_LOCK = 0x72C28
+# 尸体持久化与箭矢点燃（任务③）：
+#   0x7385c：CUnit::Update state 0x2000 分支 bl OnDead -> bl corpse_update
+#   0x72898/0x7295c：OnDead 两处结算尾部 b ChangeState(0x4000) -> b corpse_dead_tail
+#   0x717ac：ChangeState state 0x2000 分支 str s0,[x19,#0x36c] -> bl corpse_init
+#   0x7c610：CFlyObject::Update 箭矢落点 ldr w3,[x19,#0x7c] -> bl corpse_arrow_hook
+PATCH_ONDEAD_CALL = 0x7385C
+PATCH_ONDEAD_TAIL1 = 0x72898
+PATCH_ONDEAD_TAIL2 = 0x7295C
+PATCH_DEAD_INIT = 0x717AC
+PATCH_ARROW_PARA = 0x7C610
 
 ORIG_POP_CAP_WORD = 0x528000A1        # mov w1, #5
 NEW_POP_CAP_WORD = 0x5284E1E1         # movz w1, #0x270f (9999)
@@ -97,10 +107,16 @@ ORIG_TABLE2_STR2_WORD = 0xB902AC04    # str w4, [x0, #0x2ac]
 ORIG_AI_LOCK_WORD = 0x340005C0        # cbz w0, 0x72ce0（+0x35c 冷却锁为 0 才进入 auto_hook）
 NEW_AI_LOCK_WORD = 0x1400002E         # b 0x72ce0（无条件进入，锁不再阻断 auto_hook）
 NEW_NOP_WORD = 0xD503201F             # nop
+ORIG_ONDEAD_CALL_WORD = 0x97FF319D    # bl 0x3fed0 (CUnit::OnDead)
+ORIG_ONDEAD_TAIL1_WORD = 0x17FF2AEA   # b 0x3d440 (ChangeState 0x4000，camp!=2 结算尾部)
+ORIG_ONDEAD_TAIL2_WORD = 0x17FF2AB9   # b 0x3d440 (ChangeState 0x4000，camp==2 结算尾部)
+ORIG_DEAD_INIT_WORD = 0xBD036E60      # str s0, [x19, #0x36c]
+ORIG_ARROW_PARA_WORD = 0xB9407E63     # ldr w3, [x19, #0x7c]
 
 SYMBOLS = ["batch_hook", "draw_hook", "touch_hook", "tramp_touch_begin",
            "circle_blocks", "form_strings"]
-AUTO_SYMBOLS = ["auto_hook", "guard_pair1", "guard_skip"]
+AUTO_SYMBOLS = ["auto_hook", "guard_pair1", "guard_skip", "corpse_update",
+                "corpse_dead_tail", "corpse_init", "corpse_arrow_hook"]
 # 代码区结束符号：其后为静态数据（.byte / .asciz），不参与反汇编指令校验
 HOOK_CODE_END_SYMBOL = "circle_blocks"
 AUTO_CODE_END_SYMBOL = None  # auto_hook 全部为指令，代码区即整个 .text
@@ -134,8 +150,9 @@ HOOK_EXPECTED_DATA = {
 }
 AUTO_EXPECTED_BRANCH = {
     0x3C9C0, 0x3B920, 0x3EA00, 0x3F770, 0x3E060, 0x3BD20,
+    0x3FED0, 0x3D440, 0x40080, 0x3B4E0, 0x3FDA0, 0x3E300, 0x3AFE0, 0x3E5F0, 0x7C560,
 }
-AUTO_EXPECTED_DATA = {0x1497A8, 0x149770, 0x17ADC8}
+AUTO_EXPECTED_DATA = {0x1497A8, 0x149770, 0x17ADC8, 0x103FA8, 0x149918}
 
 
 def enc_bl(src, dst):
@@ -322,6 +339,11 @@ def main():
     assert rd32(PATCH_TABLE2_STR) == ORIG_TABLE2_STR_WORD, "0x78a88 原始指令不匹配"
     assert rd32(PATCH_TABLE2_STR2) == ORIG_TABLE2_STR2_WORD, "0x78a8c 原始指令不匹配"
     assert rd32(PATCH_AI_LOCK) == ORIG_AI_LOCK_WORD, "0x72c28 原始指令不匹配"
+    assert rd32(PATCH_ONDEAD_CALL) == ORIG_ONDEAD_CALL_WORD, "0x7385c 原始指令不匹配"
+    assert rd32(PATCH_ONDEAD_TAIL1) == ORIG_ONDEAD_TAIL1_WORD, "0x72898 原始指令不匹配"
+    assert rd32(PATCH_ONDEAD_TAIL2) == ORIG_ONDEAD_TAIL2_WORD, "0x7295c 原始指令不匹配"
+    assert rd32(PATCH_DEAD_INIT) == ORIG_DEAD_INIT_WORD, "0x717ac 原始指令不匹配"
+    assert rd32(PATCH_ARROW_PARA) == ORIG_ARROW_PARA_WORD, "0x7c610 原始指令不匹配"
 
     # 1. 人口上限 5 -> 9999
     struct.pack_into("<I", buf, PATCH_POP_CAP, NEW_POP_CAP_WORD)
@@ -363,6 +385,17 @@ def main():
 
     # 12. DoAI 入口冷却锁门控：cbz -> 无条件 b 0x72ce0，带锁单位也进入 auto_hook 路径
     struct.pack_into("<I", buf, PATCH_AI_LOCK, NEW_AI_LOCK_WORD)
+
+    # 13. 尸体持久化与箭矢点燃
+    cu_va = CAVE2 + auto_syms["corpse_update"]
+    cdt_va = CAVE2 + auto_syms["corpse_dead_tail"]
+    ci_va = CAVE2 + auto_syms["corpse_init"]
+    cah_va = CAVE2 + auto_syms["corpse_arrow_hook"]
+    struct.pack_into("<I", buf, PATCH_ONDEAD_CALL, enc_bl(PATCH_ONDEAD_CALL, cu_va))
+    struct.pack_into("<I", buf, PATCH_ONDEAD_TAIL1, enc_b(PATCH_ONDEAD_TAIL1, cdt_va))
+    struct.pack_into("<I", buf, PATCH_ONDEAD_TAIL2, enc_b(PATCH_ONDEAD_TAIL2, cdt_va))
+    struct.pack_into("<I", buf, PATCH_DEAD_INIT, enc_bl(PATCH_DEAD_INIT, ci_va))
+    struct.pack_into("<I", buf, PATCH_ARROW_PARA, enc_bl(PATCH_ARROW_PARA, cah_va))
 
     # 8. 代码洞二（已写入并重定位）
     os.makedirs(os.path.dirname(OUT_SO), exist_ok=True)
@@ -420,7 +453,7 @@ def main():
     assert i.mnemonic == "b" and i.op_str == "#0x72ce0", (i.mnemonic, i.op_str)
     print("AI 冷却锁门控:", hex(PATCH_AI_LOCK), i.mnemonic, i.op_str)
     # 守卫函数体静态复核：只允许保存/恢复 LR、计算 delta、条件写表、还原 cmp 标志
-    for sym, nxt_sym in (("guard_pair1", "guard_skip"), ("guard_skip", None)):
+    for sym, nxt_sym in (("guard_pair1", "guard_skip"), ("guard_skip", "corpse_update")):
         start = auto_syms[sym]
         nxt = auto_syms[nxt_sym] if nxt_sym else len(auto)
         code = bytes(buf[CAVE2 + start:CAVE2 + nxt])
@@ -435,6 +468,17 @@ def main():
             if ins.mnemonic == "str":
                 assert ins.op_str.endswith(("#0x2a8]", "#0x2ac]")), (sym, ins.mnemonic, ins.op_str)
     print("表守卫函数体校验通过: guard_pair1=%#x guard_skip=%#x" % (gp1_va, gsk_va))
+    # 尸体持久化与箭矢点燃补丁点复核
+    for va, target, mnem, name in (
+        (PATCH_ONDEAD_CALL, cu_va, "bl", "尸体更新"),
+        (PATCH_ONDEAD_TAIL1, cdt_va, "b", "死亡尾部1"),
+        (PATCH_ONDEAD_TAIL2, cdt_va, "b", "死亡尾部2"),
+        (PATCH_DEAD_INIT, ci_va, "bl", "死亡初始化"),
+        (PATCH_ARROW_PARA, cah_va, "bl", "箭矢尸体钩子"),
+    ):
+        i = dis(va)
+        assert i.mnemonic == mnem and i.op_str == "#" + hex(target), (name, i.mnemonic, i.op_str)
+        print(name + ":", hex(va), i.mnemonic, i.op_str)
     # 分支编码应与 enc_b 计算一致（双重校验）
     assert NEW_UNIT_PITCH_WORD == enc_b(PATCH_UNIT_PITCH, 0x708B4)
     assert NEW_AI_LOCK_WORD == enc_b(PATCH_AI_LOCK, 0x72CE0)

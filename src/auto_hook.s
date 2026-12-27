@@ -815,3 +815,181 @@ guard_skip:
     cmp w3, w1
     ldr x30, [sp], #16
     ret
+
+// =====================================================================
+// 尸体持久化与箭矢点燃（任务③）
+//
+// 原版：CUnit::Update（state 0x2000）每帧 bl OnDead（0x7385c）；OnDead 在死亡计时
+// [0x36c] > 2.0 时结算金币并尾调 ChangeState(0x4000)（0x72898/0x7295c），
+// ChangeState(0x4000) 移除单位并置 [0x28]=1，下一帧被 CObjectManager 回收。
+// 改造：
+//   1. 0x7385c 的 bl OnDead -> bl corpse_update：未燃烧时只在 [0x36c] <= 2.0 时尾调
+//      OnDead；OnDead 结算后走 corpse_dead_tail 保留尸体并写 [0x444] = -1.0f 哨兵
+//      （避免 OnDead 因 w2=(timer>2.0) 与动画无关而每帧重复结算金币）。
+//   2. 燃烧倒计时存于 CUnit+0x444（原版无引用的 4 字节空隙）：0=未燃烧，>0=剩余秒数，
+//      -1.0f=已结算未燃烧。箭矢命中尸体（corpse_arrow_hook）时置 3.0f 并挂
+//      effect_burn.eff 到 [0x2f0] 特效槽（由 CUnit::Update 0x7373c 每帧 Update/IsLive
+//      自动回收，CUnit::Render 0x70a6c 渲染）；倒计时归零后 ChangeState(0x4000) 移除。
+//   3. 0x717ac 进入死亡状态时的 str s0,[x19,#0x36c] -> bl corpse_init：同时清零
+//      [0x444]（每具新尸体从未燃烧开始）。
+//   4. 0x7c610 箭矢落点处 ldr w3,[x19,#0x7c] -> bl corpse_arrow_hook：先按原版判断墙
+//      反弹；否则扫落点格单位链表——有存活敌方（与原 GetGridEnemy 过滤一致）走原路径，
+//      无活敌且有 state==0x2000 且 [0x444]<=0 的尸体则点燃并消耗箭矢（跳 0x7c560）。
+// =====================================================================
+corpse_update:
+    ldr s1, [x0, #0x444]
+    fmov s2, wzr
+    fcmpe s1, s2
+    b.gt .cu_burn
+    // 未燃烧（0 或 -1.0f 哨兵）：死亡计时 <= 2.0 时继续原生 OnDead 动画/滑行/结算
+    ldr s1, [x0, #0x36c]
+    movz w16, #0x4000, lsl #16   // 2.0f
+    fmov s2, w16
+    fcmpe s1, s2
+    b.le .cu_tail_ondead
+    // 计时已过 2.0：若哨兵未写（0）则补写 -1.0f，之后不再进入 OnDead 重复结算
+    ldr s1, [x0, #0x444]
+    fmov s2, wzr
+    fcmpe s1, s2
+    b.ne .cu_settled
+    movz w1, #0xbf80, lsl #16    // -1.0f 哨兵
+    str w1, [x0, #0x444]
+.cu_settled:
+    mov w1, #1
+    strb w1, [x0, #0x43f]
+    ret
+.cu_burn:
+    fsub s1, s1, s0
+    str s1, [x0, #0x444]
+    fmov s2, wzr
+    fcmpe s1, s2
+    b.le .cu_remove
+    mov w1, #1
+    strb w1, [x0, #0x43f]
+    ldr s1, [x0, #0x36c]
+    movz w16, #0x4000, lsl #16
+    fmov s2, w16
+    fcmpe s1, s2
+    b.gt .cu_ret
+.cu_tail_ondead:
+    b ext_3fed0                  // 尾调原生 OnDead（返回地址仍为 0x73860）
+.cu_ret:
+    ret
+.cu_remove:
+    mov w1, #0x4000
+    b ext_3d440                  // ChangeState(0x4000)：原生移除并回收
+
+corpse_dead_tail:
+    // OnDead 两处结算尾部（0x72898/0x7295c 原 b ChangeState(0x4000)）：保留尸体
+    mov w1, #1
+    strb w1, [x0, #0x43f]
+    ldr s1, [x0, #0x444]
+    fmov s2, wzr
+    fcmpe s1, s2
+    b.ne .cdt_ret                // 燃烧中（>0）或已写哨兵：不动
+    movz w1, #0xbf80, lsl #16    // -1.0f 哨兵：已结算、未燃烧
+    str w1, [x0, #0x444]
+.cdt_ret:
+    ret
+
+corpse_init:
+    // ChangeState 0x717ac 调用（x19=unit）：进入 state 0x2000 时清零死亡计时与燃烧计时
+    str wzr, [x19, #0x36c]
+    str wzr, [x19, #0x444]
+    ret
+
+corpse_arrow_hook:
+    // 替代 CFlyObject::Update 0x7c610 的 ldr w3,[x19,#0x7c]
+    // x19=fly, x20=gy, x21=gx, x22=scene, x23=cell, x24=objtype, d8=dt
+    stp x29, x30, [sp, #-0x20]!
+    mov x29, sp
+    // 墙反弹条件（原版 0x7c628-0x7c63c）：成立时直接走原路径反弹
+    ldrb w0, [x23, #0x20]
+    cbz w0, .cah_scan
+    ldrb w0, [x19, #0x98]
+    cbz w0, .cah_scan
+    ldrb w0, [x19, #0x9a]
+    cbnz w0, .cah_normal
+.cah_scan:
+    add x2, x23, #0x10          // 单位链表头地址
+    ldr x3, [x2]                // 首个节点
+    mov x6, #0                  // 尸体候选
+    ldr w7, [x19, #0x7c]        // 箭矢阵营
+.cah_loop:
+    cmp x3, x2
+    b.eq .cah_loop_end
+    ldr x4, [x3, #0x10]         // CUnit*
+    ldr w5, [x4, #0x30]         // hp
+    cmp w5, #0
+    b.le .cah_chk_corpse
+    ldr w5, [x4, #0x2dc]        // state
+    cmp w5, #0x2000
+    b.eq .cah_chk_corpse
+    cmp w5, #0x4000
+    b.eq .cah_chk_corpse
+    ldr w5, [x4, #0x50]         // camp
+    cmp w5, w7
+    b.eq .cah_normal            // 有存活敌方：交给原生 GetGridEnemy 命中
+    b .cah_next
+.cah_chk_corpse:
+    ldr w5, [x4, #0x2dc]
+    cmp w5, #0x2000
+    b.ne .cah_next
+    cbnz x6, .cah_next          // 已有候选
+    ldr s1, [x4, #0x444]
+    fmov s2, wzr
+    fcmpe s1, s2
+    b.gt .cah_next              // 已点燃
+    mov x6, x4
+.cah_next:
+    ldr x3, [x3]
+    b .cah_loop
+.cah_loop_end:
+    cbz x6, .cah_normal
+    str x6, [sp, #0x10]
+    movz w5, #0x4040, lsl #16   // 3.0f 燃烧时长
+    str w5, [x6, #0x444]
+    mov w5, #1
+    strb w5, [x6, #0x43f]
+    ldr x5, [x6, #0x2f0]
+    cbz x5, .cah_create
+    mov x0, x5
+    bl ext_40080                // ecEffect::~ecEffect D1
+    ldr x0, [sp, #0x10]
+    ldr x0, [x0, #0x2f0]
+    bl ext_3b4e0                // operator delete
+    ldr x4, [sp, #0x10]
+    str xzr, [x4, #0x2f0]
+.cah_create:
+    bl ext_3fda0                // ecEffectManager::Instance
+    adrp x1, ext_103fa8
+    add x1, x1, :lo12:ext_103fa8
+    bl ext_3e300                // CreateEffect("effect_burn.eff")
+    ldr x4, [sp, #0x10]
+    str x0, [x4, #0x2f0]
+    ldr s0, [x4, #0x54]         // 尸体 x
+    ldr s1, [x4, #0x58]
+    ldr s2, [x4, #0x5c]
+    fsub s1, s1, s2             // 尸体脚底 y
+    fmov s2, wzr
+    fmov s3, wzr
+    bl ext_3afe0                // ecEffect::FireAt(x, y, 0, 0)
+    adrp x16, ext_149918
+    ldr x0, [x16, :lo12:ext_149918]
+    mov w1, #0x15
+    mov w2, #0
+    bl ext_3e5f0                // PlaySE(0x15, 0)
+    adrp x16, ext_149918
+    ldr x0, [x16, :lo12:ext_149918]
+    mov w1, #0x16
+    mov w2, #0
+    bl ext_3e5f0                // PlaySE(0x16, 0)
+    mov w0, #1
+    strb w0, [x19, #0xc0]       // 箭矢已命中
+    strb w0, [x19, #0x28]       // 标记销毁
+    ldp x29, x30, [sp], #0x20
+    b ext_7c560                 // 原生清理路径
+.cah_normal:
+    ldr w3, [x19, #0x7c]
+    ldp x29, x30, [sp], #0x20
+    ret

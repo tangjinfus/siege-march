@@ -50,6 +50,11 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 9. 去士兵等级上限：`assets/upgradedef.xml` 中 unit 组 16 项（含 Arthur）`maxlevel` 改为 9999，
    超出原 10/50 级后仍可升级，属性沿用原公式（hp=base+max(trunc(base×0.1×(level-1)),10)，
    atk/def=base+ceil(base×0.1×(level-1))）
+10. 死亡尸体持久化与箭矢点燃：`CUnit+0x444` 燃烧倒计时（0=未燃未结算、>0=燃烧剩余秒数、
+    -1.0f=已结算未燃）；死亡结算尾部保留尸体并置可见；箭矢落点无活敌时点燃同格尸体
+    （`effect_burn.eff` + PlaySE 0x15/0x16，3 秒后 `ChangeState(0x4000)` 原生移除）。
+    补丁点：`0x7385c`(bl corpse_update)、`0x72898`/`0x7295c`(b corpse_dead_tail)、
+    `0x717ac`(bl corpse_init)、`0x7c610`(bl corpse_arrow_hook)。
 
 ## 构建流程
 
@@ -69,7 +74,7 @@ python tools/build_apk.py
 
 `patch_arm64.py` 读取 `apk/lib/arm64-v8a/libfortress-under-siege.so`（原始 .so，sha256
 `91028147…`）与 `.tools/*.o`，输出 `build/lib/arm64-v8a/libfortress-under-siege.so`
-（当前 sha256 `b610ba8a…`）。`build_apk.py` 读取原始 APK（`orig/fortress-1.4.6-original.apk`
+（当前 sha256 `6dc6d9f7…`）。`build_apk.py` 读取原始 APK（`orig/fortress-1.4.6-original.apk`
 或项目上级目录的同名原包，脚本先断言 sha256 `addbc138…`）并替换 `.so`、
 `build/bigmap/map01.*` 与 `build/xml/upgradedef.xml`，输出到 `dist/`（不入库）。
 
@@ -80,5 +85,5 @@ python tools/build_apk.py
 - 新增补丁点/外部引用必须同步更新 `patch_arm64.py` 的 `*_EXPECTED_*` 集合与
   `verify_reloc_sim.py` 的允许集合。
 - 代码洞：CAVE1 `0x132870`（≤0x790 字节至 0x133000）、CAVE2 `0x800A0..0x81094`
-  （当前使用到 `0x8093C`）、第三零区 `0xA9344..0xAA338`。
+  （当前使用到 `0x80BD4`）、第三零区 `0xA9344..0xAA338`。
 - `apk/` 与 `orig/` 为原版文件，禁止提交任何修改；`.gitattributes` 已禁止对 `apk/**` 做换行转换。
