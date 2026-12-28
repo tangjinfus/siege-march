@@ -43,13 +43,19 @@ auto_hook:
 
     mov x19, x1                 // unit
 
-    // 全局占领状态机：检测敌方城池是否已全灭并执行占领
+    // Maintain enemy-building candidates without spawning a friendly base.
     bl siege_tick
 
-    // 仅处理玩家阵营 camp==1
+    // Both combat camps use the same live-target path.
     ldr w0, [x19, #0x50]
     cmp w0, #1
+    b.eq .Lcombat_camp
+    cmp w0, #2
     b.ne .Lcore
+.Lcombat_camp:
+    ldr w0, [x19, #0x30]
+    cmp w0, #0
+    b.le .Lcore
 
     // 城墙上的单位维持原守城逻辑，不参与攻城/自动出击
     ldrb w0, [x19, #0x43e]
@@ -68,6 +74,18 @@ auto_hook:
     adrp x16, ext_1497a8        // g_AI（CActionAI 静态对象指针）
     ldr x20, [x16, :lo12:ext_1497a8]
     cbz x20, .Lcore
+    // Off-map wave spawns must enter through the original native AI first.
+    ldr w0, [x19, #0x10]
+    ldr w1, [x20, #0x400]
+    cmp w0, w1
+    b.hs .Lcore
+    ldr w0, [x19, #0x14]
+    ldr w1, [x20, #0x404]
+    cmp w0, w1
+    b.hs .Lcore
+    ldr w0, [x19, #0x50]
+    cmp w0, #2
+    b.eq .Lno_cmd
     ldr x21, [x20]              // vector begin
     ldr x22, [x20, #8]          // vector end
 .Lscan_cmd:
@@ -104,19 +122,25 @@ auto_hook:
     b .Lsiege_handle
 
 .Lcmd_not_siege:
-    // 普通指令：清除旧攻城意图，交由原 PlayerNodeListOrder 处理队列条目
-    strb wzr, [x19, #0x443]
+    // Only an actual player command marks subsequent movement as manual.
+    mov w0, #4
+    strb w0, [x19, #0x443]
     b .Lcore
 
 .Lno_cmd:
-    // 有攻城意图则继续执行攻城流程
+    // 1 = manual siege, 2 = auto unit, 3 = auto siege, 4 = manual order.
     ldrb w0, [x19, #0x443]
-    cbnz w0, .Lsiege_handle
-    // 攻击中(0x10)且仍有目标：交回原 UnitMainCore 校验目标并维持攻击
+    cmp w0, #1
+    b.eq .Lsiege_handle
+    cmp w0, #2
+    b.eq .Lauto_target
+    cmp w0, #3
+    b.eq .Lauto_target
+    cmp w0, #4
+    b.eq .Lmanual_order
     ldr w0, [x19, #0x64]
     cmp w0, #0x10
-    b.eq .Lnc_atk
-    // 移动中(2/4)且有路径：交回原 UnitMainCore 沿路径推进
+    b.eq .Lcore
     cmp w0, #2
     b.eq .Lnc_move
     cmp w0, #4
@@ -126,20 +150,26 @@ auto_hook:
     b.eq .Lcore
     cmp w0, #0x4000
     b.eq .Lcore
-    // 其余（空闲含冷却锁定、巡逻 0x20/0x1000 等）：重新索敌
-    b .Lnc_retarget
-.Lnc_atk:
-    ldr x1, [x19, #0x2d0]
-    cbnz x1, .Lcore
-    b .Lnc_retarget
+    b .Lauto_target
 .Lnc_move:
+    // Native friendly movement is not proof that the player issued an order.
+    ldr w1, [x19, #0x50]
+    cmp w1, #1
+    b.eq .Lauto_target
     ldr w1, [x19, #0x68]
     cmn w1, #1
     b.ne .Lcore
-.Lnc_retarget:
-    // 清除攻击冷却锁(+0x35c)与寻路错误倒计时(+0x2cd)，保证每轮 DoAI 都能响应敌人
-    strb wzr, [x19, #0x35c]
-    strb wzr, [x19, #0x2cd]
+    b .Lauto_target
+
+.Lmanual_order:
+    ldr w0, [x19, #0x64]
+    cmp w0, #2
+    b.eq .Lcore
+    cmp w0, #4
+    b.eq .Lcore
+    cmp w0, #0x10
+    b.eq .Lcore
+    strb wzr, [x19, #0x443]
     b .Lauto_target
 
 // ---- 攻城意图处理：在射程内直接攻击建筑，否则寻路接近 ----
@@ -188,7 +218,7 @@ auto_hook:
     mov w13, #2                 // 至少允许斜向相邻（dist^2<=2）
 .sh_range_ok:
     cmp w13, w12
-    b.lt .Lsiege_move
+    cset w28, lt
     // 在射程内：计算最近足迹格 tx/ty = clamp(u, origin, origin+size-1)
     add w13, w6, w8
     sub w13, w13, #1            // maxx
@@ -214,6 +244,7 @@ auto_hook:
     b.le .sh_ty_done
     mov w15, w13
 .sh_ty_done:
+    cbnz w28, .Lsiege_move
     // 写入原生攻击状态：空单位目标 + 目标格为最近足迹格，直接 ret 回 DoAI
     mov w0, #0x10
     str w0, [x19, #0x64]        // AI 状态 = 攻击
@@ -241,6 +272,13 @@ auto_hook:
     // 错误倒计时期间等待，避免重复下单
     ldrb w0, [x19, #0x2cd]
     cbnz w0, .Lcore
+    ldrb w0, [x19, #0x443]
+    cmp w0, #3
+    b.ne .Lmanual_siege_move
+    mov w2, w14
+    mov w3, w15
+    b .Lauto_road
+.Lmanual_siege_move:
     // 向建筑格下达原生命令：PlayerNodeListOrder 会重定位到附近空闲可达格并寻路
     ldrb w2, [x19, #0x441]
     ldrb w3, [x19, #0x442]
@@ -254,23 +292,177 @@ auto_hook:
 .Lauto_target:
     bl ext_3ea00                // CObjectManager::Instance
     cbz x0, .Lauto_building
-    ldr s0, [x19, #0x54]        // 自身世界 x
-    ldr s1, [x19, #0x58]        // 自身世界 y
-    movz w16, #0x4980, lsl #16  // 1048576.0f（2^20，远超 96x60 大地图对角 2264 像素，等价全图搜索）
-    fmov s2, w16
-    bl ext_3f770                // CObjectManager::FindEnemyUnit(this,x,y,maxDist)
-    cbz x0, .Lauto_building
-    ldr w2, [x0, #0x10]         // 目标 gx
-    ldr w3, [x0, #0x14]         // 目标 gy
-    // 地图外（负坐标）敌人不追：原版寻路只对地图内目标格写攻击态，追过去只会卡在边界空砍
-    orr w4, w2, w3
-    tbnz w4, #0x1f, .Lauto_building
-    adrp x16, ext_1497a8
-    ldr x16, [x16, :lo12:ext_1497a8]
+    mov x21, x0                 // manager list sentinel
+    ldr x22, [x21]
+    mov x23, #0                 // nearest live opponent
+    mov w24, #0x7fffffff
+    ldr w25, [x19, #0x50]
+    ldr w26, [x19, #0x10]
+    ldr w27, [x19, #0x14]
+.Lat_scan:
+    cmp x22, x21
+    b.eq .Lat_found
+    ldr x0, [x22, #0x10]
+    cbz x0, .Lat_next
+    ldr w1, [x0, #0x50]
+    cmp w1, w25
+    b.eq .Lat_next
+    sub w1, w1, #1
+    cmp w1, #1
+    b.hi .Lat_next
+    ldr w1, [x0, #0x30]
+    cmp w1, #0
+    b.le .Lat_next
+    ldr w1, [x0, #0x2dc]
+    sub w1, w1, #2, lsl #12
+    tst w1, #0xffffdfff
+    b.eq .Lat_next
+    ldr w2, [x0, #0x10]
+    ldr w3, [x0, #0x14]
+    ldr w1, [x20, #0x400]
+    cmp w2, w1
+    b.hs .Lat_next
+    ldr w1, [x20, #0x404]
+    cmp w3, w1
+    b.hs .Lat_next
+    sub w2, w2, w26
+    sub w3, w3, w27
+    mul w2, w2, w2
+    madd w2, w3, w3, w2
+    cmp w2, w24
+    b.ge .Lat_next
+    mov w24, w2
+    mov x23, x0
+.Lat_next:
+    ldr x22, [x22]
+    b .Lat_scan
+.Lat_found:
+    cbz x23, .Lat_none
+    ldr x0, [x19, #0x420]
+    cbz x0, .Lcore
+    ldr s0, [x0, #0x30]
+    fmul s0, s0, s0
+    fcvtzs w0, s0
+    cmp w0, #2
+    mov w1, #2
+    csel w0, w0, w1, ge
+    ldr w2, [x23, #0x10]
+    ldr w3, [x23, #0x14]
+    cmp w24, w0
+    b.gt .Lat_pursue
+    // A stable lock must not restart the native attack timer every tick.
+    ldr x0, [x19, #0x2d0]
+    cmp x0, x23
+    b.ne .Lat_new_lock
+    ldr w0, [x19, #0x64]
+    cmp w0, #0x10
+    b.eq .Lat_lock
+.Lat_new_lock:
+    strb wzr, [x19, #0x35c]
+    str wzr, [x19, #0x358]
+.Lat_lock:
+    str x23, [x19, #0x2d0]
+    strb w2, [x19, #0x70]
+    strb w3, [x19, #0x71]
+    strb w2, [x19, #0x441]
+    strb w3, [x19, #0x442]
+    mov w0, #2
+    strb w0, [x19, #0x443]
+    mov w0, #0x10
+    str w0, [x19, #0x64]
+    mov w0, #0xc3
+    str w0, [x19, #0x60]
+    mov w0, #-1
+    str w0, [x19, #0x68]
+    str wzr, [x19, #0x6c]
+    b .Lret
+.Lat_pursue:
+    ldrb w0, [x19, #0x441]
+    cmp w0, w2
+    b.ne .Lat_order
+    ldrb w0, [x19, #0x442]
+    cmp w0, w3
+    b.ne .Lat_order
+    ldrb w0, [x19, #0x443]
+    cmp w0, #2
+    b.ne .Lat_order
+    ldr w0, [x19, #0x64]
+    cmp w0, #2
+    b.eq .Lat_has_path
+    cmp w0, #4
+    b.ne .Lat_order
+.Lat_has_path:
+    ldr w0, [x19, #0x68]
+    cmn w0, #1
+    b.ne .Lcore
+.Lat_order:
+    strb w2, [x19, #0x441]
+    strb w3, [x19, #0x442]
+    str xzr, [x19, #0x2d0]
+    mov w0, #2
+    strb w0, [x19, #0x443]
+.Lauto_road:
+    // All automatic paths are per-unit; the player queue is for manual orders.
+    ldr w26, [x19, #0x10]
+    ldr w27, [x19, #0x14]
+    mov w9, w2
+    mov w10, w3
+    mov w15, #0x7fffffff
+    mov w7, #-1
+.Lag_x:
+    mov w8, #-1
+.Lag_y:
+    orr w0, w7, w8
+    cbz w0, .Lag_next
+    add w0, w9, w7
+    add w1, w10, w8
+    bl get_cell
+    cbz x0, .Lag_next
+    ldr w2, [x0]
+    tst w2, #0xff
+    b.ne .Lag_next
+    add w0, w9, w7
+    add w1, w10, w8
+    sub w2, w0, w26
+    sub w3, w1, w27
+    mul w2, w2, w2
+    madd w2, w3, w3, w2
+    cmp w2, w15
+    b.ge .Lag_next
+    mov w15, w2
+    mov w13, w0
+    mov w14, w1
+.Lag_next:
+    add w8, w8, #1
+    cmp w8, #1
+    b.le .Lag_y
+    add w7, w7, #1
+    cmp w7, #1
+    b.le .Lag_x
+    mov w0, #0x7fffffff
+    cmp w15, w0
+    b.eq .Lcore
+    // UnitFindRoad reads these bytes; normally UnitMainCore initializes them.
+    strb w26, [x19, #0x72]
+    strb w27, [x19, #0x73]
+    mov x0, x20
     mov x1, x19
-    mov x0, x16
-    bl ext_3b920                // CActionAI::SerPlayerOrder(g_AI, unit, enemy_gx, enemy_gy)
+    mov w2, w13
+    mov w3, w14
+    bl ext_3c3d0
+    ldr w0, [x19, #0x68]
+    cmp w0, #0
+    b.le .Lcore
+    mov w0, #2
+    str w0, [x19, #0x64]
+    str wzr, [x19, #0x6c]
     b .Lcore
+.Lat_none:
+    str xzr, [x19, #0x2d0]
+    strb wzr, [x19, #0x443]
+    cmp w25, #2
+    b.eq .Lcore
+    b .Lauto_building
 
 // 全图查找最近存活 camp==2 建筑：遍历攻城状态区候选表（siege_tick 已按场景维护）
 // 输入 x19=unit；返回 w0=1 时 w1=gx, w2=gy；未找到 w0=0
@@ -279,7 +471,7 @@ auto_hook:
     cbz w0, .Lcore
     strb w1, [x19, #0x441]
     strb w2, [x19, #0x442]
-    mov w0, #1
+    mov w0, #3
     strb w0, [x19, #0x443]
     b .Lsiege_handle
 
@@ -306,6 +498,16 @@ auto_hook:
     adrp x16, ext_1497a8
     ldr x0, [x16, :lo12:ext_1497a8]  // g_AI
     b ext_3e060                 // CActionAI::UnitMainCore
+
+ai_initialize_hook:
+    // A new round can reuse the singleton scene and map allocation.
+    adrp x16, ext_17adc8
+    add x16, x16, :lo12:ext_17adc8
+    str xzr, [x16]
+    str xzr, [x16, #8]
+    str xzr, [x16, #0x10]
+    stp x29, x30, [sp, #-0x50]!
+    b ext_78d78
 
 // =====================================================================
 // get_cell: w0=gx, w1=gy -> x0=网格单元指针，越界或空行返回 0
@@ -521,188 +723,6 @@ city_scan:
     ldp x29, x30, [sp], #0x50
     ret
 
-// =====================================================================
-// capture_city: x0=状态区基址
-// 在候选原点附近（±1 格 3×3 重试）用原 CScene::SetGridElment 生成玩家基地
-// （type=4, id=150 Wooden Keep）；全部失败再尝试 type=2, id=110 Big Church。
-// 成功时把最终放置坐标写回状态区 +0x10/+0x14。
-// =====================================================================
-capture_city:
-    stp x29, x30, [sp, #-0x60]!
-    mov x29, sp
-    stp x19, x20, [sp, #0x10]
-    stp x21, x22, [sp, #0x20]
-    stp x23, x24, [sp, #0x30]
-    stp x25, x26, [sp, #0x40]
-    stp x27, x28, [sp, #0x50]
-    mov x19, x0                 // 状态区基址
-    adrp x16, ext_149770
-    ldr x20, [x16, :lo12:ext_149770]  // CScene*
-    cbz x20, .cap_ret
-    ldr w21, [x19, #0x0c]       // cand_count
-    cbz w21, .cap_ret
-
-    // ---- 第一轮：玩家基地 Wooden Keep（type=4, id=150） ----
-    // 对每个候选原点按切比雪夫环半径 0..6 由近及远搜索（应对帐篷位于狭窄地形如 map01 的情况）
-    mov w22, #0                 // 候选索引
-.cap_cand1:
-    cmp w22, w21
-    b.ge .cap_church
-    add x0, x19, #0x18
-    add x0, x0, w22, uxtw #2
-    ldrb w23, [x0]              // cx
-    ldrb w24, [x0, #1]          // cy
-    mov w25, #0                 // 环半径 r
-.cap_r1:
-    cmp w25, #6
-    b.gt .cap_cand1_next
-    neg w26, w25                // dx = -r
-.cap_dx1:
-    cmp w26, w25
-    b.gt .cap_r1_next
-    neg w27, w25                // dy = -r
-.cap_dy1:
-    cmp w27, w25
-    b.gt .cap_dx1_next
-    // 仅处理 max(|dx|,|dy|)==r 的环上格
-    mov w0, w26
-    cmp w0, #0
-    b.ge .cap_abs1x
-    neg w0, w0
-.cap_abs1x:
-    mov w1, w27
-    cmp w1, #0
-    b.ge .cap_abs1y
-    neg w1, w1
-.cap_abs1y:
-    cmp w0, w1
-    csel w0, w0, w1, gt
-    cmp w0, w25
-    b.ne .cap_dy1_next
-    add w1, w23, w26            // tx
-    add w2, w24, w27            // ty
-    cmp w1, #0
-    b.lt .cap_dy1_next
-    cmp w2, #0
-    b.lt .cap_dy1_next
-    mov x0, x20                 // scene
-    mov w3, #4                  // MAP_ELEMENT_TYPE base
-    mov w4, #150                // Wooden Keep
-    movz w5, #0x3f80, lsl #16   // 1.0f（百分比血量）
-    fmov s0, w5
-    mov w5, #0                  // flag
-    bl ext_3bd20                // CScene::SetGridElment
-    // 验证：目标格 flags 带 0x200 且 obj 非空
-    add w0, w23, w26
-    add w1, w24, w27
-    bl get_cell
-    cbz x0, .cap_dy1_next
-    ldr w2, [x0]
-    tst w2, #0x200
-    b.eq .cap_dy1_next
-    ldr x2, [x0, #8]
-    cbz x2, .cap_dy1_next
-    add w2, w23, w26
-    add w3, w24, w27
-    str w2, [x19, #0x10]
-    str w3, [x19, #0x14]
-    b .cap_ret
-.cap_dy1_next:
-    add w27, w27, #1
-    b .cap_dy1
-.cap_dx1_next:
-    add w26, w26, #1
-    b .cap_dx1
-.cap_r1_next:
-    add w25, w25, #1
-    b .cap_r1
-.cap_cand1_next:
-    add w22, w22, #1
-    b .cap_cand1
-
-    // ---- 第二轮：大教堂 Big Church（type=2, id=110） ----
-.cap_church:
-    mov w22, #0
-.cap_cand2:
-    cmp w22, w21
-    b.ge .cap_ret
-    add x0, x19, #0x18
-    add x0, x0, w22, uxtw #2
-    ldrb w23, [x0]
-    ldrb w24, [x0, #1]
-    mov w25, #0
-.cap_r2:
-    cmp w25, #6
-    b.gt .cap_cand2_next
-    neg w26, w25
-.cap_dx2:
-    cmp w26, w25
-    b.gt .cap_r2_next
-    neg w27, w25
-.cap_dy2:
-    cmp w27, w25
-    b.gt .cap_dx2_next
-    mov w0, w26
-    cmp w0, #0
-    b.ge .cap_abs2x
-    neg w0, w0
-.cap_abs2x:
-    mov w1, w27
-    cmp w1, #0
-    b.ge .cap_abs2y
-    neg w1, w1
-.cap_abs2y:
-    cmp w0, w1
-    csel w0, w0, w1, gt
-    cmp w0, w25
-    b.ne .cap_dy2_next
-    add w1, w23, w26
-    add w2, w24, w27
-    cmp w1, #0
-    b.lt .cap_dy2_next
-    cmp w2, #0
-    b.lt .cap_dy2_next
-    mov x0, x20
-    mov w3, #2                  // MAP_ELEMENT_TYPE building
-    mov w4, #110                // Big Church
-    movz w5, #0x3f80, lsl #16
-    fmov s0, w5
-    mov w5, #0
-    bl ext_3bd20
-    add w0, w23, w26
-    add w1, w24, w27
-    bl get_cell
-    cbz x0, .cap_dy2_next
-    ldr x2, [x0, #8]
-    cbz x2, .cap_dy2_next
-    ldr w3, [x2, #0xc]
-    cmp w3, #3
-    b.ne .cap_dy2_next
-    add w2, w23, w26
-    add w3, w24, w27
-    str w2, [x19, #0x10]
-    str w3, [x19, #0x14]
-    b .cap_ret
-.cap_dy2_next:
-    add w27, w27, #1
-    b .cap_dy2
-.cap_dx2_next:
-    add w26, w26, #1
-    b .cap_dx2
-.cap_r2_next:
-    add w25, w25, #1
-    b .cap_r2
-.cap_cand2_next:
-    add w22, w22, #1
-    b .cap_cand2
-.cap_ret:
-    ldp x27, x28, [sp, #0x50]
-    ldp x25, x26, [sp, #0x40]
-    ldp x23, x24, [sp, #0x30]
-    ldp x21, x22, [sp, #0x20]
-    ldp x19, x20, [sp, #0x10]
-    ldp x29, x30, [sp], #0x60
-    ret
 
 // =====================================================================
 // siege_tick: 全局占领状态机（每次 DoAI 入口调用）
@@ -750,9 +770,7 @@ siege_tick:
     mov w0, #1
     bl city_scan
     cbnz w0, .st_ret
-    // 敌方城池全灭：执行占领并转入 state=2
-    mov x0, x20
-    bl capture_city
+    // Enemy buildings are gone: finish the siege, without creating a keep.
     mov w0, #2
     str w0, [x20, #8]
     b .st_ret
@@ -841,19 +859,10 @@ corpse_update:
     fmov s2, wzr
     fcmpe s1, s2
     b.gt .cu_burn
-    // 未燃烧（0 或 -1.0f 哨兵）：死亡计时 <= 2.0 时继续原生 OnDead 动画/滑行/结算
-    ldr s1, [x0, #0x36c]
-    movz w16, #0x4000, lsl #16   // 2.0f
-    fmov s2, w16
-    fcmpe s1, s2
-    b.le .cu_tail_ondead
-    // 计时已过 2.0：若哨兵未写（0）则补写 -1.0f，之后不再进入 OnDead 重复结算
-    ldr s1, [x0, #0x444]
-    fmov s2, wzr
-    fcmpe s1, s2
-    b.ne .cu_settled
-    movz w1, #0xbf80, lsl #16    // -1.0f 哨兵
-    str w1, [x0, #0x444]
+    // On a corpse, the former siege-intent byte records death settlement.
+    // A timer crossing 2 seconds is not itself proof that OnDead settled.
+    ldrb w16, [x0, #0x443]
+    cbz w16, .cu_tail_ondead
 .cu_settled:
     mov w1, #1
     strb w1, [x0, #0x43f]
@@ -866,11 +875,8 @@ corpse_update:
     b.le .cu_remove
     mov w1, #1
     strb w1, [x0, #0x43f]
-    ldr s1, [x0, #0x36c]
-    movz w16, #0x4000, lsl #16
-    fmov s2, w16
-    fcmpe s1, s2
-    b.gt .cu_ret
+    ldrb w16, [x0, #0x443]
+    cbnz w16, .cu_ret
 .cu_tail_ondead:
     b ext_3fed0                  // 尾调原生 OnDead（返回地址仍为 0x73860）
 .cu_ret:
@@ -881,7 +887,11 @@ corpse_update:
 
 corpse_dead_tail:
     // OnDead 两处结算尾部（0x72898/0x7295c 原 b ChangeState(0x4000)）：保留尸体
+    stp x29, x30, [sp, #-0x20]!
+    str x19, [sp, #0x10]
+    mov x19, x0
     mov w1, #1
+    strb w1, [x0, #0x443]
     strb w1, [x0, #0x43f]
     ldr s1, [x0, #0x444]
     fmov s2, wzr
@@ -890,12 +900,24 @@ corpse_dead_tail:
     movz w1, #0xbf80, lsl #16    // -1.0f 哨兵：已结算、未燃烧
     str w1, [x0, #0x444]
 .cdt_ret:
+    adrp x16, ext_149770
+    ldr x0, [x16, :lo12:ext_149770]
+    cbz x0, .cdt_done
+    ldr w1, [x19, #0x10]
+    ldr w2, [x19, #0x14]
+    bl ext_3edf0
+    bl cell_refresh_flags
+.cdt_done:
+    mov x0, x19
+    ldr x19, [sp, #0x10]
+    ldp x29, x30, [sp], #0x20
     ret
 
 corpse_init:
     // ChangeState 0x717ac 调用（x19=unit）：进入 state 0x2000 时清零死亡计时与燃烧计时
     str wzr, [x19, #0x36c]
     str wzr, [x19, #0x444]
+    strb wzr, [x19, #0x443]
     ret
 
 corpse_arrow_hook:
@@ -929,7 +951,7 @@ corpse_arrow_hook:
     b.eq .cah_chk_corpse
     ldr w5, [x4, #0x50]         // camp
     cmp w5, w7
-    b.eq .cah_normal            // 有存活敌方：交给原生 GetGridEnemy 命中
+    b.ne .cah_normal            // Living enemy takes priority over any corpse.
     b .cah_next
 .cah_chk_corpse:
     ldr w5, [x4, #0x2dc]
@@ -967,6 +989,7 @@ corpse_arrow_hook:
     bl ext_3e300                // CreateEffect("effect_burn.eff")
     ldr x4, [sp, #0x10]
     str x0, [x4, #0x2f0]
+    cbz x0, .cah_sound
     ldr s0, [x4, #0x54]         // 尸体 x
     ldr s1, [x4, #0x58]
     ldr s2, [x4, #0x5c]
@@ -974,6 +997,7 @@ corpse_arrow_hook:
     fmov s2, wzr
     fmov s3, wzr
     bl ext_3afe0                // ecEffect::FireAt(x, y, 0, 0)
+.cah_sound:
     adrp x16, ext_149918
     ldr x0, [x16, :lo12:ext_149918]
     mov w1, #0x15
@@ -993,3 +1017,252 @@ corpse_arrow_hook:
     ldr w3, [x19, #0x7c]
     ldp x29, x30, [sp], #0x20
     ret
+
+// Shared live-unit predicate. Keep corpses linked for drawing and burning,
+// but never use them as combat targets, live population or occupied ground.
+.macro alive_check ptr, tmp, dead
+    cbz \ptr, \dead
+    ldr \tmp, [\ptr, #0x30]
+    cmp \tmp, #0
+    b.le \dead
+    ldr \tmp, [\ptr, #0x2dc]
+    sub \tmp, \tmp, #2, lsl #12
+    tst \tmp, #0xffffdfff
+    b.eq \dead
+.endm
+
+.global cell_refresh_flags
+cell_refresh_flags:             // x0=cell, preserves all non-unit flag bits
+    cbz x0, .crf_done
+    add x1, x0, #0x10
+    ldr x2, [x1]
+.crf_loop:
+    cmp x2, x1
+    b.eq .crf_empty
+    ldr x3, [x2, #0x10]
+    alive_check x3, w4, .crf_next
+    ldr w4, [x0]
+    orr w4, w4, #0x80
+    str w4, [x0]
+    ret
+.crf_next:
+    ldr x2, [x2]
+    b .crf_loop
+.crf_empty:
+    ldr w4, [x0]
+    and w4, w4, #0xffffff7f
+    str w4, [x0]
+.crf_done:
+    ret
+
+.global remove_unit_hook
+remove_unit_hook:               // original entry 0x69b38, x0=scene x1=unit
+    stp x29, x30, [sp, #-0x40]!
+    mov x29, sp
+    stp x19, x20, [sp, #0x10]
+    mov x19, x0
+    mov x20, x1
+    ldr w1, [x20, #0x10]
+    ldr w2, [x20, #0x14]
+    bl ext_3edf0
+    str x0, [sp, #0x20]         // save the old cell before removal/movement
+    mov x0, x19
+    mov x1, x20
+    bl remove_unit_trampoline
+    str x0, [sp, #0x28]
+    ldr x0, [sp, #0x20]
+    bl cell_refresh_flags
+    ldr x0, [sp, #0x28]
+    ldp x19, x20, [sp, #0x10]
+    ldp x29, x30, [sp], #0x40
+    ret
+remove_unit_trampoline:
+    stp x29, x30, [sp, #-0x30]!
+    b ext_69b3c
+
+.global fe_alive_camp
+fe_alive_camp:
+    str x16, [sp, #-16]!
+    alive_check x0, w16, .fe_dead
+    ldr w1, [x0, #0x50]
+    b .fe_done
+.fe_dead:
+    mov w1, #0
+.fe_done:
+    ldr x16, [sp], #16
+    b ext_64a3c
+
+.global cell_enemy_check
+cell_enemy_check:               // x5=cell x3=list head w6=our camp
+    stp x16, x17, [sp, #-16]!
+    ldr x16, [x5, #0x10]
+.ce_loop:
+    cmp x16, x3
+    b.eq .ce_none
+    ldr x17, [x16, #0x10]
+    alive_check x17, w2, .ce_next
+    ldr w2, [x17, #0x50]
+    cmp w2, w6
+    b.ne .ce_done
+.ce_next:
+    ldr x16, [x16]
+    b .ce_loop
+.ce_none:
+    mov w2, w6
+.ce_done:
+    ldp x16, x17, [sp], #16
+    b ext_793c8
+
+.macro smallmap_scan name, live, empty
+.global \name
+\name:
+    stp x16, x17, [sp, #-16]!
+    add x16, x19, #0x10
+.Lsm_loop\@:
+    cmp x1, x16
+    b.eq .Lsm_empty\@
+    ldr x0, [x1, #0x10]
+    alive_check x0, w17, .Lsm_next\@
+    ldp x16, x17, [sp], #16
+    b \live
+.Lsm_next\@:
+    ldr x1, [x1]
+    b .Lsm_loop\@
+.Lsm_empty\@:
+    ldp x16, x17, [sp], #16
+    b \empty
+.endm
+smallmap_scan smap_node_hook1, ext_689c8, ext_689fc
+smallmap_scan smap_node_hook2, ext_68c4c, ext_68c80
+
+.global pnl_camp_check
+pnl_camp_check:                 // keep x1/w2/w4, use original empty-cell path
+    stp x16, x17, [sp, #-16]!
+    mov x16, x5
+    mov x28, #0
+.pn_loop:
+    cmp x16, x7
+    b.eq .pn_none
+    ldr x17, [x16, #0x10]
+    alive_check x17, w0, .pn_next
+    ldr w0, [x17, #0x50]
+    cmp w0, #2
+    b.eq .pn_enemy
+    cbnz x28, .pn_next
+    mov x28, x17
+    mov w27, w0
+    b .pn_next
+.pn_enemy:
+    mov x28, x17
+    mov w27, w0
+.pn_done:
+    ldp x16, x17, [sp], #16
+    b ext_75298
+.pn_next:
+    ldr x16, [x16]
+    b .pn_loop
+.pn_none:
+    cbnz x28, .pn_done
+    ldp x16, x17, [sp], #16
+    b ext_75668
+
+.global gumr_node_hook_a
+gumr_node_hook_a:               // x2 is NOT the sentinel at this hook site
+    stp x16, x17, [sp, #-32]!
+    str x2, [sp, #16]
+    ldr x16, [x5, #0x3f8]
+    ldr x16, [x16, x9]
+    add x16, x16, x23
+    add x16, x16, #0x10
+.ga_loop:
+    cmp x1, x16
+    b.eq .ga_none
+    ldr x0, [x1, #0x10]
+    alive_check x0, w17, .ga_next
+    ldr w17, [x0, #0x50]
+    ldr w2, [x29, #0xec]
+    cmp w17, w2
+    b.eq .ga_next
+    ldr x2, [sp, #16]
+    ldp x16, x17, [sp], #32
+    b ext_7799c
+.ga_next:
+    ldr x1, [x1]
+    b .ga_loop
+.ga_none:
+    ldr x2, [sp, #16]
+    ldp x16, x17, [sp], #32
+    b ext_77a88
+
+.global gumr_node_hook_b
+gumr_node_hook_b:
+    stp x16, x17, [sp, #-32]!
+    stp x1, x2, [sp, #16]
+    add x16, x27, #0x10
+    mov x17, x9
+.gb_loop:
+    cmp x17, x16
+    b.eq .gb_none
+    ldr x0, [x17, #0x10]
+    alive_check x0, w2, .gb_next
+    ldr w2, [x0, #0x50]
+    ldr w1, [x29, #0xec]
+    cmp w2, w1
+    b.eq .gb_next
+    ldp x1, x2, [sp, #16]
+    ldp x16, x17, [sp], #32
+    b ext_77d48
+.gb_next:
+    ldr x17, [x17]
+    b .gb_loop
+.gb_none:
+    ldp x1, x2, [sp, #16]
+    ldp x16, x17, [sp], #32
+    b ext_77878
+
+.global findrole_alive_check
+findrole_alive_check:
+    str x16, [sp, #-16]!
+    ldr w2, [x0, #0x50]
+    alive_check x0, w16, .fr_dead
+    b .fr_done
+.fr_dead:
+    mov w2, #0
+.fr_done:
+    ldr x16, [sp], #16
+    b ext_64adc
+
+.global vsg_count_hook
+vsg_count_hook:
+    stp x16, x17, [sp, #-16]!
+    ldr x16, [x3, #0x10]
+    alive_check x16, w17, .vc_skip
+    add x4, x4, #1
+.vc_skip:
+    ldr x3, [x3]
+    ldp x16, x17, [sp], #16
+    b ext_773e8
+
+.global vsg_camp_check
+vsg_camp_check:
+    str x16, [sp, #-16]!
+    alive_check x5, w16, .vg_dead
+    ldr w5, [x5, #0x50]
+    b .vg_done
+.vg_dead:
+    mov w5, w24
+.vg_done:
+    ldr x16, [sp], #16
+    b ext_77408
+
+.global pit_camp_check
+pit_camp_check:
+    str x16, [sp, #-16]!
+    alive_check x0, w16, .pc_dead
+    ldr w2, [x0, #0x50]
+    b .pc_done
+.pc_dead:
+    mov w2, #0
+.pc_done:
+    ldr x16, [sp], #16
+    b ext_661f0

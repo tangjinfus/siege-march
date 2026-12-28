@@ -11,19 +11,26 @@
 只读 build/ 下的补丁后 .so，不写任何文件。
 """
 
+import argparse
 import os
 import sys
 
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from elftools.elf.elffile import ELFFile
 
+import patch_arm64 as patch
+from project_paths import output_path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SO = os.path.join(ROOT, "build", "lib", "arm64-v8a", "libfortress-under-siege.so")
 CAVE = 0x132870
 CAVE_CODE_END = 0x132E70   # circle_blocks 起始：其后为静态数据
 CAVE_TEXT_END = 0x132EE0   # hook .text 总长 0x670
-CAVE2 = 0x800A0
+CAVE2 = patch.CAVE2
 CAVE2_END = 0x80BD4   # auto_hook.o .text 总长 0xb34（含尸体与箭矢钩子）
+CAVE3 = 0xA9344
+CAVE3_END = 0xA97FC   # exp_hook.o .text 总长 0x4b8（战斗经验与实时升级）
+CAVE3_LIMIT = 0xAA338
 BASE = 0x7A00000000
 
 
@@ -32,17 +39,40 @@ def sxt(v, bits):
 
 
 def main():
+    global SO, CAVE_CODE_END, CAVE_TEXT_END, CAVE2_END, CAVE3_END, BASE
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", type=int, choices=range(1, 7), default=1)
+    parser.add_argument("--so")
+    parser.add_argument("--objects-dir")
+    parser.add_argument("--base", type=lambda value: int(value, 0), default=BASE)
+    args = parser.parse_args()
+    BASE = args.base
+    assert BASE % 0x1000 == 0, "ELF load base must be page aligned"
+    SO = args.so or str(output_path(
+        "build/stage-%d/lib/arm64-v8a/libfortress-under-siege.so" % args.stage))
+    objects = output_path(args.objects_dir or ".tools/stage-%d" % args.stage)
+    hook, symbols, _ = patch.load_object(str(objects / "hook.o"), patch.SYMBOLS)
+    auto, _, _ = patch.load_object(str(objects / "auto_hook.o"), patch.AUTO_SYMBOLS)
+    exp, _, _ = patch.load_object(str(objects / "exp_hook.o"), patch.EXP_SYMBOLS)
+    CAVE_CODE_END = CAVE + symbols[patch.HOOK_CODE_END_SYMBOL]
+    CAVE_TEXT_END = CAVE + len(hook)
+    CAVE2_END = CAVE2 + len(auto)
+    CAVE3_END = CAVE3 + len(exp)
+    expected_branch = patch.HOOK_EXPECTED_BRANCH | patch.AUTO_EXPECTED_BRANCH | patch.EXP_EXPECTED_BRANCH
+    expected_data = patch.HOOK_EXPECTED_DATA | patch.AUTO_EXPECTED_DATA | patch.EXP_EXPECTED_DATA
     raw = open(SO, "rb").read()
     # 确认代码洞位于可执行第一段（文件偏移==VA）且未越页
     elf = ELFFile(open(SO, "rb"))
     segs = [(s["p_offset"], s["p_vaddr"], s["p_filesz"], s["p_flags"])
             for s in elf.iter_segments() if s["p_type"] == "PT_LOAD"]
     assert segs[0][0] == 0 and segs[0][1] == 0 and segs[0][3] & 1, segs
-    assert CAVE_TEXT_END <= 0x133000 and CAVE2_END <= 0x132864, (hex(CAVE_TEXT_END), hex(CAVE2_END))
+    assert CAVE_TEXT_END <= 0x133000 and CAVE2_END <= patch.CAVE2_END, (hex(CAVE_TEXT_END), hex(CAVE2_END))
+    assert CAVE3_END <= CAVE3_LIMIT, hex(CAVE3_END)
 
     md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
     bad = 0
-    for name, start, end in (("cave1", CAVE, CAVE_CODE_END), ("cave2", CAVE2, CAVE2_END)):
+    for name, start, end in (("cave1", CAVE, CAVE_CODE_END), ("cave2", CAVE2, CAVE2_END),
+                             ("cave3", CAVE3, CAVE3_END)):
         code = raw[start:end]
         insns = list(md.disasm(code, start))
         assert insns[-1].address == end - 4, (name, len(insns))
@@ -59,12 +89,7 @@ def main():
                 else:
                     orig = target - BASE
                     assert 0 < orig < 0x143070 or orig >= 0x143070, hex(orig)
-                    assert orig in (0x3B7E0, 0x3D610, 0x3DEE0, 0x3EA00, 0x3E2B0, 0x3B750,
-                                    0x3D1C0, 0x3C5C0, 0x3D480, 0x3CCA0, 0x3E830, 0x3B5F0,
-                                    0x3C900, 0x3C080, 0x40370, 0x3E280, 0x4A224, 0x3C9C0,
-                                    0x3B920, 0x3F770, 0x3E060, 0x3BD20,
-                                    0x3FED0, 0x3D440, 0x40080, 0x3B4E0, 0x3FDA0, 0x3E300,
-                                    0x3AFE0, 0x3E5F0, 0x7C560), (name, hex(ins.address), hex(orig))
+                    assert orig in expected_branch, (name, hex(ins.address), hex(orig))
                     n_ext_branch += 1
             elif ins.mnemonic == "adrp":
                 rd = w & 0x1F
@@ -75,7 +100,7 @@ def main():
                 nxt = insns[idx + 1] if idx + 1 < len(insns) else None
                 if nxt is None or nxt.mnemonic not in ("ldr", "ldrb", "str", "add"):
                     # 仅允许 tramp_touch_begin 重放原指令 adrp x20, 0x149000 后直接 b 回 0x4a224
-                    assert nxt is not None and nxt.mnemonic == "b" and rd == 20, (
+                    assert nxt is not None and nxt.mnemonic == "b" and rd in (1, 20), (
                         name, hex(ins.address), nxt.mnemonic if nxt else None)
                     orig = page - BASE
                     assert orig == 0x149000, (name, hex(ins.address), hex(orig))
@@ -104,8 +129,7 @@ def main():
                         name, hex(ins.address), nxt.mnemonic, nxt.op_str, hex(disp))
                     addr = page + disp
                 orig = addr - BASE
-                assert orig in (0x149EA8, 0x17ADC0, 0x17ADC4, 0x149990, 0x17AB80, 0x149000,
-                                0x1497A8, 0x149770, 0x17ADC8, 0x499B4, 0x103FA8, 0x149918), (
+                assert orig in expected_data, (
                     name, hex(ins.address), hex(orig))
                 if orig == 0x499B4:
                     # 返回地址常量：adrp+add 与相邻 cmp 配合，并非常规数据访问
@@ -129,6 +153,7 @@ def main():
             name, len(insns), n_ext_branch, n_ext_data, n_local))
     assert bad == 0, "存在字面量绝对地址加载"
     print("运行时地址模拟通过（基址 %#x）：全部引用按基址平移正确，无裸绝对地址" % BASE)
+    print("RESULT=success")
 
 
 if __name__ == "__main__":

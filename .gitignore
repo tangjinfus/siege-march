@@ -19,6 +19,10 @@ dist/
 .tools/t_*.o
 .tools/*_new.o
 .tools/touchmove_dump.txt
+.tools/exp_hook.o
+.tools/python-libs/
+.tools/repair-*/
+.tools/stage-*/
 
 # Python 缓存
 __pycache__/

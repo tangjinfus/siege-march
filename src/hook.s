@@ -321,7 +321,7 @@ try_place:
 // ---------------------------------------------------------------------------
 .global draw_hook
 draw_hook:
-    stp x29, x30, [sp, #-0x60]!
+    stp x29, x30, [sp, #-0x70]!
     mov x29, sp
     stp x19, x20, [sp, #0x10]
     stp x21, x22, [sp, #0x20]
@@ -329,6 +329,20 @@ draw_hook:
     stp x25, x26, [sp, #0x40]
     stp x27, x28, [sp, #0x50]
 
+    str x0, [sp, #0x60]
+    // Flush scene vertices before invalidating the cached texture binding.
+    // Immediate rectangles and texture creation must not leak state into GUI.
+    bl ext_3c080
+    cbz x0, .Lgui_render
+    mov x19, x0
+    bl ext_3cd20
+    str xzr, [x19, #0x28]
+    mov w0, #0xde1
+    bl ext_3c980
+    mov w0, #0x8078
+    bl ext_3c9f0
+.Lgui_render:
+    ldr x0, [sp, #0x60]
     bl ext_3c5c0                // GUIManager::Render
 
     // 仅编辑模式且选中兵种时显示
@@ -451,7 +465,7 @@ draw_hook:
     ldp x23, x24, [sp, #0x30]
     ldp x21, x22, [sp, #0x20]
     ldp x19, x20, [sp, #0x10]
-    ldp x29, x30, [sp], #0x60
+    ldp x29, x30, [sp], #0x70
     ret
 
 // ---------------------------------------------------------------------------

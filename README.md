@@ -4,7 +4,28 @@
 arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离符号的 `libfortress-under-siege.so`，
 本工程通过反汇编定位 + 代码洞注入汇编实现新功能，并重打包为可安装 APK。
 
-> 复刻方向（2026-12-26 已确定）：用原游戏美术/音乐/地图资源在 **Godot 4** 重写游戏逻辑，
+## 当前已验收基线（2026-12-28）
+
+当前任务继续维护原生 arm64 APK 补丁，不是 Godot 重写。`combat-3` 的我方集体索敌、
+首局/第二局远程追击及防御工事区域限制修复，已经由用户实机复测并报告没有剩余问题。
+自动验证包含 48 项原生执行/打包测试、4 个 ASLR 基址及 ELF/签名检查；USB 只检查
+安装指纹和 300 秒冷启动存活，不代替用户的玩法验收。禁止截图、读取图片或盲点 UI。
+
+- APK：[fortress-repair-combat-3.apk](https://github.com/tangjinfus/siege-march/releases/download/fortress-combat-3-20261228/fortress-repair-combat-3.apk)。
+- APK SHA256：`80844d0c056b7707331dfbb31377c6e4760eae6f383612f6de349b195703bcc9`。
+- 原生库 SHA256：`3417d8c993d01f324bcd199d8149f620e9ce53de185ea5515545d893ef07d152`。
+- 修复与验收记录：`docs/repair-friendly-acquisition.md`；总体状态：`docs/implementation-state.md`。
+- 下一阶段待做：一个位置仅容纳一个活单位；尸体按沥青规则连锁点燃、敌我范围伤害、
+  同格 N 具尸体燃烧 N 倍时长但伤害固定。规格见 `docs/corpse-fire-plan.md`，尚未实现。
+
+复现当前基线使用 `python -B tools/build_repair.py --name repair-local-checkpoint`，每次选择
+尚不存在的产物名。该脚本组装 `hook.s`、`auto_hook.s`、`exp_hook.s`，执行测试后独立打包；
+不会覆盖已验收 APK。未替换资源按不透明 ZIP 记录复制，不打开或解码图片。
+依赖包括下文工具链及 Unicorn。运行前仍须检查全部输出和工具缓存位于活动 Git 根目录。
+
+下文保留早期实现与构建记录，不能当作当前注入布局或全部六阶段已完成的证明。
+
+> 历史复刻讨论（2026-12-26）：用原游戏美术/音乐/地图资源在 **Godot 4** 重写游戏逻辑，
 > 目标平台 **Android**。架构简报见 `.claude/remake-architecture-report.md`，
 > 论坛经验整理见 `.claude/remake-experience-linuxdo-nodeseek.md`。
 
@@ -14,6 +35,9 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 |---|---|
 | `src/hook.s` | 第一注入模块：批量阵法落兵、阵法选择面板绘制、触摸拦截 |
 | `src/auto_hook.s` | 第二注入模块：全图自动索敌、攻城指令拦截、敌方城池全灭后占领 |
+| `src/exp_hook.s` | 独立经验表、原生目标/尸体过滤及单位与投射物生命周期钩子 |
+| `tools/build_repair.py` / `tools/project_paths.py` | 当前独立修复构建入口与项目内输出边界 |
+| `tests/` | 原生生命周期、完整索敌/渲染、建筑布设与不透明 ZIP 测试 |
 | `tools/patch_arm64.py` | 补丁脚本：写入两个代码洞与全部补丁点、回填 PC 相对重定位、静态校验 |
 | `tools/verify_reloc_sim.py` | ASLR 基址模拟校验（重放代码洞，断言所有引用目标） |
 | `tools/build_apk.py` | 重打包 APK（zipalign + apksigner v1/v2/v3）到 `dist/` |
@@ -36,7 +60,7 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 `.tools/build-tools/`、`.keys/`（签名密钥）、`.cache/`（本机缓存、验收截图、GitHub 设备令牌）、
 `.cc-connect/`（会话附件）。
 
-## 已实现功能
+## 历史实现功能
 
 1. 人口上限 5 → 9999（`0x65408`）
 2. 阵法批量落兵（6 种阵法：坚阵/枪阵/长阵/箭形阵/人形阵/圆阵）+ 左侧阵法选择面板
@@ -56,7 +80,7 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
     补丁点：`0x7385c`(bl corpse_update)、`0x72898`/`0x7295c`(b corpse_dead_tail)、
     `0x717ac`(bl corpse_init)、`0x7c610`(bl corpse_arrow_hook)。
 
-## 构建流程
+## 历史构建流程
 
 依赖：Qt clang（`--target=aarch64-linux-android`）、Python 3 + pyelftools + capstone、
 Android build-tools（zipalign / apksigner）、JDK17。
@@ -78,12 +102,13 @@ python tools/build_apk.py
 或项目上级目录的同名原包，脚本先断言 sha256 `addbc138…`）并替换 `.so`、
 `build/bigmap/map01.*` 与 `build/xml/upgradedef.xml`，输出到 `dist/`（不入库）。
 
-## 关键约束
+## 历史布局与约束
 
 - 注入代码不得使用 `ldr xN, =绝对地址` 字面池（ASLR 下裸 VA 会 SIGSEGV）；
   外部地址一律写 `ext_<十六进制VA>` 符号，经 `.rela.text` 重定位回填 PC 相对编码。
 - 新增补丁点/外部引用必须同步更新 `patch_arm64.py` 的 `*_EXPECTED_*` 集合与
   `verify_reloc_sim.py` 的允许集合。
-- 代码洞：CAVE1 `0x132870`（≤0x790 字节至 0x133000）、CAVE2 `0x800A0..0x81094`
+- 早期代码洞：CAVE1 `0x132870`（≤0x790 字节至 0x133000）、CAVE2 `0x800A0..0x81094`
   （当前使用到 `0x80BD4`）、第三零区 `0xA9344..0xAA338`。
+  当前注入区与可写内存声明以 `tools/patch_arm64.py` 为准，不要沿用这些历史地址。
 - `apk/` 与 `orig/` 为原版文件，禁止提交任何修改；`.gitattributes` 已禁止对 `apk/**` 做换行转换。
