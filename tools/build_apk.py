@@ -64,7 +64,7 @@ def is_v1_sig(name):
     return False
 
 
-def raw_zip_repack(raw, payloads, destination):
+def raw_zip_repack(raw, payloads, destination, allow_new=()):
     """Copy unchanged compressed members without opening/decompressing assets."""
     records = []
     replaced = set()
@@ -101,6 +101,20 @@ def raw_zip_repack(raw, payloads, destination):
                 assert end <= metadata.start_dir, "Member overlaps central directory"
                 local = raw[start:end]
             records.append((local, central))
+    missing = set(payloads) - replaced
+    assert missing <= set(allow_new), "Replacement member missing"
+    for name in sorted(missing):
+        member = io.BytesIO()
+        with zipfile.ZipFile(member, "w") as writer:
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 28, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            writer.writestr(info, payloads[name])
+        encoded = member.getvalue()
+        with zipfile.ZipFile(io.BytesIO(encoded)) as generated:
+            local = encoded[:generated.start_dir]
+            central = bytearray(encoded[generated.start_dir:-22])
+        records.append((local, central))
+        replaced.add(name)
     assert replaced == set(payloads), "Replacement member missing"
     assert len(records) < 65535, "ZIP64 member count unsupported"
     central_records = []
@@ -146,6 +160,7 @@ def main():
     parser.add_argument("--output")
     parser.add_argument("--work-dir")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--panel-font", action="store_true")
     args = parser.parse_args()
     work = output_path(args.work_dir or "build/stage-%d" % args.stage)
     PATCHED_SO = args.so or str(work / "lib/arm64-v8a/libfortress-under-siege.so")
@@ -171,13 +186,20 @@ def main():
         payloads[entry] = data
         print("替换条目 %s <- %s (%d 字节 sha256: %s)" % (
             entry, os.path.relpath(path, ROOT), len(data), hashlib.sha256(data).hexdigest()))
+    added = ()
+    if args.panel_font:
+        from panel_font import font_payloads
+        generated = font_payloads()
+        added = tuple(generated)
+        payloads.update(generated)
+        print("Panel font generated from a vector font directly into opaque APK payloads; no images read")
 
     os.makedirs(os.path.dirname(UNSIGNED_APK), exist_ok=True)
     os.makedirs(os.path.dirname(OUT_APK), exist_ok=True)
 
     with open(UNSIGNED_APK, "wb") as destination:
-        total, skipped, replaced = raw_zip_repack(original, payloads, destination)
-    assert replaced == set(REPLACEMENTS), "以下条目未在原始 APK 中命中: %s" % sorted(set(REPLACEMENTS) - replaced)
+        total, skipped, replaced = raw_zip_repack(original, payloads, destination, added)
+    assert replaced == set(payloads), "以下条目未在原始 APK 中命中: %s" % sorted(set(payloads) - replaced)
     print("重打包完成，条目 %d，剔除旧签名/残留 stamp 条目 %d 个" % (total, skipped))
     print("Unchanged assets copied as opaque ZIP members; no images opened or decompressed")
 

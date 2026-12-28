@@ -20,6 +20,9 @@ feature_gate:
     b features_save                // +0x40
     b features_load                // +0x44
     b fire_hit_gateway             // +0x48
+    b features_panel_touch         // +0x4c
+    b panel_touch_move             // +0x50
+    b panel_touch_end              // +0x54
 
 .global original_manager
 original_manager:
@@ -49,6 +52,26 @@ original_save:
 original_load:
     stp x29, x30, [sp, #-0xb0]!
     b ext_6bcc8
+
+.macro panel_touch name, kind, resume
+\name:
+    stp x29, x30, [sp, #-0x50]!
+    stp x0, x1, [sp, #0x10]
+    stp q0, q1, [sp, #0x20]
+    mov w0, #\kind
+    bl features_panel_touch
+    mov w16, w0
+    ldp x0, x1, [sp, #0x10]
+    ldp q0, q1, [sp, #0x20]
+    ldp x29, x30, [sp], #0x50
+    cbnz w16, .panel_touch_consumed
+    stp x29, x30, [sp, #-0x80]!
+    b \resume
+.endm
+panel_touch panel_touch_move, 1, ext_475e4
+panel_touch panel_touch_end, 2, ext_47d18
+.panel_touch_consumed:
+    ret
 
 arrow_gateway:
     stp x29, x30, [sp, #-0x20]!

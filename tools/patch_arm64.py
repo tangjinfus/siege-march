@@ -242,6 +242,7 @@ AUTO_EXPECTED_BRANCH = {
 AUTO_EXPECTED_BRANCH.add(0x3C3D0)
 AUTO_EXPECTED_BRANCH.update({0x184004, 0x184008, 0x184014, 0x184018, 0x18401C})
 HOOK_EXPECTED_BRANCH.add(0x18400C)
+HOOK_EXPECTED_BRANCH.add(0x18404C)
 AUTO_EXPECTED_BRANCH.update({
     0x78D78,
     0x3EDF0, 0x69B3C, 0x64A3C, 0x793C8, 0x689C8, 0x689FC,
@@ -500,6 +501,8 @@ def main():
             0x6829C: (0xA9B37BFD, 0x40),
             0x6BCC4: (0xA9B57BFD, 0x44),
             0x73044: (0x4B010000, 0x48),
+            0x475E0: (0xA9B87BFD, 0x50),
+            0x47D14: (0xA9B87BFD, 0x54),
         }
         for address, (original_word, offset) in feature_patches.items():
             assert struct.unpack_from("<I", raw, address)[0] == original_word, hex(address)

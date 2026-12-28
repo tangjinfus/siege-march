@@ -30,7 +30,7 @@ def main():
     manifest = output_path(evidence / "build.json")
     names = ["assemble-" + n for n in ("hook", "auto_hook", "exp_hook")]
     if args.bundle_123:
-        names += ["assemble-feature_gate", "assemble-feature_hook", "bundle-tests"]
+        names += ["assemble-feature_gate", "assemble-feature_hook", "bundle-tests", "crowd-tests", "panel-tests"]
     names += ["static-patch"] + ["aslr-" + str(i) for i in range(4)]
     names += ["native-tests", "locking-tests", "placement-tests", "packaging-tests", "package"]
     logs = {name: output_path(evidence / (name + ".txt")) for name in names}
@@ -96,11 +96,14 @@ def main():
     run("packaging-tests", [sys.executable, "-B", "tests/test_raw_repack.py"], 30)
     if args.bundle_123:
         run("bundle-tests", [sys.executable, "-B", "tests/test_native_bundle.py"], 180)
+        run("crowd-tests", [sys.executable, "-B", "tests/test_native_crowd.py"], 180)
+        run("panel-tests", [sys.executable, "-B", "tests/test_native_panel.py"], 180)
     if args.native_only:
         print("RESULT=native_verified_not_packaged")
         return
     run("package", [sys.executable, "-B", "tools/build_apk.py", "--stage", "1",
-                    "--so", str(native), "--output", str(apk), "--work-dir", str(work)], 180)
+                    "--so", str(native), "--output", str(apk), "--work-dir", str(work),
+                    *(["--panel-font"] if args.bundle_123 else [])], 180)
     record = dict(name=args.name, status="built_not_installed", render_only=args.render_only,
                   bundle_123=args.bundle_123,
                   native=str(native.relative_to(ROOT)), apk=str(apk.relative_to(ROOT)),

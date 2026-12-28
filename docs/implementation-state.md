@@ -61,14 +61,28 @@ The authoritative repair record is docs/repair-friendly-acquisition.md.
 - Versioned, bounded, checksummed `.f123` save sidecars preserve individual
   progression, statistics, corpses and remaining shared fuel. Native save bytes
   and format remain untouched. Cross-round state is reset separately.
-- 83 native/package tests and four ASLR bases pass. The same-pipeline control
-  reproduces the accepted combat-3 native and APK fingerprints exactly.
-- Candidate: `dist/fortress-repair-bundle-123-1.apk`, SHA256
-  `ef978956f8da2ed34e2121f37498d864aef797193b89baaf47de476dbf6176fb`.
+- The original bundle-123-1 passed 83 native/package tests, but user testing
+  reported traffic deadlocks and an unreadable fixed information panel. It was
+  not accepted. Its source and Release remain available for diagnosis.
+- The repaired candidate adds both-camp first-arrival arbitration, 15-pixel
+  separation, bounded detours and chain displacement, close bottleneck queues,
+  native walking while blocked, and corpse/native-pitch ignition in both directions.
+- Its panel uses Chinese labels, colons and actual troop-type names; title drag,
+  folding and original game skin are integrated with native touch/UTF-16 text APIs.
+  An independent glyph atlas is generated from a vector font, not from image reads.
+- 115 native/package tests and four ASLR bases pass. An independent source
+  rebuild matches the candidate native. The revised packager's control reproduces
+  the retained bundle-123-1 APK fingerprint; the older combat-3 control is retained.
+- Current candidate: `dist/fortress-repair-bundle-123-3.apk`, SHA256
+  `100efb48d90101855eb0a7ae23462775f99d71b5007946f82de20ed22565191a`.
+- Current native SHA256:
+  `dbb12f8779bccd647b1480d8bea6f5d07c94353252d09bf7e8632cf5fa36f493`.
 - The USB replacement installation and 300-second cold-launch check passed:
   matching APK fingerprint, unchanged process identity and no target crash/ANR.
   No gameplay, images or screenshots are inferred from that process check.
-- Detailed acceptance: `docs/first-three-bundle.md`. Stages 4-6 are not included.
+- Release: `fortress-traffic-panel-20261228`; focused retest:
+  `docs/traffic-panel-repair.md`; complete scope: `docs/first-three-bundle.md`.
+  This is a user-acceptance candidate. Stages 4-6 are not included.
 
 ## Facts and Refutations
 
@@ -105,7 +119,8 @@ preservation. Chapter reset and save semantics remain unverified.
 
 ## Open Questions
 
-- New occupancy/fire: safe lifecycle, mixed cells, mass combat and persistence.
-- Stage 2 follow-up: all UI gates and rectangles restored by existing saves.
-- Stage 3/6: compatible extension of original individual save records.
+- User retest: crowded movement, first/second-round acquisition, mixed corpse/pitch
+  chains, live fire damage, panel rendering/input and persistence on the tablet.
+- Stage 2 regression: all construction families with new occupancy and loaded saves.
+- Stage 6: chapter-local save extensions beyond the implemented `.f123` sidecar.
 - Stage 6: coordinate bytes/background tiling constrain physical map merging.

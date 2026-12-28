@@ -481,6 +481,13 @@ touch_hook:
     stp x29, x30, [sp, #0x20]
     stp x0, x1, [sp, #0x30]
     stp s0, s1, [sp, #0x10]
+.ifdef BUNDLE_FEATURES
+    mov w0, #0
+    bl ext_18404c
+    cbnz w0, .Ltouch_consumed
+    ldp x0, x1, [sp, #0x30]
+    ldp s0, s1, [sp, #0x10]
+.endif
 
     adrp x2, ext_149ea8
     ldr x2, [x2, :lo12:ext_149ea8]
@@ -508,6 +515,7 @@ touch_hook:
     adrp x8, ext_17adc0
     str w7, [x8, :lo12:ext_17adc0]
 
+.Ltouch_consumed:
     ldp s0, s1, [sp, #0x10]
     ldp x0, x1, [sp, #0x30]
     ldp x29, x30, [sp, #0x20]

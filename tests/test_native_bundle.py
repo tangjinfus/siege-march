@@ -28,9 +28,15 @@ class BundleFixture(AutoFixture):
         self.files, self.handles, self.texts, self.draws = {}, {}, {}, []
         self.native_moves, self.transfers, self.placed = [], [], []
         self.effects, self.ids = [], {}
+        self.rectangles, self.skin_names, self.skin_draws, self.animation_steps = [], [], [], []
         self.original_bytes = b"NATIVE SAVE " * 8
         super().__init__()
         self.state = native.SYMBOLS["feature_state"]
+        self.panel = native.SYMBOLS["feature_panel"]
+        self.GUI = RAM + 0x2f600
+        self.floating(self.GUI + 0x3c, 960)
+        self.floating(self.GUI + 0x40, 640)
+        self.u64(BASE + 0x149d90, RAM + 0x2f900)
         self.u64(BASE + 0x149770, self.SCENE)
         self.u64(self.SCENE + 0x28, self.ROWS)
         self.u32(self.SCENE + 0x30, self.WIDTH)
@@ -40,6 +46,7 @@ class BundleFixture(AutoFixture):
         self.u64(BASE + 0x149ea8, self.GAME)
         self.u64(BASE + 0x149990, RAM + 0x2f000)
         self.u64(self.STATE_MANAGER + 0x38, self.GAME_STATE)
+        self.u64(self.GAME_STATE, BASE + 0x144410)
         self.u64(BASE + 0x149888, RAM + 0x2f800)
         self.uc.mem_write(RAM + 0x2f800, b"\x01")
         for y in range(self.HEIGHT):
@@ -59,6 +66,14 @@ class BundleFixture(AutoFixture):
             data.append(value)
             pointer += 1
         return data.decode("utf-8")
+
+    def wstring(self, pointer):
+        data = bytearray()
+        for _ in range(512):
+            value = bytes(self.uc.mem_read(pointer, 2))
+            if value == b"\0\0": break
+            data.extend(value); pointer += 2
+        return data.decode("utf-16-le")
 
     def string(self, value, address=RAM + 0x2fa00):
         self.uc.mem_write(address, value.encode() + b"\0")
@@ -138,7 +153,10 @@ class BundleFixture(AutoFixture):
             return super().hook(uc, address, size, data)
         offset = address - BASE
         x = lambda i: uc.reg_read(UC_ARM64_REG_X0 + i)
-        if address == native.SYMBOLS["original_change_grid"]:
+        if address == native.SYMBOLS["original_move"]:
+            self.animation_steps.append(x(0))
+            super().hook(uc, address, size, data)
+        elif address == native.SYMBOLS["original_change_grid"]:
             unit, gx, gy = x(1), x(2), x(3)
             self.transfers.append((unit, gx, gy))
             self.u32(unit + 0x10, gx); self.u32(unit + 0x14, gy)
@@ -199,7 +217,26 @@ class BundleFixture(AutoFixture):
         elif offset == 0x3c080:
             self.set_pc_return(RAM + 0x2f400)
         elif offset == 0x40370:
+            coords = [struct.unpack("<f", struct.pack("<I", uc.reg_read(UC_ARM64_REG_S0 + i)))[0]
+                      for i in range(4)]
+            self.rectangles.append((x(1), *coords))
             self.set_pc_return(0)
+        elif offset in (0x3f200, 0x3db00, 0x3cd20, 0x3c980, 0x3c9f0):
+            self.set_pc_return(0)
+        elif offset == 0x3f290:
+            self.set_pc_return(1)
+        elif offset == 0x3df10:
+            self.set_pc_return(self.GUI)
+        elif offset == 0x3bfc0:
+            self.skin_names.append(self.cstring(x(1)))
+            self.set_pc_return(RAM + 0x55000)
+        elif offset == 0x8b6c8:
+            self.skin_draws.append(x(0)); self.set_pc_return(0)
+        elif offset == 0x945bc:
+            self.texts[x(0)] = self.wstring(x(1)); self.set_pc_return(0)
+        elif offset == 0x3e250:
+            uc.mem_write(x(0) + 0x48, b"\x01")
+            self.events.append(("pitch_burn", x(0))); self.set_pc_return(0)
         elif offset in (0x3cca0, 0x3e830, 0x3c900):
             self.set_pc_return(0)
         elif offset == 0x3b5f0:
@@ -432,14 +469,14 @@ class ProgressionTests(unittest.TestCase):
         f = BundleFixture(); unit = f.add_unit(0, 1, 3, 3)
         meta = f.metadata(unit); f.u32(meta + 16, 45); f.u32(meta + 20, 123)
         f.u64(f.GAME_STATE + 0x48, unit); f.frame(0); f.call("features_draw")
-        self.assertTrue(any("XP 45/100" in text for text in f.draws), f.draws)
-        self.assertTrue(any("HP 1000/1000" in text for text in f.draws), f.draws)
-        self.assertTrue(any("Unit damage 123" in text for text in f.draws), f.draws)
+        self.assertTrue(any("\u7ecf\u9a8c\uff1a45/100" in text for text in f.draws), f.draws)
+        self.assertTrue(any("\u751f\u547d\uff1a1000/1000" in text for text in f.draws), f.draws)
+        self.assertTrue(any("\u4e2a\u4eba\u4f24\u5bb3\uff1a123" in text for text in f.draws), f.draws)
 
     def test_stale_selected_pointer_is_not_dereferenced(self):
         f = BundleFixture(); f.frame(0); f.u64(f.GAME_STATE + 0x48, 0xdeadbeef)
         f.call("features_draw")
-        self.assertEqual(len(f.draws), 3)
+        self.assertEqual(len(f.draws), 7)
 
     def test_archer_corpse_order_uses_fire_intent_without_corrupting_path_bytes(self):
         f = BundleFixture(); archer = f.add_unit(0, 1, 2, 3)

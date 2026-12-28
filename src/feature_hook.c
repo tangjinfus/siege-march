@@ -1,6 +1,7 @@
 /* Freestanding, position-relative extensions for the supported original ELF. */
 typedef unsigned char u8;
 typedef unsigned int u32;
+typedef unsigned short u16;
 typedef unsigned long long u64;
 typedef unsigned long uptr;
 typedef unsigned long usize;
@@ -21,6 +22,7 @@ extern void *ai_global __asm__("ext_1497a8");
 extern void *font_global __asm__("ext_149990");
 extern void *game_global __asm__("ext_149ea8");
 extern void *projectile_global __asm__("ext_17aea0");
+extern const u8 game_state_vtable[] __asm__("ext_144400");
 extern void *native_calloc(usize, usize) __asm__("ext_3c300");
 extern void native_free(void *) __asm__("ext_3c140");
 extern void *native_memset(void *, int, usize) __asm__("ext_3e570");
@@ -50,6 +52,17 @@ extern void native_text_init(void *, void *) __asm__("ext_3e830");
 extern void native_text_set(void *, const char *) __asm__("ext_3b5f0");
 extern void native_text_color(void *, u32) __asm__("ext_3c900");
 extern void native_text_draw(void *, float, float, int) __asm__("ext_3e280");
+extern void native_text_wide(void *, const u16 *) __asm__("ext_945bc");
+extern void native_font_ctor(void *) __asm__("ext_3f200");
+extern int native_font_init(void *, const char *, int) __asm__("ext_3f290");
+extern void *native_gui(void) __asm__("ext_3df10");
+extern void *gui_textures __asm__("ext_149d90");
+extern void *native_image_attr(void *, const char *) __asm__("ext_3bfc0");
+extern void native_image_ctor(void *, void *) __asm__("ext_3db00");
+extern void native_image_stretch(void *, float, float, float, float) __asm__("ext_8b6c8");
+extern void native_flush(void *) __asm__("ext_3cd20");
+extern void native_enable(u32) __asm__("ext_3c980");
+extern void native_enable_array(u32) __asm__("ext_3c9f0");
 extern int native_format(char *, usize, const char *, ...) __asm__("ext_3d4e0");
 extern const char *native_document(const char *) __asm__("ext_3d510");
 extern void *native_open(const char *, const char *) __asm__("ext_3afd0");
@@ -74,6 +87,15 @@ struct FireTile {
     uptr reservation;
 };
 struct CampStats { u64 damage; u32 kills, deaths; };
+struct Motion {
+    void *unit;
+    u64 uid;
+    float blocked, repath;
+    u32 displaced;
+    float avoid_wait;
+    int route_x, route_y;
+    u32 route_valid;
+};
 struct State {
     void *scene, *rows;
     struct FireTile *tiles;
@@ -83,8 +105,12 @@ struct State {
     u32 friendly_live, enemy_live, ready, text_ready;
     u8 texts[8][0x30];
     u32 preserve_loaded_round;
+    struct Motion *motions;
+    u32 motion_capacity, frame;
+    float frame_dt;
 };
 struct State feature_state;
+void features_panel_cancel(void);
 
 static int living(void *unit) {
     return unit && I(unit, 0x30) > 0 && I(unit, 0x2dc) != 0x2000 &&
@@ -109,7 +135,11 @@ static void *sentinel(void *cell) { return (u8 *)cell + 0x10; }
 static u32 sat_add(u32 a, u32 b) { return a > 0xffffffffu - b ? 0xffffffffu : a + b; }
 
 void features_reset(void) {
+    features_panel_cancel();
     if (feature_state.tiles) native_free(feature_state.tiles);
+    if (feature_state.motions) native_free(feature_state.motions);
+    feature_state.motions = 0;
+    feature_state.motion_capacity = feature_state.frame = 0;
     feature_state.tiles = 0;
     feature_state.scene = 0;
     feature_state.rows = 0;
@@ -281,6 +311,8 @@ static void expire_tile(void *cell, struct FireTile *fire) {
 void features_tick(void *manager, float dt) {
     (void)manager;
     if (!(dt >= 0 && dt <= 2.0f) || !prepare(scene_global)) return;
+    if (!++feature_state.frame) ++feature_state.frame;
+    feature_state.frame_dt = dt;
     feature_state.friendly_live = feature_state.enemy_live = 0;
     for (u32 index = 0; index < feature_state.cells; ++index) {
         struct FireTile *fire = feature_state.tiles + index;
@@ -288,6 +320,12 @@ void features_tick(void *manager, float dt) {
         int x = index % feature_state.width, y = index / feature_state.width;
         void *cell = grid(x, y);
         if (!cell) continue;
+        void *pitch = P(cell, 8);
+        if (pitch && I(pitch, 0xc) == 9 && !B(pitch, 0x28) && !B(pitch, 0x48)) {
+            for (int dy = -1; dy <= 1 && !B(pitch, 0x48); ++dy)
+                for (int dx = -1; dx <= 1 && !B(pitch, 0x48); ++dx)
+                    if ((dx || dy) && source_burning(x + dx, y + dy)) native_pitch_burn(pitch);
+        }
         float damage_step = 0;
         if (!fire->active && features_cell_has_corpse(cell)) {
             for (int dy = -1; dy <= 1 && !fire->active; ++dy)
@@ -384,52 +422,325 @@ void features_place(void *scene, void *unit, int x, int y) {
     original_place(scene, unit, x, y);
 }
 
+static float absolute(float value) { return value < 0 ? -value : value; }
+static float clamp(float value, float low, float high) {
+    return value < low ? low : value > high ? high : value;
+}
+static u64 unit_uid(void *unit) {
+    void *meta = native_meta(unit, 1);
+    return meta ? *(u64 *)((u8 *)meta + 8) : (u64)(uptr)unit;
+}
+static struct Motion *motion(void *unit) {
+    if (!feature_state.motions) {
+        u32 capacity = 256;
+        while (capacity < feature_state.cells * 2 && capacity < 131072) capacity *= 2;
+        feature_state.motions = native_calloc(capacity, sizeof(struct Motion));
+        if (!feature_state.motions) return 0;
+        feature_state.motion_capacity = capacity;
+    }
+    u64 uid = unit_uid(unit);
+    u32 mask = feature_state.motion_capacity - 1;
+    u32 index = (u32)(((uptr)unit >> 4) ^ uid * 2654435761u) & mask;
+    for (u32 n = 0; n < 64; ++n, index = (index + 1) & mask) {
+        struct Motion *entry = feature_state.motions + index;
+        if (entry->unit == unit && entry->uid == uid) return entry;
+        if (!entry->unit || entry->unit == unit) {
+            native_memset(entry, 0, sizeof(*entry)); entry->unit = unit; entry->uid = uid;
+            return entry;
+        }
+    }
+    return 0;
+}
+static void *occupant(int x, int y, void *except) {
+    void *cell = grid(x, y), *end = cell ? sentinel(cell) : 0, *node = first_node(cell);
+    for (u32 n = 0; node && node != end && n < MAX_RECORDS; ++n, node = P(node, 0)) {
+        void *unit = P(node, 0x10);
+        if (unit != except && living(unit)) return unit;
+    }
+    return 0;
+}
+static int ground(void *unit, int x, int y) {
+    void *cell = grid(x, y), *definition = P(unit, 0x420);
+    if (!cell || !definition) return 0;
+    /* Terrain checks must not mistake the live-occupancy bit for terrain. */
+    u32 flags = U(cell, 0); U(cell, 0) = flags & ~0x80u;
+    int result = original_check(feature_state.scene, definition, x, y);
+    U(cell, 0) = flags;
+    return result;
+}
+static int edge(void *unit, int x, int y, int nx, int ny) {
+    return ground(unit, nx, ny) && (nx == x || ny == y ||
+        (ground(unit, nx, y) && ground(unit, x, ny)));
+}
+static void preview(void *unit, float dt, float *px, float *py) {
+    void *cell = grid(I(unit, 0x10), I(unit, 0x14));
+    float scale = cell && (U(cell, 0) & 6) ? 0.8f : 1.0f;
+    float dx = F(unit, 0x30c) * dt * scale, dy = F(unit, 0x310) * dt * scale;
+    *px = F(unit, 0x54) + dx; *py = F(unit, 0x58) + dy;
+    if (B(unit, 0x326)) {
+        if ((int)absolute(*px - F(unit, 0x328)) <= (int)absolute(dx)) *px = F(unit, 0x328);
+        if ((int)absolute(*py - F(unit, 0x32c)) <= (int)absolute(dy)) *py = F(unit, 0x32c);
+    }
+}
+static float arrival(void *unit, int x, int y) {
+    int ox = I(unit, 0x10), oy = I(unit, 0x14);
+    float vx = F(unit, 0x30c), vy = F(unit, 0x310), tx = 0, ty = 0;
+    void *cell = grid(ox, oy);
+    float scale = cell && (U(cell, 0) & 6) ? 0.8f : 1.0f;
+    if (x != ox) {
+        if (absolute(vx) < 0.001f) return 10000.0f;
+        tx = (((float)(x > ox ? ox + 1 : ox) * 20) - F(unit, 0x54)) / (vx * scale);
+    }
+    if (y != oy) {
+        if (absolute(vy) < 0.001f) return 10000.0f;
+        ty = (((float)(y > oy ? oy + 1 : oy) * 20) - F(unit, 0x58)) / (vy * scale);
+    }
+    return tx > ty ? tx : ty;
+}
+int features_claim(void *unit, int x, int y, float dt) {
+    struct FireTile *dest = tile(x, y);
+    if (!dest || !living(unit) || absolute((float)(x - I(unit, 0x10))) > 1 ||
+        absolute((float)(y - I(unit, 0x14))) > 1) return 0;
+    void *current = occupant(x, y, unit);
+    if (current) return 0;
+    if (dest->reservation && dest->reservation != (uptr)unit &&
+        occupant(x, y, 0) == (void *)dest->reservation) return 0;
+    void *winner = unit; float best = arrival(unit, x, y); u64 uid = unit_uid(unit);
+    for (int gy = y - 2; gy <= y + 2; ++gy) for (int gx = x - 2; gx <= x + 2; ++gx) {
+        void *cell = grid(gx, gy), *end = cell ? sentinel(cell) : 0, *node = first_node(cell);
+        for (u32 n = 0; node && node != end && n < MAX_RECORDS; ++n, node = P(node, 0)) {
+            void *other = P(node, 0x10);
+            if (other == unit || !living(other) || B(other, 0x43e) || I(other, 0x64) == 0x10) continue;
+            if (absolute((float)(x - I(other, 0x10))) > 1 || absolute((float)(y - I(other, 0x14))) > 1) continue;
+            float px, py; preview(other, dt, &px, &py);
+            if (px < 0 || py < 0 || (int)px / 20 != x || (int)py / 20 != y) continue;
+            float time = arrival(other, x, y); u64 other_uid = unit_uid(other);
+            if (time < best - 0.0001f || (absolute(time - best) <= 0.0001f && other_uid < uid)) {
+                winner = other; best = time; uid = other_uid;
+            }
+        }
+    }
+    dest->reservation = (uptr)winner;
+    return winner == unit;
+}
 static int reserve(void *unit, int x, int y) {
     struct FireTile *dest = tile(x, y);
     if (!dest || occupied(grid(x, y), unit)) return 0;
     if (dest->reservation && dest->reservation != (uptr)unit) return 0;
-    dest->reservation = (uptr)unit;
+    dest->reservation = (uptr)unit; return 1;
+}
+static void goal(void *unit, int *x, int *y) {
+    *x = B(unit, 0x70); *y = B(unit, 0x71);
+    void *target = P(unit, 0x2d0);
+    if (target && native_meta(target, 0) && living(target)) {
+        *x = I(target, 0x10); *y = I(target, 0x14);
+    } else if (B(unit, 0x443) == 1 || B(unit, 0x443) == 3 || B(unit, 0x443) == 5) {
+        *x = B(unit, 0x441); *y = B(unit, 0x442);
+    }
+    if (!in_map(*x, *y) || (!*x && !*y && !B(unit, 0x326))) {
+        *x = I(unit, 0x10) + (F(unit, 0x30c) > 0) - (F(unit, 0x30c) < 0);
+        *y = I(unit, 0x14) + (F(unit, 0x310) > 0) - (F(unit, 0x310) < 0);
+    }
+}
+static void repath(void *unit, struct Motion *entry) {
+    if (!ai_global || B(unit, 0x43e) || (entry && entry->repath > 0)) return;
+    int x, y; goal(unit, &x, &y);
+    if (!in_map(x, y)) return;
+    B(unit, 0x72) = I(unit, 0x10); B(unit, 0x73) = I(unit, 0x14);
+    if (native_road(ai_global, unit, x, y) >= 0) {
+        I(unit, 0x64) = 2; I(unit, 0x6c) = 0;
+    }
+    if (entry) entry->repath = 0.4f;
+}
+struct SearchNode { int x, y, parent; void *unit; };
+static struct SearchNode search_nodes[256];
+static const signed char directions[8][2] = {{0,1},{0,-1},{1,0},{-1,0},{1,1},{1,-1},{-1,1},{-1,-1}};
+static int seen(u32 count, int x, int y) {
+    for (u32 n = 0; n < count; ++n) if (search_nodes[n].x == x && search_nodes[n].y == y) return 1;
+    return 0;
+}
+int features_detour(void *unit, int goal_x, int goal_y, int *x, int *y) {
+    int ox = I(unit, 0x10), oy = I(unit, 0x14), best = 0;
+    int score = (ox - goal_x) * (ox - goal_x) + (oy - goal_y) * (oy - goal_y);
+    search_nodes[0] = (struct SearchNode){ox, oy, -1, unit}; u32 count = 1;
+    for (u32 head = 0; head < count && count < 256; ++head) {
+        int cx = search_nodes[head].x, cy = search_nodes[head].y;
+        for (u32 d = 0; d < 8 && count < 256; ++d) {
+            int nx = cx + directions[d][0], ny = cy + directions[d][1];
+            struct FireTile *dest = tile(nx, ny);
+            if (!dest || absolute((float)(nx - ox)) > 12 || absolute((float)(ny - oy)) > 12 ||
+                seen(count, nx, ny) || !edge(unit, cx, cy, nx, ny) || occupant(nx, ny, unit) ||
+                (dest->reservation && dest->reservation != (uptr)unit)) continue;
+            search_nodes[count] = (struct SearchNode){nx, ny, (int)head, 0};
+            int distance = (nx - goal_x) * (nx - goal_x) + (ny - goal_y) * (ny - goal_y);
+            if (distance < score) { score = distance; best = (int)count; }
+            ++count;
+        }
+    }
+    if (!best) return 0;
+    while (search_nodes[best].parent > 0) best = search_nodes[best].parent;
+    *x = search_nodes[best].x; *y = search_nodes[best].y; return 1;
+}
+int features_push(void *unit, int forbidden_x, int forbidden_y) {
+    if (!living(unit) || B(unit, 0x43e)) return 0;
+    int ox = I(unit, 0x10), oy = I(unit, 0x14), tail = -1;
+    search_nodes[0] = (struct SearchNode){ox, oy, -1, unit}; u32 count = 1;
+    for (u32 head = 0; head < count && count < 256 && tail < 0; ++head) {
+        struct SearchNode current = search_nodes[head];
+        for (u32 d = 0; d < 8 && count < 256; ++d) {
+            int nx = current.x + directions[d][0], ny = current.y + directions[d][1];
+            struct FireTile *dest = tile(nx, ny);
+            if (!dest || (nx == forbidden_x && ny == forbidden_y) || seen(count, nx, ny) ||
+                absolute((float)(nx - ox)) > 12 || absolute((float)(ny - oy)) > 12 ||
+                !edge(current.unit, current.x, current.y, nx, ny) || dest->reservation) continue;
+            void *other = occupant(nx, ny, unit);
+            if (other && (B(other, 0x43e) || I(other, 0x64) == 0x10)) continue;
+            search_nodes[count] = (struct SearchNode){nx, ny, (int)head, other};
+            if (!other) { tail = (int)count; break; }
+            ++count;
+        }
+    }
+    if (tail < 0) return 0;
+    /* Find the entire legal chain first, then transfer from its empty end. */
+    while (search_nodes[tail].parent >= 0) {
+        int parent = search_nodes[tail].parent;
+        void *moved = search_nodes[parent].unit;
+        int old_x = I(moved, 0x10), old_y = I(moved, 0x14);
+        original_change_grid(feature_state.scene, moved, search_nodes[tail].x, search_nodes[tail].y);
+        F(moved, 0x54) = search_nodes[tail].x * 20.0f + 10;
+        F(moved, 0x58) = search_nodes[tail].y * 20.0f + 10;
+        struct Motion *entry = motion(moved);
+        if (entry) { entry->displaced = feature_state.frame; entry->blocked = 0; }
+        native_refresh(grid(old_x, old_y)); native_refresh(grid(search_nodes[tail].x, search_nodes[tail].y));
+        repath(moved, entry); tail = parent;
+    }
     return 1;
 }
-
+static int position_clear(void *unit, float px, float py) {
+    int x = (int)px / 20, y = (int)py / 20;
+    for (int gy = y - 1; gy <= y + 1; ++gy) for (int gx = x - 1; gx <= x + 1; ++gx) {
+        void *cell = grid(gx, gy), *end = cell ? sentinel(cell) : 0, *node = first_node(cell);
+        for (u32 n = 0; node && node != end && n < MAX_RECORDS; ++n, node = P(node, 0)) {
+            void *other = P(node, 0x10); if (other == unit || !living(other)) continue;
+            float dx = px - F(other, 0x54), dy = py - F(other, 0x58);
+            float bx = F(unit, 0x54) - F(other, 0x54), by = F(unit, 0x58) - F(other, 0x58);
+            if (dx * dx + dy * dy < 225.0f && dx * dx + dy * dy < bx * bx + by * by - 0.001f) return 0;
+        }
+    }
+    return 1;
+}
+static void native_step(void *unit, float dt, float vx, float vy, int altered) {
+    float old_vx = F(unit, 0x30c), old_vy = F(unit, 0x310); u8 moving = B(unit, 0x326);
+    if (altered) { F(unit, 0x30c) = vx; F(unit, 0x310) = vy; B(unit, 0x326) = 0; }
+    original_move(unit, dt);
+    if (altered) { F(unit, 0x30c) = old_vx; F(unit, 0x310) = old_vy; B(unit, 0x326) = moving; }
+}
+static int engage(void *unit, void *other) {
+    if (!other || I(other, 0x50) == I(unit, 0x50)) return 0;
+    void *definition = P(unit, 0x420); float range = definition ? F(definition, 0x30) : F(unit, 0x40);
+    float dx = F(unit, 0x54) - F(other, 0x54), dy = F(unit, 0x58) - F(other, 0x58);
+    if (!(range > 0) || dx * dx + dy * dy > (range * 20 + 2) * (range * 20 + 2)) return 0;
+    P(unit, 0x2d0) = other; I(unit, 0x60) = 0xc3; I(unit, 0x64) = 0x10;
+    B(unit, 0x70) = I(other, 0x10); B(unit, 0x71) = I(other, 0x14);
+    return 1;
+}
 void features_move(void *unit, float dt) {
-    if (!living(unit) || feature_state.loading || !prepare(scene_global) || !(dt > 0 && dt <= 2.0f)) {
+    if (!living(unit) || feature_state.loading || !prepare(scene_global) || !(dt > 0 && dt <= 2.0f) || B(unit, 0x43e)) {
         original_move(unit, dt); return;
     }
-    int ox = I(unit, 0x10), oy = I(unit, 0x14);
-    if (!in_map(ox, oy)) { original_move(unit, dt); return; }
-    void *cell = grid(ox, oy);
-    float scale = cell && (U(cell, 0) & 6) ? 0.8f : 1.0f;
-    float dx = F(unit, 0x30c) * dt * scale, dy = F(unit, 0x310) * dt * scale;
-    float px = F(unit, 0x54) + dx, py = F(unit, 0x58) + dy;
-    if (B(unit, 0x326)) {
-        float ex = px - F(unit, 0x328), ey = py - F(unit, 0x32c);
-        if ((int)(ex < 0 ? -ex : ex) <= (int)(dx < 0 ? -dx : dx)) px = F(unit, 0x328);
-        if ((int)(ey < 0 ? -ey : ey) <= (int)(dy < 0 ? -dy : dy)) py = F(unit, 0x32c);
+    struct Motion *entry = motion(unit);
+    if (entry && entry->repath > 0) entry->repath -= dt;
+    if (entry && entry->avoid_wait > 0) entry->avoid_wait -= dt;
+    void *locked = P(unit, 0x2d0);
+    if (I(unit, 0x64) == 0x10 && locked && native_meta(locked, 0) && !living(locked)) {
+        P(unit, 0x2d0) = 0; I(unit, 0x64) = 2;
     }
-    int nx = (int)px / 20, ny = (int)py / 20;
-    if ((nx != ox || ny != oy) && !reserve(unit, nx, ny)) return;
-    original_move(unit, dt);
-    /* Knockback/free movement can update world position without transferring its grid. */
-    nx = (int)F(unit, 0x54) / 20; ny = (int)F(unit, 0x58) / 20;
-    if (in_map(nx, ny) && (nx != I(unit, 0x10) || ny != I(unit, 0x14)) && reserve(unit, nx, ny)) {
-        original_change_grid(scene_global, unit, nx, ny);
-        native_refresh(grid(ox, oy));
-        native_refresh(grid(nx, ny));
+    if ((entry && entry->displaced && entry->displaced == feature_state.frame) ||
+        (I(unit, 0x64) == 0x10 && locked && native_meta(locked, 0) && living(locked))) {
+        native_step(unit, dt, 0, 0, 1); return;
+    }
+    float remaining = dt;
+    for (u32 step = 0; remaining > 0.00001f && step < 64; ++step) {
+        int ox = I(unit, 0x10), oy = I(unit, 0x14);
+        if (!in_map(ox, oy)) { native_step(unit, remaining, 0, 0, 1); break; }
+        float speed = absolute(F(unit, 0x30c));
+        if (absolute(F(unit, 0x310)) > speed) speed = absolute(F(unit, 0x310));
+        float part = speed > 0.001f && remaining * speed > 8 ? 8 / speed : remaining;
+        float px, py; preview(unit, part, &px, &py);
+        int nx = px >= 0 ? (int)px / 20 : -1, ny = py >= 0 ? (int)py / 20 : -1;
+        int crossing = nx != ox || ny != oy;
+        void *blocker = crossing ? occupant(nx, ny, unit) : 0;
+        int allowed = !crossing || (edge(unit, ox, oy, nx, ny) && !blocker &&
+            features_claim(unit, nx, ny, feature_state.frame_dt > 0 ? feature_state.frame_dt : dt));
+        int altered = 0;
+        if (!allowed || !position_clear(unit, px, py)) {
+            int gx, gy; goal(unit, &gx, &gy);
+            if (engage(unit, blocker ? blocker : occupant(gx, gy, unit))) {
+                native_step(unit, remaining, 0, 0, 1); break;
+            }
+            int sx = 0, sy = 0, detour = 0;
+            if (entry && entry->route_valid && (entry->route_x != ox || entry->route_y != oy) &&
+                edge(unit, ox, oy, entry->route_x, entry->route_y) && !occupant(entry->route_x, entry->route_y, unit)) {
+                sx = entry->route_x; sy = entry->route_y; detour = 1;
+            } else if (!entry || entry->avoid_wait <= 0) {
+                detour = features_detour(unit, gx, gy, &sx, &sy);
+                if (entry) { entry->route_x = sx; entry->route_y = sy; entry->route_valid = detour; entry->avoid_wait = 0.15f; }
+            }
+            if (detour) {
+                float tx = sx * 20.0f + 10 - F(unit, 0x54), ty = sy * 20.0f + 10 - F(unit, 0x58);
+                float distance = absolute(tx) > absolute(ty) ? absolute(tx) : absolute(ty);
+                float travel = part * speed; if (travel > distance) travel = distance;
+                px = F(unit, 0x54) + (distance > 0 ? tx * travel / distance : 0);
+                py = F(unit, 0x58) + (distance > 0 ? ty * travel / distance : 0);
+                nx = (int)px / 20; ny = (int)py / 20; altered = 1;
+                allowed = (nx == ox && ny == oy) || reserve(unit, nx, ny);
+            } else {
+                struct FireTile *dest = tile(nx, ny);
+                if (dest && dest->reservation && dest->reservation != (uptr)unit && features_push(unit, nx, ny)) {
+                    native_step(unit, remaining, 0, 0, 1); break;
+                }
+                px = clamp(px, ox * 20.0f + 0.1f, ox * 20.0f + 19.9f);
+                py = clamp(py, oy * 20.0f + 0.1f, oy * 20.0f + 19.9f);
+                nx = ox; ny = oy; allowed = 1; altered = 1;
+            }
+            if (entry) entry->blocked += part;
+        }
+        if (!allowed) { px = F(unit, 0x54); py = F(unit, 0x58); altered = 1; }
+        if (!position_clear(unit, px, py)) {
+            float low = 0, high = 1;
+            for (u32 n = 0; n < 12; ++n) {
+                float middle = (low + high) * 0.5f;
+                if (position_clear(unit, F(unit, 0x54) + (px - F(unit, 0x54)) * middle,
+                    F(unit, 0x58) + (py - F(unit, 0x58)) * middle)) low = middle; else high = middle;
+            }
+            px = F(unit, 0x54) + (px - F(unit, 0x54)) * low;
+            py = F(unit, 0x58) + (py - F(unit, 0x58)) * low; altered = 1;
+        }
+        float vx = (px - F(unit, 0x54)) / part, vy = (py - F(unit, 0x58)) / part;
+        void *cell = grid(ox, oy);
+        if (cell && (U(cell, 0) & 6)) { vx /= 0.8f; vy /= 0.8f; }
+        native_step(unit, part, vx, vy, altered);
+        nx = (int)F(unit, 0x54) / 20; ny = (int)F(unit, 0x58) / 20;
+        if (in_map(nx, ny) && (nx != I(unit, 0x10) || ny != I(unit, 0x14)) && reserve(unit, nx, ny)) {
+            float world_x = F(unit, 0x54), world_y = F(unit, 0x58);
+            original_change_grid(scene_global, unit, nx, ny);
+            F(unit, 0x54) = world_x; F(unit, 0x58) = world_y;
+            native_refresh(grid(ox, oy)); native_refresh(grid(nx, ny));
+        }
+        if (altered && (I(unit, 0x10) != ox || I(unit, 0x14) != oy)) repath(unit, entry);
+        remaining -= part;
     }
 }
-
 void features_change_grid(void *scene, void *unit, int x, int y) {
     int ox = I(unit, 0x10), oy = I(unit, 0x14);
-    if (!feature_state.loading && living(unit) && prepare(scene) && in_map(x, y) &&
-        (x != ox || y != oy) && !reserve(unit, x, y)) {
-        F(unit, 0x54) = (float)ox * 20.0f + 10.0f;
-        F(unit, 0x58) = (float)oy * 20.0f + 10.0f;
+    if (!feature_state.loading && living(unit) && !B(unit, 0x43e) && prepare(scene) &&
+        (x != ox || y != oy) && (!edge(unit, ox, oy, x, y) || !reserve(unit, x, y))) {
+        F(unit, 0x54) = clamp(F(unit, 0x54), ox * 20.0f + 0.1f, ox * 20.0f + 19.9f);
+        F(unit, 0x58) = clamp(F(unit, 0x58), oy * 20.0f + 0.1f, oy * 20.0f + 19.9f);
         return;
     }
     original_change_grid(scene, unit, x, y);
-    native_refresh(native_grid(scene, ox, oy));
-    native_refresh(native_grid(scene, x, y));
+    native_refresh(native_grid(scene, ox, oy)); native_refresh(native_grid(scene, x, y));
 }
 
 int features_order(void *unit, int x, int y) {
@@ -500,46 +811,199 @@ void features_fire_hit(void *unit, int hp, int damage) {
     feature_state.fire_damage += (u32)(damage < hp ? damage : hp);
 }
 
-static void text_row(u32 row, const char *value, float y, u32 color) {
-    native_text_set(feature_state.texts[row], value);
-    native_text_color(feature_state.texts[row], color);
-    native_text_draw(feature_state.texts[row], 18.0f, y, 0);
+struct Panel {
+    u32 ready, initialized, open, captured, dragging, fold, has_unit;
+    int touch_id;
+    float x, y, width, height, screen_width, screen_height, grab_x, grab_y;
+    void *skin_resource;
+    u8 font[0x50], images[3][0x90], texts[16][0x30];
+};
+struct Panel feature_panel;
+void features_panel_cancel(void) {
+    feature_panel.captured = feature_panel.dragging = feature_panel.fold = 0;
+    feature_panel.skin_resource = 0;
 }
 
-void features_draw(void) {
-    if (!game_global || B(game_global, 0xc) || !feature_state.ready || !font_global) return;
-    if (!feature_state.text_ready) {
-        for (u32 i = 0; i < 8; ++i) {
-            native_text_ctor(feature_state.texts[i]);
-            native_text_init(feature_state.texts[i], font_global);
-        }
-        feature_state.text_ready = 1;
+const char *features_unit_name(void *unit) {
+    int id = native_unit_id(unit);
+    if (id >= 16 && id <= 19) id -= 16;
+    else if (id >= 20 && id <= 26) id -= 16;
+    else if (id == 27 || id == 28) id -= 15;
+    else if (id == 29) id = 14;
+    switch (id) {
+    case 0: case 46: return u8"\u957f\u77db\u5175";
+    case 1: return u8"\u621f\u5175";
+    case 2: return u8"\u6218\u65a7\u5175";
+    case 3: case 47: return u8"\u8fd1\u536b\u519b";
+    case 4: return u8"\u519c\u592b";
+    case 5: return u8"\u58eb\u5175";
+    case 6: case 45: return u8"\u5251\u58eb";
+    case 7: return u8"\u9a91\u5175";
+    case 8: return u8"\u91cd\u9a91\u5175";
+    case 9: case 43: return u8"\u5f13\u7bad\u624b";
+    case 10: return u8"\u795e\u7bad\u624b";
+    case 11: case 33: return u8"\u5f29\u5175";
+    case 12: return u8"\u94c1\u9524\u5175";
+    case 13: return u8"\u9a91\u58eb";
+    case 14: return u8"\u5723\u9a91\u58eb";
+    case 15: return u8"\u4e9a\u745f";
+    case 30: return u8"\u7ef4\u4eac\u6218\u58eb";
+    case 31: return u8"\u91ce\u86ee\u4eba";
+    case 32: return u8"\u653b\u57ce\u51b2\u8f66";
+    case 34: case 42: return u8"\u53f7\u89d2\u5175";
+    case 35: return u8"\u6295\u77f3\u8f66";
+    case 36: case 37: case 38: case 39: case 40: case 41: case 52: case 53:
+        return u8"\u654c\u519b\u9996\u9886";
+    case 44: return u8"\u9a91\u5c04\u624b";
+    case 48: return u8"\u5f29\u70ae";
+    case 49: return u8"\u9a86\u9a7c\u9a91\u5175";
+    case 50: return u8"\u5974\u96b6\u5175";
+    case 51: return u8"\u4fee\u58eb";
+    case 99: return u8"\u4e9a\u745f\uff08\u9a91\u4e58\uff09";
+    default: return u8"\u672a\u77e5\u5175\u79cd";
     }
+}
+static void panel_bounds(void) {
+    void *gui = native_gui();
+    float width = gui ? F(gui, 0x3c) : 0, height = gui ? F(gui, 0x40) : 0;
+    if (!(width >= 320 && width <= 8192)) width = 960;
+    if (!(height >= 240 && height <= 8192)) height = 640;
+    feature_panel.screen_width = width; feature_panel.screen_height = height;
+    feature_panel.width = width > 340 ? 324 : width - 16;
+    feature_panel.height = !feature_panel.open ? 34 : feature_panel.has_unit ? 338 : 176;
+    if (feature_panel.height > height - 8) feature_panel.height = height - 8;
+    if (!feature_panel.initialized) {
+        feature_panel.x = width - feature_panel.width - 12; feature_panel.y = 54;
+        feature_panel.initialized = 1;
+    }
+    feature_panel.x = clamp(feature_panel.x, 4, width - feature_panel.width - 4);
+    feature_panel.y = clamp(feature_panel.y, 4, height - feature_panel.height - 4);
+}
+static void wide_text(const char *value, u16 *wide, u32 capacity) {
+    u32 count = 0; const u8 *text = (const u8 *)value;
+    while (*text && count + 1 < capacity) {
+        u32 code = *text++;
+        if (code >= 0xe0 && code < 0xf0 && text[0] && text[1]) {
+            code = ((code & 15) << 12) | ((text[0] & 63) << 6) | (text[1] & 63); text += 2;
+        } else if (code >= 0xc0 && code < 0xe0 && text[0]) {
+            code = ((code & 31) << 6) | (text[0] & 63); ++text;
+        } else if (code >= 0x80) code = '?';
+        wide[count++] = (u16)code;
+    }
+    wide[count] = 0;
+}
+static void text_row(u32 row, const char *value, float x, float y, u32 color) {
+    u16 wide[192]; wide_text(value, wide, 192);
+    native_text_wide(feature_panel.texts[row], wide);
+    native_text_color(feature_panel.texts[row], color);
+    native_text_draw(feature_panel.texts[row], x, y, 0);
+}
+static void panel_flush(void *graphics) {
+    native_flush(graphics); P(graphics, 0x28) = 0;
+    native_enable(0xde1); native_enable_array(0x8078);
+}
+static void panel_skin(void *graphics) {
+    float x = feature_panel.x, y = feature_panel.y, w = feature_panel.width, h = feature_panel.height;
+    native_rect(graphics, 0x80000000u, x + 3, y + 4, w, h);
+    native_rect(graphics, 0xf02a2118u, x, y, w, h);
+    native_rect(graphics, 0xffb89c64u, x, y, w, 2);
+    native_rect(graphics, 0xffb89c64u, x, y + h - 2, w, 2);
+    native_rect(graphics, 0xffb89c64u, x, y, 2, h);
+    native_rect(graphics, 0xffb89c64u, x + w - 2, y, 2, h);
+    if (gui_textures && feature_panel.skin_resource != gui_textures) {
+        for (u32 i = 0; i < 3; ++i) {
+            const char *name = i == 0 ? "board_unit1.png" : i == 1 ? "board_unit2.png" : "board_unit3.png";
+            void *attr = native_image_attr(gui_textures, name);
+            if (!attr) return;
+            native_image_ctor(feature_panel.images[i], attr);
+        }
+        feature_panel.skin_resource = gui_textures;
+    }
+    if (feature_panel.skin_resource) {
+        panel_flush(graphics);
+        native_image_stretch(feature_panel.images[0], x, y, 28, h);
+        native_image_stretch(feature_panel.images[1], x + 28, y, w - 40, h);
+        native_image_stretch(feature_panel.images[2], x + w - 12, y, 12, h);
+    }
+    native_rect(graphics, 0xc04c3820u, x + 3, y + 3, w - 6, 28);
+    native_rect(graphics, 0xffb89c64u, x + 10, y + 33, w - 20, 1);
+    if (feature_panel.open && feature_panel.has_unit)
+        native_rect(graphics, 0xff8d774du, x + 12, y + 171, w - 24, 1);
+    panel_flush(graphics);
+}
+void features_draw(void) {
+    if (!game_global || B(game_global, 0xc) || !feature_state.ready) return;
     void *manager = native_state_manager(), *state = manager ? P(manager, 0x38) : 0;
-    void *unit = state ? P(state, 0x48) : 0;
-    void *meta = native_meta(unit, 0);
+    if (!state || P(state, 0) != game_state_vtable + 16) return;
+    if (!feature_panel.ready) {
+        native_font_ctor(feature_panel.font);
+        if (!native_font_init(feature_panel.font, "feature_panel_cn_hd.fnt", 1)) return;
+        for (u32 i = 0; i < 16; ++i) {
+            native_text_ctor(feature_panel.texts[i]); native_text_init(feature_panel.texts[i], feature_panel.font);
+        }
+        feature_panel.open = 1; feature_panel.ready = 1;
+    }
+    void *unit = state ? P(state, 0x48) : 0, *meta = native_meta(unit, 0);
     if (!meta || !living(unit)) unit = 0;
-    void *graphics = native_graphics();
-    if (!graphics) return;
-    native_rect(graphics, 0xc0181818u, 8.0f, 44.0f, 330.0f, unit ? 198.0f : 84.0f);
+    feature_panel.has_unit = unit != 0; panel_bounds();
+    void *graphics = native_graphics(); if (!graphics) return;
+    panel_skin(graphics);
+    float x = feature_panel.x + 14, y = feature_panel.y;
+    text_row(0, u8"\u6218\u6597\u7edf\u8ba1", x, y + 7, 0xfff2d9a1u);
+    text_row(1, feature_panel.open ? u8"\u6536\u8d77" : u8"\u5c55\u5f00", x + feature_panel.width - 70, y + 7, 0xfff2d9a1u);
+    if (!feature_panel.open) { panel_flush(graphics); return; }
     char value[192];
-    native_format(value, sizeof(value), "Battle: allies %u  enemies %u", feature_state.friendly_live, feature_state.enemy_live);
-    text_row(0, value, 50, 0xffe6c684u);
-    native_format(value, sizeof(value), "Damage %llu  Kills %u  Lost %u", feature_state.camps[1].damage, feature_state.camps[1].kills, feature_state.camps[1].deaths);
-    text_row(1, value, 72, 0xffffffffu);
-    native_format(value, sizeof(value), "Fire damage (both camps): %llu", feature_state.fire_damage);
-    text_row(2, value, 94, 0xffe6c684u);
-    if (!unit) return;
-    int level = I(unit, 0x430);
-    native_format(value, sizeof(value), "Unit camp %d  Level %d  XP %u/%u", I(unit, 0x50), level, U(meta, 16), 50u * ((u32)level + 1));
-    text_row(3, value, 122, 0xffe6c684u);
-    native_format(value, sizeof(value), "HP %d/%d  Attack %d  Defense %d", I(unit, 0x30), I(unit, 0x2c), I(unit, 0x38), I(unit, 0x34));
-    text_row(4, value, 144, 0xffffffffu);
-    native_format(value, sizeof(value), "Speed %.1f  Range %.1f", (double)F(unit, 0x3c), (double)F(unit, 0x40));
-    text_row(5, value, 166, 0xffffffffu);
-    native_format(value, sizeof(value), "Unit damage %u  Kills %u", U(meta, 20), U(meta, 24));
-    text_row(6, value, 188, 0xffffffffu);
-    text_row(7, "One live unit / tile; corpses are fuel", 210, 0xffe6c684u);
+    text_row(2, u8"\u6218\u573a\u6c47\u603b", x, y + 45, 0xffe2c58du);
+    native_format(value, sizeof(value), u8"\u6211\u65b9\u5b58\u6d3b\uff1a%u  \u654c\u65b9\u5b58\u6d3b\uff1a%u", feature_state.friendly_live, feature_state.enemy_live);
+    text_row(3, value, x, y + 71, 0xfff8ead0u);
+    native_format(value, sizeof(value), u8"\u9020\u6210\u4f24\u5bb3\uff1a%llu", feature_state.camps[1].damage);
+    text_row(4, value, x, y + 95, 0xfff8ead0u);
+    native_format(value, sizeof(value), u8"\u51fb\u6740\uff1a%u  \u9635\u4ea1\uff1a%u", feature_state.camps[1].kills, feature_state.camps[1].deaths);
+    text_row(5, value, x, y + 119, 0xfff8ead0u);
+    native_format(value, sizeof(value), u8"\u706b\u7130\u4f24\u5bb3\uff1a%llu", feature_state.fire_damage);
+    text_row(6, value, x, y + 143, 0xffe2c58du);
+    if (unit) {
+        native_format(value, sizeof(value), u8"\u5175\u79cd\uff1a%s", features_unit_name(unit));
+        text_row(7, value, x, y + 182, 0xffe2c58du);
+        native_format(value, sizeof(value), u8"\u9635\u8425\uff1a%s  \u7b49\u7ea7\uff1a%d", I(unit, 0x50) == 1 ? u8"\u6211\u65b9" : u8"\u654c\u65b9", I(unit, 0x430));
+        text_row(8, value, x, y + 207, 0xfff8ead0u);
+        native_format(value, sizeof(value), u8"\u7ecf\u9a8c\uff1a%u/%u  \u751f\u547d\uff1a%d/%d", U(meta, 16), 50u * ((u32)I(unit, 0x430) + 1), I(unit, 0x30), I(unit, 0x2c));
+        text_row(9, value, x, y + 231, 0xfff8ead0u);
+        native_format(value, sizeof(value), u8"\u653b\u51fb\uff1a%d  \u9632\u5fa1\uff1a%d", I(unit, 0x38), I(unit, 0x34));
+        text_row(10, value, x, y + 255, 0xfff8ead0u);
+        native_format(value, sizeof(value), u8"\u901f\u5ea6\uff1a%.1f  \u5c04\u7a0b\uff1a%.1f", (double)F(unit, 0x3c), (double)F(unit, 0x40));
+        text_row(11, value, x, y + 279, 0xfff8ead0u);
+        native_format(value, sizeof(value), u8"\u4e2a\u4eba\u4f24\u5bb3\uff1a%u  \u51fb\u6740\uff1a%u", U(meta, 20), U(meta, 24));
+        text_row(12, value, x, y + 303, 0xfff8ead0u);
+    }
+    panel_flush(graphics);
+}
+int features_panel_touch(int kind, int id, float x, float y) {
+    if (!feature_panel.ready || !game_global || B(game_global, 0xc) || !feature_state.ready) return 0;
+    void *manager = native_state_manager(), *state = manager ? P(manager, 0x38) : 0;
+    if (!state || P(state, 0) != game_state_vtable + 16) { features_panel_cancel(); return 0; }
+    panel_bounds();
+    if (kind == 0) {
+        if (feature_panel.captured || x < feature_panel.x || x > feature_panel.x + feature_panel.width ||
+            y < feature_panel.y || y > feature_panel.y + feature_panel.height) return 0;
+        feature_panel.captured = 1; feature_panel.touch_id = id;
+        feature_panel.fold = y <= feature_panel.y + 34 && x >= feature_panel.x + feature_panel.width - 60;
+        feature_panel.dragging = y <= feature_panel.y + 34 && !feature_panel.fold;
+        feature_panel.grab_x = x - feature_panel.x; feature_panel.grab_y = y - feature_panel.y;
+        return 1;
+    }
+    if (!feature_panel.captured || feature_panel.touch_id != id) return 0;
+    if (kind == 1 && feature_panel.dragging) {
+        feature_panel.x = x - feature_panel.grab_x; feature_panel.y = y - feature_panel.grab_y;
+        panel_bounds();
+    } else if (kind == 2) {
+        if (feature_panel.fold && x >= feature_panel.x + feature_panel.width - 60 &&
+            x <= feature_panel.x + feature_panel.width && y >= feature_panel.y && y <= feature_panel.y + 34) {
+            feature_panel.open = !feature_panel.open; panel_bounds();
+        }
+        feature_panel.captured = feature_panel.dragging = feature_panel.fold = 0;
+    }
+    return 1;
 }
 
 /* Sidecars bind to the exact native save digest, never to opaque pointers. */

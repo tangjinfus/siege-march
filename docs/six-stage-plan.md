@@ -75,8 +75,15 @@ One living unit per tile with corpses excluded; pitch-like connected corpse
 ignition; active archer ignition; fixed-strength area fire damaging both camps;
 N same-tile corpses providing N * X duration without increased damage. These
 are not implemented by combat-3, but are now implemented in the independent
-first-three bundle. 83 automated tests and four ASLR bases pass; the control
-exactly reproduces combat-3. See docs/first-three-bundle.md for the pending user
+first-three bundle. The initial bundle passed 83 tests but user testing exposed
+traffic deadlocks and a fixed unreadable panel; it is not an accepted checkpoint.
+The current repair has 115 automated tests and four ASLR bases, both-camp
+arrival/collision/detour/queue/chain handling, corpse/native-pitch cross-ignition,
+and a game-styled Chinese named-unit panel with drag/fold input.
+Its independent native rebuild matches the installed candidate; the updated
+packager's control exactly reproduces the previous bundle APK. The earlier
+combat-3 control is retained. See docs/traffic-panel-repair.md and
+docs/first-three-bundle.md for the pending user
 acceptance checklist. Preserve the accepted combat-3 source and Release.
 
 ## Target Classification
