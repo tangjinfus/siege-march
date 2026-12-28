@@ -5,8 +5,9 @@
 Six cumulative, independently named, signed arm64 APKs for the stock Android
 tablet, preserving existing artwork, formations, population limit,
 corpse handling, saves and the user-accepted white/red-block rendering repair.
-Each stage must pass native execution tests, ASLR/ELF checks, signing and
-on-device behavioral acceptance before the next stage is accepted.
+The user requested stages 1-3 as one cumulative candidate. It must pass native
+execution tests, ASLR/ELF checks, signing and USB process checks before publishing.
+User gameplay acceptance remains distinct from all automated checks.
 
 ## Boundaries
 
@@ -24,9 +25,9 @@ on-device behavioral acceptance before the next stage is accepted.
 
 | Stage | Scope | Required Behavioral Evidence | Status |
 | --- | --- | --- | --- |
-| 1 | Safe targeting, pursuit, corpse occupancy, XP/burn separation, projectile lifetimes, no extra friendly keep | Both camps and ranged types acquire live targets, chase, stop at native range and attack; target movement/death, manual orders and walls remain correct; XP never changes burn storage | combat-3 focused retest accepted; new collision/fire pending |
-| 2 | Legal unrestricted placement, including pitch and traps | Every constructible class can be placed outside the old deployment rectangle; bounds, terrain, occupancy, affordability and save reload still enforced | combat-3 construction retest accepted; extended save coverage not claimed |
-| 3 | Individual XP/leveling, selected-unit information, battle statistics | Individual progression and visible information/statistics update on actual damage/kills; no alteration of external base upgrades | Pending |
+| 1 | Safe targeting, pursuit, corpse occupancy, XP/burn separation, projectile lifetimes, no extra friendly keep | Both camps and ranged types acquire live targets, chase, stop at native range and attack; target movement/death, manual orders and walls remain correct; XP never changes burn storage | combat-3 accepted; full collision/fire now in first-three candidate, user retest pending |
+| 2 | Legal unrestricted placement, including pitch and traps | Every constructible class can be placed outside the old deployment rectangle; bounds, terrain, occupancy, affordability and save reload still enforced | combat-3 accepted; new occupancy/save interaction in candidate, user retest pending |
+| 3 | Individual XP/leveling, selected-unit information, battle statistics | Individual progression and visible information/statistics update on actual damage/kills; no alteration of external base upgrades | Implemented in first-three candidate; user acceptance pending |
 | 4 | Group commands, enemy/Boss armies, activation and pursuit | Group orders act on selected live friendly units; enemies activate within 30 cells and pursue globally thereafter; manual orders win and wall units stay put | Pending |
 | 5 | Individual lifesteal, mitigation, dodge, fireball, healing | Each ability visibly affects its owner/valid targets, with bounded values/cooldowns and no dead-target resurrection or friendly fire | Pending |
 | 6 | Three continuous composite maps, tenfold forces, sectors, victory/defeat, chapter persistence | Connected traversable sectors, correct force count and progression; exact victory/defeat conditions; save/reload restores chapter-local state without cross-chapter contamination | Pending |
@@ -68,13 +69,15 @@ remaining problems in the latest focused first/second-battle and construction
 retest. See docs/repair-friendly-acquisition.md. No screenshots or image reading
 are allowed in this acceptance workflow.
 
-## Newly Requested Mechanics (Pending)
+## Newly Requested Mechanics (Implemented Candidate)
 
 One living unit per tile with corpses excluded; pitch-like connected corpse
 ignition; active archer ignition; fixed-strength area fire damaging both camps;
 N same-tile corpses providing N * X duration without increased damage. These
-are not implemented by combat-3. See docs/corpse-fire-plan.md. Preserve and tag
-the accepted source before implementing each independently testable change.
+are not implemented by combat-3, but are now implemented in the independent
+first-three bundle. 83 automated tests and four ASLR bases pass; the control
+exactly reproduces combat-3. See docs/first-three-bundle.md for the pending user
+acceptance checklist. Preserve the accepted combat-3 source and Release.
 
 ## Target Classification
 

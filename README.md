@@ -15,8 +15,8 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 - APK SHA256：`80844d0c056b7707331dfbb31377c6e4760eae6f383612f6de349b195703bcc9`。
 - 原生库 SHA256：`3417d8c993d01f324bcd199d8149f620e9ce53de185ea5515545d893ef07d152`。
 - 修复与验收记录：`docs/repair-friendly-acquisition.md`；总体状态：`docs/implementation-state.md`。
-- 下一阶段待做：一个位置仅容纳一个活单位；尸体按沥青规则连锁点燃、敌我范围伤害、
-  同格 N 具尸体燃烧 N 倍时长但伤害固定。规格见 `docs/corpse-fire-plan.md`，尚未实现。
+- 该已验收基线不含单格活体占位、完整尸体沥青或新信息面板；这些功能已在下方独立候选实现，
+  不应把新候选的自动检查当作用户验收。
 
 复现当前基线使用 `python -B tools/build_repair.py --name repair-local-checkpoint`，每次选择
 尚不存在的产物名。该脚本组装 `hook.s`、`auto_hook.s`、`exp_hook.s`，执行测试后独立打包；
@@ -24,6 +24,21 @@ arm64-v8a）的 arm64 二进制补丁与注入工程。原游戏仅有已剥离�
 依赖包括下文工具链及 Unicorn。运行前仍须检查全部输出和工具缓存位于活动 Git 根目录。
 
 下文保留早期实现与构建记录，不能当作当前注入布局或全部六阶段已完成的证明。
+
+## 前三项整合候选（2026-12-28，待用户玩法验收）
+
+`fortress-repair-bundle-123-1.apk` 将前三项作为整体交付：活单位单格占位、尸体沥青燃烧、
+个人经验与实时升级、选中单位信息及战斗统计。保留已验收的索敌、远程追击、全部建筑自由布设
+和渲染修复。尸体每具提供 7 秒燃料，同格只增加时间，不增加伤害；敌我活单位都会受伤，
+支持相邻尸体连锁、弓手主动点燃，以及独立存档附加数据。
+
+83 项原生执行/打包测试与 4 组 ASLR 检查通过。同流水线对照构建与已验收 combat-3 的
+原生库、APK 均逐字节同指纹。整合候选的 USB 安装指纹与冷启动存活检查不代替玩法验收。
+规格、边界与验收清单见 `docs/first-three-bundle.md`；阶段 4、5、6 尚未实现。
+
+复现整合候选：`python -B tools/build_repair.py --name repair-bundle-local --bundle-123`，
+每次使用不存在的名字。USB 入口为 `tools/device_stage.py`，仅支持安装、启动、状态及日志，
+已移除截图和坐标输入。产物与缓存仍须在活动 Git 根目录内预检。
 
 > 历史复刻讨论（2026-12-26）：用原游戏美术/音乐/地图资源在 **Godot 4** 重写游戏逻辑，
 > 目标平台 **Android**。架构简报见 `.claude/remake-architecture-report.md`，

@@ -48,6 +48,14 @@ melee_exp_hook:
 .Lme_clamp:
     subs w24, w22, w24          // dealt = hp_before - max(hp_after, 0)
     b.le .Lme_ret               // hp_before<=0 或 dealt<=0
+.ifdef BUNDLE_FEATURES
+    mov x0, x19
+    mov x1, x21
+    mov w2, w24
+    cmp w23, #0
+    cset w3, le
+    bl ext_184010
+.endif
     ldr w16, [x19, #0x50]
     cmp w16, #1
     b.ne .Lme_ret               // 仅我方攻击者
@@ -93,6 +101,14 @@ arrow_exp_hook:
 .Lae_clamp:
     subs w24, w22, w24
     b.le .Lae_ret               // hp_before<=0 或 dealt<=0
+.ifdef BUNDLE_FEATURES
+    mov x0, x19
+    mov x1, x21
+    mov w2, w24
+    cmp w23, #0
+    cset w3, le
+    bl ext_184020
+.endif
     ldr w16, [x21, #0x50]
     cmp w16, #2
     b.ne .Lae_ret               // 仅敌方目标
@@ -174,7 +190,14 @@ fire_exp_hook:
     stp q4, q5, [sp, #0x90]
     stp q6, q7, [sp, #0xb0]
     cmp w1, #1
+.ifdef BUNDLE_FEATURES
+    b.eq .Lfe_track
+    cmp w1, #2
     b.ne .Lfe_clear
+.Lfe_track:
+.else
+    b.ne .Lfe_clear
+.endif
     cbz x19, .Lfe_clear
     mov x1, x19                 // attacker
     bl exp_slot_set             // x0=fly

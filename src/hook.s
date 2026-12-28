@@ -344,6 +344,9 @@ draw_hook:
 .Lgui_render:
     ldr x0, [sp, #0x60]
     bl ext_3c5c0                // GUIManager::Render
+.ifdef BUNDLE_FEATURES
+    bl ext_18400c
+.endif
 
     // 仅编辑模式且选中兵种时显示
     adrp x0, ext_149ea8

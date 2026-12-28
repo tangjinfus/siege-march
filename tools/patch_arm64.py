@@ -46,6 +46,7 @@
 import argparse
 import hashlib
 import io
+import json
 import os
 import re
 import struct
@@ -239,6 +240,8 @@ AUTO_EXPECTED_BRANCH = {
     0x3FED0, 0x3D440, 0x40080, 0x3B4E0, 0x3FDA0, 0x3E300, 0x3AFE0, 0x3E5F0, 0x7C560,
 }
 AUTO_EXPECTED_BRANCH.add(0x3C3D0)
+AUTO_EXPECTED_BRANCH.update({0x184004, 0x184008, 0x184014, 0x184018, 0x18401C})
+HOOK_EXPECTED_BRANCH.add(0x18400C)
 AUTO_EXPECTED_BRANCH.update({
     0x78D78,
     0x3EDF0, 0x69B3C, 0x64A3C, 0x793C8, 0x689C8, 0x689FC,
@@ -251,6 +254,7 @@ EXP_EXPECTED_BRANCH = {
     0x3DC30, 0x3EC30,
 }
 EXP_EXPECTED_BRANCH.update({0x3C300, 0x70D78})
+EXP_EXPECTED_BRANCH.update({0x184010, 0x184020})
 EXP_EXPECTED_DATA = {0x17AEA0, 0x17AEA8, 0x149DE0, 0x103C98, 0x104000}
 EXP_EXPECTED_DATA.update({0x17AEB0, 0x17AEB8})
 
@@ -419,7 +423,7 @@ def declare_injected_memory(raw, buf, auto_size):
             struct.pack_into("<QQ", buf, at + 32, CAVE_PAGE_END, CAVE_PAGE_END)
         elif segment["p_flags"] == 6:
             assert segment["p_vaddr"] + segment["p_memsz"] == 0x17AB78
-            assert INJECTED_BSS_END <= 0x17B000
+            assert INJECTED_BSS_END <= 0x180000
             struct.pack_into("<Q", buf, at + 40,
                              INJECTED_BSS_END - segment["p_vaddr"])
     for index, section in enumerate(elf.iter_sections()):
@@ -435,11 +439,12 @@ def declare_injected_memory(raw, buf, auto_size):
 
 
 def main():
-    global HOOK_OBJ, AUTO_OBJ, EXP_OBJ, OUT_SO
+    global HOOK_OBJ, AUTO_OBJ, EXP_OBJ, OUT_SO, INJECTED_BSS_END
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", type=int, choices=range(1, 7), default=1)
     parser.add_argument("--objects-dir")
     parser.add_argument("--output")
+    parser.add_argument("--bundle-123", action="store_true")
     args = parser.parse_args()
     objects = output_path(args.objects_dir or ".tools/stage-%d" % args.stage)
     HOOK_OBJ, AUTO_OBJ, EXP_OBJ = (str(objects / name) for name in
@@ -451,6 +456,12 @@ def main():
     hook, syms, hook_relocs = load_object(HOOK_OBJ, SYMBOLS)
     auto, auto_syms, auto_relocs = load_object(AUTO_OBJ, AUTO_SYMBOLS)
     exp, exp_syms, exp_relocs = load_object(EXP_OBJ, EXP_SYMBOLS)
+    feature, feature_descriptor = None, None
+    if args.bundle_123:
+        import feature_module
+        feature, feature_descriptor = feature_module.pack(objects, sys.modules[__name__], auto_syms, exp_syms)
+        INJECTED_BSS_END = feature_descriptor["bss_end"]
+        assert CAVE2 + len(auto) <= feature_module.FEATURE_BASE
     assert CAVE + len(hook) <= CAVE_PAGE_END, (
         f"代码洞超页: {hex(CAVE + len(hook))} > {hex(CAVE_PAGE_END)}"
     )
@@ -468,12 +479,31 @@ def main():
     assert len(exp) % 4 == 0, "第三代码洞长度未按 4 字节对齐"
 
     buf = bytearray(raw)
-    declare_injected_memory(raw, buf, len(auto))
+    declared_size = len(auto) if feature is None else feature_descriptor["end"] - CAVE2
+    declare_injected_memory(raw, buf, declared_size)
 
     # 先把三份注入代码写入各自代码洞的最终位置，再按最终位置回填重定位
     buf[CAVE:CAVE + len(hook)] = hook
     buf[CAVE2:CAVE2 + len(auto)] = auto
     buf[CAVE3:CAVE3 + len(exp)] = exp
+    if feature is not None:
+        buf[feature_module.FEATURE_BASE:feature_descriptor["end"]] = feature
+        feature_patches = {
+            0x653D0: (0xA9BB7BFD, 0x00),
+            0x69368: (0xA9BE7BFD, 0x24),
+            0x69564: (0xA9BD7BFD, 0x28),
+            0x713A8: (0xA9BC7BFD, 0x2C),
+            0x69638: (0xA9BB7BFD, 0x30),
+            0x72F70: (0xB40000C0, 0x34),
+            0x72FE0: (0xB5FFFCA0, 0x38),
+            0x480F0: (0x361FF582, 0x3C),
+            0x6829C: (0xA9B37BFD, 0x40),
+            0x6BCC4: (0xA9B57BFD, 0x44),
+            0x73044: (0x4B010000, 0x48),
+        }
+        for address, (original_word, offset) in feature_patches.items():
+            assert struct.unpack_from("<I", raw, address)[0] == original_word, hex(address)
+            struct.pack_into("<I", buf, address, enc_b(address, feature_module.FEATURE_BASE + offset))
     apply_relocations(buf, CAVE, len(hook), hook_relocs,
                       HOOK_EXPECTED_BRANCH, HOOK_EXPECTED_DATA, "hook")
     apply_relocations(buf, CAVE2, len(auto), auto_relocs,
@@ -720,6 +750,9 @@ def main():
     os.makedirs(os.path.dirname(OUT_SO), exist_ok=True)
     with open(OUT_SO, "wb") as f:
         f.write(buf)
+    if feature_descriptor is not None:
+        descriptor = output_path(objects / "feature.json")
+        descriptor.write_text(json.dumps(feature_descriptor, indent=2), encoding="utf-8")
     print("原 .so 大小: %d -> 输出大小: %d" % (len(raw), len(buf)))
     print("原 .so  sha256:", hashlib.sha256(raw).hexdigest())
     print("输出 .so sha256:", hashlib.sha256(buf).hexdigest())

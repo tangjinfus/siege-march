@@ -1,6 +1,7 @@
 # Collision And Corpse-As-Pitch Plan
 
-Status: requested by the user; not implemented in the accepted combat-3 APK.
+Status: implemented in the first-three bundle, user gameplay acceptance pending.
+The accepted combat-3 APK remains unchanged and does not contain these mechanics.
 Keep combat-3 as the rollback baseline. Implement separately testable steps and
 retain each APK/commit rather than overwriting an accepted artifact.
 
@@ -41,11 +42,12 @@ timer, not the required shared fuel pool, chain reaction or area damage system.
 
 ## Memory And Lifecycle Constraints
 
-The custom siege candidate region ends at 0x17aea0. Addresses 0x17aea0,
+The accepted combat-3 custom siege candidate region ends at 0x17aea0. Addresses 0x17aea0,
 0x17aea8, 0x17aeb0 and 0x17aeb8 are XP/projectile metadata, not spare storage.
-Injected writable memory currently ends at 0x17af00. Allocate new fire state
-deliberately, update ELF memory bounds when needed, and reset/free it across
-chapter/scene transitions. Do not alias the XP table or corpse burn field.
+The accepted baseline declares writable memory through 0x17af00. The bundle
+places its globals at 0x17b000 and extends the ELF's declared writable memory;
+the shared fire pool is separately allocated and freed across scene transitions.
+It does not alias the XP table or corpse burn field.
 
 ## Acceptance Cases
 
@@ -65,11 +67,14 @@ chapter/scene transitions. Do not alias the XP table or corpse burn field.
 
 ## Measurements And Open Decisions
 
-- Original pitch values and four/eight-neighbor connectivity are not measured
-  yet. Do not assume the existing corpse timer is original pitch timing.
+- Original pitch values and connectivity were measured from native code:
+  seven seconds of fuel; eight neighboring tiles; propagation
+  begins after 0.2 seconds; damage 150 at each unit's native burn cadence. The
+  existing three-second corpse timer was not original pitch timing.
 - Determine original behavior for overlapping fire areas before introducing any
   cross-tile damage rule. Same-tile corpse damage must never stack regardless.
-- Define fuel addition for a new death on an already burning tile and compatible
-  save behavior; count each corpse at most once if fuel is added.
+- New deaths on a burning tile add seven seconds once; repeated ignition cannot
+  recount the same corpse. Sidecar save restoration and expiry-boundary fuel
+  accounting have native regressions; user gameplay acceptance remains pending.
 - The agent must never read images, take screenshots, use OCR or blindly tap
   gameplay coordinates. User gameplay feedback is required for visual acceptance.

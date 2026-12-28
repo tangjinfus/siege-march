@@ -45,19 +45,30 @@ Native SHA256:
 
 The accepted source is checkpointed separately from the earlier API-created
 Release tag. Do not rewrite existing Release tags or overwrite accepted APKs.
-Stages 3-6 remain pending; do not claim all six features accepted.
+The new first-three bundle implements stages 1-3 as one candidate. Stages 4-6
+remain pending; do not claim all six features accepted.
 The authoritative repair record is docs/repair-friendly-acquisition.md.
 
-## Next Work (Not Implemented)
+## First-Three Bundle (Implemented, User Acceptance Pending)
 
-- One living unit per tile, corpses excluded, with destination reservation and
-  waiting/rerouting across spawning, manual movement and AI pursuit.
-- Corpse-as-pitch behavior: connected ignition, active archer ignition, original
-  pitch-like range/tick/damage and living friendly/enemy damage.
-- One fire emitter per tile: N distinct corpses provide N * X duration, with
-  fixed damage and no duplicate fuel counting on repeated ignition.
-- Keep these changes separate from the accepted combat-3 source checkpoint.
-  Detailed requirements and open measurements: docs/corpse-fire-plan.md.
+- One living unit per tile, corpses excluded; guarded placement/movement, tile
+  reservations, overlapping-spawn relocation and legacy-save separation.
+- Shared corpse fire: seven seconds per distinct corpse, fixed 150 native burn
+  damage at the unit's native cadence, eight-neighbor spread after 0.2 seconds,
+  active archer ignition and damage to both living camps.
+- Individual XP/leveling, selected-unit information and battle/individual
+  statistics; combat never changes external base upgrades.
+- Versioned, bounded, checksummed `.f123` save sidecars preserve individual
+  progression, statistics, corpses and remaining shared fuel. Native save bytes
+  and format remain untouched. Cross-round state is reset separately.
+- 83 native/package tests and four ASLR bases pass. The same-pipeline control
+  reproduces the accepted combat-3 native and APK fingerprints exactly.
+- Candidate: `dist/fortress-repair-bundle-123-1.apk`, SHA256
+  `ef978956f8da2ed34e2121f37498d864aef797193b89baaf47de476dbf6176fb`.
+- The USB replacement installation and 300-second cold-launch check passed:
+  matching APK fingerprint, unchanged process identity and no target crash/ANR.
+  No gameplay, images or screenshots are inferred from that process check.
+- Detailed acceptance: `docs/first-three-bundle.md`. Stages 4-6 are not included.
 
 ## Facts and Refutations
 
@@ -73,8 +84,8 @@ The authoritative repair record is docs/repair-friendly-acquisition.md.
 - Inferred: retained corpse nodes with flags 0x80 block movement/placement.
   Clear only when no live unit remains, including wall units.
 - Observed: bounded combat-3 cold-launch stability and user-reported focused
-  gameplay acceptance. Save/reload extension semantics and new collision/fire
-  behavior remain unverified and require independent tests.
+  gameplay acceptance. New save/collision/fire behavior now has independent
+  native tests; its gameplay and visual acceptance still require the user.
 
 ## Operating Rules
 

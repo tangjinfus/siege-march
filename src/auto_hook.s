@@ -100,6 +100,24 @@ auto_hook:
 .Lcmd_found:
     ldr w23, [x21]              // 目标格 gx
     ldr w24, [x21, #4]          // 目标格 gy
+.ifdef BUNDLE_FEATURES
+    mov x0, x19
+    mov w1, w23
+    mov w2, w24
+    bl ext_184018
+    cbz w0, .Lcmd_regular
+    ldr x22, [x20, #8]
+    add x1, x21, #0x10
+    subs x2, x22, x1
+    b.le .Lcorpse_cmd_removed
+    mov x0, x21
+    bl ext_3c9c0
+.Lcorpse_cmd_removed:
+    sub x22, x22, #0x10
+    str x22, [x20, #8]
+    b .Lcorpse_manual
+.Lcmd_regular:
+.endif
     mov w0, w23
     mov w1, w24
     bl siege_target_info        // 目标格是否为存活 camp==2 建筑
@@ -130,6 +148,10 @@ auto_hook:
 .Lno_cmd:
     // 1 = manual siege, 2 = auto unit, 3 = auto siege, 4 = manual order.
     ldrb w0, [x19, #0x443]
+.ifdef BUNDLE_FEATURES
+    cmp w0, #5
+    b.eq .Lcorpse_manual
+.endif
     cmp w0, #1
     b.eq .Lsiege_handle
     cmp w0, #2
@@ -171,6 +193,15 @@ auto_hook:
     b.eq .Lcore
     strb wzr, [x19, #0x443]
     b .Lauto_target
+
+.ifdef BUNDLE_FEATURES
+.Lcorpse_manual:
+    mov x0, x19
+    bl ext_18401c
+    cmp w0, #1
+    b.eq .Lret
+    b .Lcore
+.endif
 
 // ---- 攻城意图处理：在射程内直接攻击建筑，否则寻路接近 ----
 .Lsiege_handle:
@@ -500,6 +531,15 @@ auto_hook:
     b ext_3e060                 // CActionAI::UnitMainCore
 
 ai_initialize_hook:
+.ifdef BUNDLE_FEATURES
+    stp x29, x30, [sp, #-0x30]!
+    stp x0, x1, [sp, #0x10]
+    stp x2, x3, [sp, #0x20]
+    bl ext_184014
+    ldp x0, x1, [sp, #0x10]
+    ldp x2, x3, [sp, #0x20]
+    ldp x29, x30, [sp], #0x30
+.endif
     // A new round can reuse the singleton scene and map allocation.
     adrp x16, ext_17adc8
     add x16, x16, :lo12:ext_17adc8
@@ -855,6 +895,9 @@ guard_skip:
 //      无活敌且有 state==0x2000 且 [0x444]<=0 的尸体则点燃并消耗箭矢（跳 0x7c560）。
 // =====================================================================
 corpse_update:
+.ifdef BUNDLE_FEATURES
+    b ext_184004
+.else
     ldr s1, [x0, #0x444]
     fmov s2, wzr
     fcmpe s1, s2
@@ -884,6 +927,7 @@ corpse_update:
 .cu_remove:
     mov w1, #0x4000
     b ext_3d440                  // ChangeState(0x4000)：原生移除并回收
+.endif
 
 corpse_dead_tail:
     // OnDead 两处结算尾部（0x72898/0x7295c 原 b ChangeState(0x4000)）：保留尸体
@@ -921,6 +965,9 @@ corpse_init:
     ret
 
 corpse_arrow_hook:
+.ifdef BUNDLE_FEATURES
+    b ext_184008
+.else
     // 替代 CFlyObject::Update 0x7c610 的 ldr w3,[x19,#0x7c]
     // x19=fly, x20=gy, x21=gx, x22=scene, x23=cell, x24=objtype, d8=dt
     stp x29, x30, [sp, #-0x20]!
@@ -1017,6 +1064,7 @@ corpse_arrow_hook:
     ldr w3, [x19, #0x7c]
     ldp x29, x30, [sp], #0x20
     ret
+.endif
 
 // Shared live-unit predicate. Keep corpses linked for drawing and burning,
 // but never use them as combat targets, live population or occupied ground.

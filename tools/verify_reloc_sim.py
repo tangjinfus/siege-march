@@ -12,6 +12,7 @@
 """
 
 import argparse
+import json
 import os
 import sys
 
@@ -45,6 +46,7 @@ def main():
     parser.add_argument("--so")
     parser.add_argument("--objects-dir")
     parser.add_argument("--base", type=lambda value: int(value, 0), default=BASE)
+    parser.add_argument("--bundle-123", action="store_true")
     args = parser.parse_args()
     BASE = args.base
     assert BASE % 0x1000 == 0, "ELF load base must be page aligned"
@@ -61,6 +63,15 @@ def main():
     expected_branch = patch.HOOK_EXPECTED_BRANCH | patch.AUTO_EXPECTED_BRANCH | patch.EXP_EXPECTED_BRANCH
     expected_data = patch.HOOK_EXPECTED_DATA | patch.AUTO_EXPECTED_DATA | patch.EXP_EXPECTED_DATA
     raw = open(SO, "rb").read()
+    if args.bundle_123:
+        import feature_module
+        descriptor = json.loads((objects / "feature.json").read_text(encoding="utf-8"))
+        feature_module.verify(raw[descriptor["base"]:descriptor["end"]], descriptor, patch, BASE)
+        assert any(s["p_type"] == "PT_LOAD" and s["p_flags"] == 5 and
+                   s["p_vaddr"] <= descriptor["base"] and
+                   s["p_vaddr"] + s["p_filesz"] >= descriptor["end"]
+                   for s in ELFFile(open(SO, "rb")).iter_segments())
+        print("Combined feature module ASLR check passed")
     # 确认代码洞位于可执行第一段（文件偏移==VA）且未越页
     elf = ELFFile(open(SO, "rb"))
     segs = [(s["p_offset"], s["p_vaddr"], s["p_filesz"], s["p_flags"])

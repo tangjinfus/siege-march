@@ -26,6 +26,7 @@ HEAP = 0x52000000
 STACK = 0x60000000
 RETURN = 0x10000
 STAGE = int(os.environ.get("FORTRESS_STAGE", "1"))
+BUNDLE = os.environ.get("FORTRESS_BUNDLE") == "1"
 RAW = output_path(os.environ.get(
     "FORTRESS_TEST_SO", "build/stage-%d/lib/arm64-v8a/libfortress-under-siege.so" % STAGE)).read_bytes()
 OBJECTS = output_path(os.environ.get("FORTRESS_TEST_OBJECTS", ".tools/stage-%d" % STAGE))
@@ -41,6 +42,10 @@ def object_symbols(name, base):
 
 SYMBOLS = dict(object_symbols("auto_hook", patch.CAVE2),
                **object_symbols("exp_hook", patch.CAVE3))
+if BUNDLE:
+    import json
+    feature_descriptor = json.loads((OBJECTS / "feature.json").read_text(encoding="utf-8"))
+    SYMBOLS.update({name: BASE + address for name, address in feature_descriptor["symbols"].items()})
 
 
 class Fixture:
@@ -68,6 +73,10 @@ class Fixture:
         self.uc.hook_add(UC_HOOK_CODE, self.hook)
         self.u64(BASE + 0x149de0, BASE + 0x145010)
         self.u64(BASE + 0x149770, RAM + 0x8000)
+        if BUNDLE:
+            self.u64(RAM + 0x8028, RAM + 0xe000)
+            self.u32(RAM + 0x8030, 8)
+            self.u32(RAM + 0x8034, 8)
 
     def u32(self, address, value=None):
         if value is None:
@@ -136,6 +145,14 @@ class Fixture:
             for index in range(8):
                 uc.reg_write(UC_ARM64_REG_Q0 + index, (0xdeadbeef << 96) + index)
             self.set_pc_return(result)
+        elif offset == 0x3e570:
+            target = uc.reg_read(UC_ARM64_REG_X0)
+            value = uc.reg_read(UC_ARM64_REG_W1) & 255
+            count = uc.reg_read(UC_ARM64_REG_X2)
+            uc.mem_write(target, bytes([value]) * count)
+            self.set_pc_return(target)
+        elif offset == 0x3c140:
+            self.set_pc_return(0)
         elif offset == 0x71d98:
             target = uc.reg_read(UC_ARM64_REG_X0)
             damage = uc.reg_read(UC_ARM64_REG_W1)
@@ -424,11 +441,14 @@ class CorpseTests(unittest.TestCase):
     def test_burn_timer_removes_settled_corpse_only_when_finished(self):
         f, cell, _, _ = self.fixture()
         f.run("corpse_dead_tail", {UC_ARM64_REG_X0: RAM})
-        f.floating(RAM + 0x444, 3.0)
-        for _ in range(2):
-            f.run("corpse_update", {UC_ARM64_REG_X0: RAM}, floats=[1.0])
+        if BUNDLE:
+            f.run("features_ignite", {UC_ARM64_REG_W0: 3, UC_ARM64_REG_W1: 4})
+        else:
+            f.floating(RAM + 0x444, 3.0)
+        for _ in range(6 if BUNDLE else 2):
+            f.run("features_tick" if BUNDLE else "corpse_update", {UC_ARM64_REG_X0: RAM}, floats=[1.0])
             self.assertEqual(f.u32(RAM + 0x2dc), 0x2000)
-        f.run("corpse_update", {UC_ARM64_REG_X0: RAM}, floats=[1.0])
+        f.run("features_tick" if BUNDLE else "corpse_update", {UC_ARM64_REG_X0: RAM}, floats=[1.0])
         self.assertEqual(f.u32(RAM + 0x2dc), 0x4000)
         self.assertEqual(f.u32(cell), 0x200)
 
@@ -444,7 +464,7 @@ class CorpseTests(unittest.TestCase):
         f.u32(fly + 0x7c, 1)
         f.run("corpse_arrow_hook", {UC_ARM64_REG_X19: fly,
                                     UC_ARM64_REG_X23: cell}, [BASE + 0x7c560])
-        self.assertEqual(f.floating(RAM + 0x444), 3)
+        self.assertEqual(f.floating(RAM + 0x444), 7 if BUNDLE else 3)
         self.assertEqual(f.uc.mem_read(fly + 0x28, 1), b"\x01")
 
 
